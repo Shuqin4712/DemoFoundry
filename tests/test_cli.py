@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -145,6 +146,38 @@ class Skills(unittest.TestCase):
             self.assertIn(f'name: {name}', head)
             description = head.split('description: ', 1)[1].split('\n', 1)[0]
             self.assertNotIn(': ', description, name)
+
+
+class ServePortInUse(unittest.TestCase):
+    def test_second_serve_names_the_taken_port(self):
+        import socket
+        probe = socket.socket()
+        probe.bind(('127.0.0.1', 0))
+        port = probe.getsockname()[1]
+        probe.close()
+        env = {**os.environ, 'PYTHONPATH': ENGINE, 'PYTHONIOENCODING': 'utf-8'}
+        server = subprocess.Popen(
+            [sys.executable, '-m', 'demofoundry', 'serve', str(port)],
+            cwd=tempfile.mkdtemp(), env=env,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.addCleanup(lambda: (server.terminate(), server.wait()))
+        deadline = time.time() + 10
+        while True:
+            try:
+                with socket.create_connection(('127.0.0.1', port), timeout=0.5):
+                    break
+            except OSError:
+                if time.time() > deadline:
+                    self.fail('first serve did not start listening')
+                time.sleep(0.2)
+        r = subprocess.run(
+            [sys.executable, '-m', 'demofoundry', 'serve', str(port)],
+            cwd=tempfile.mkdtemp(), env=env,
+            capture_output=True, text=True, encoding='utf-8', timeout=20)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn(f'port {port} is already in use', r.stderr)
+        self.assertIn('df serve', r.stderr)
+        self.assertNotIn('Traceback', r.stderr)
 
 
 if __name__ == '__main__':

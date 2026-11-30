@@ -6,6 +6,7 @@ A normal static server lets the browser keep old CSS (``@import``-ed sheets even
 memory across navigations), and a proof page then reports results for styles you already
 changed. This one sends no-store on every response.
 """
+import errno
 import functools
 import http.server
 import os
@@ -30,6 +31,12 @@ def main(argv=None):
     port = int(args[0]) if args else 8777
     http.server.ThreadingHTTPServer.allow_reuse_address = True
     handler = functools.partial(Handler, directory=os.path.abspath(root))
-    with http.server.ThreadingHTTPServer(('127.0.0.1', port), handler) as s:
+    try:
+        server = http.server.ThreadingHTTPServer(('127.0.0.1', port), handler)
+    except OSError as exc:
+        if exc.errno != errno.EADDRINUSE:
+            raise
+        sys.exit(f'✗ port {port} is already in use; try `df serve {port + 1}` or another free port')
+    with server:
         print(f'serving {os.path.abspath(root)} on http://127.0.0.1:{port} (no-store)')
-        s.serve_forever()
+        server.serve_forever()

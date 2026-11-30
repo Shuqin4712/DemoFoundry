@@ -6,9 +6,11 @@ A normal static server lets the browser keep old CSS (``@import``-ed sheets even
 memory across navigations), and a proof page then reports results for styles you already
 changed. This one sends no-store on every response.
 """
+import errno
 import functools
 import http.server
 import os
+import socket
 import sys
 
 
@@ -22,14 +24,34 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class Server(http.server.ThreadingHTTPServer):
+    # SO_REUSEADDR only means "rebind right after a restart" on macOS and Linux, but on
+    # Windows it lets a second server bind a port another one is listening on, so two
+    # serves would share 8777 and answer requests at random. Claim the port exclusively there.
+    allow_reuse_address = os.name != 'nt'
+
+    def server_bind(self):
+        if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     root = '.'
     if '--root' in args:
         i = args.index('--root'); root = args[i + 1]; args = args[:i] + args[i + 2:]
     port = int(args[0]) if args else 8777
-    http.server.ThreadingHTTPServer.allow_reuse_address = True
     handler = functools.partial(Handler, directory=os.path.abspath(root))
-    with http.server.ThreadingHTTPServer(('127.0.0.1', port), handler) as s:
+    try:
+        server = Server(('127.0.0.1', port), handler)
+    except OSError as error:
+        if error.errno == errno.EADDRINUSE:
+            sys.exit(f'Port {port} is already in use. Choose another port with df serve <port>.')
+        if error.errno == errno.EACCES:
+            # Windows also answers this for ports it reserves (Hyper-V, WSL); low ports elsewhere
+            sys.exit(f'Port {port} is not allowed here (permission denied). Choose another port with df serve <port>.')
+        raise
+    with server as s:
         print(f'serving {os.path.abspath(root)} on http://127.0.0.1:{port} (no-store)')
         s.serve_forever()

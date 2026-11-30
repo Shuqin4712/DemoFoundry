@@ -2,9 +2,11 @@
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -145,6 +147,53 @@ class Skills(unittest.TestCase):
             self.assertIn(f'name: {name}', head)
             description = head.split('description: ', 1)[1].split('\n', 1)[0]
             self.assertNotIn(': ', description, name)
+
+
+class ServePortTaken(unittest.TestCase):
+    """A taken port ends in one line, not a traceback, and never in two servers on one port."""
+
+    def setUp(self):
+        self.env = {**os.environ, 'PYTHONPATH': ENGINE, 'PYTHONIOENCODING': 'utf-8'}
+        self.cwd = tempfile.mkdtemp(prefix='df-serve-')
+        self.addCleanup(shutil.rmtree, self.cwd, True)
+        with socket.socket() as probe:
+            probe.bind(('127.0.0.1', 0))
+            self.port = probe.getsockname()[1]
+
+    def serve(self):
+        # A timeout, not a hang: on Windows SO_REUSEADDR used to let this bind and run forever
+        return subprocess.run([sys.executable, '-m', 'demofoundry', 'serve', str(self.port)], cwd=self.cwd, env=self.env,
+                              capture_output=True, text=True, encoding='utf-8', timeout=20)
+
+    def assert_one_line(self, r):
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn(f'Port {self.port} is already in use', r.stderr)
+        self.assertIn('df serve <port>', r.stderr)
+        self.assertNotIn('Traceback', r.stderr)
+        self.assertEqual(r.stdout, '')
+
+    def test_second_serve_on_the_same_port(self):
+        first = subprocess.Popen([sys.executable, '-m', 'demofoundry', 'serve', str(self.port)], cwd=self.cwd, env=self.env,
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.addCleanup(first.wait)
+        self.addCleanup(first.terminate)
+        deadline = time.time() + 15
+        while True:
+            try:
+                socket.create_connection(('127.0.0.1', self.port), timeout=0.5).close()
+                break
+            except OSError:
+                if first.poll() is not None or time.time() > deadline:
+                    self.fail('the first serve did not start listening')
+                time.sleep(0.2)
+        self.assert_one_line(self.serve())
+        self.assertIsNone(first.poll(), 'the first serve should keep running')
+
+    def test_port_held_by_another_program(self):
+        with socket.socket() as other:
+            other.bind(('127.0.0.1', self.port))
+            other.listen()
+            self.assert_one_line(self.serve())
 
 
 if __name__ == '__main__':

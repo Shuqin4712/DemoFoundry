@@ -53,5 +53,6 @@ def main(argv=None):
             sys.exit(f'Port {port} is not allowed here (permission denied). Choose another port with df serve <port>.')
         raise
     with server as s:
-        print(f'serving {os.path.abspath(root)} on http://127.0.0.1:{port} (no-store)')
+        # flush: run in the background with a pipe, the line (and the URL) would otherwise wait for exit
+        print(f'serving {os.path.abspath(root)} on http://127.0.0.1:{port} (no-store)', flush=True)
         s.serve_forever()

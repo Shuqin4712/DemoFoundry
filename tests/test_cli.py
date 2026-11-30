@@ -6,7 +6,7 @@ import socket
 import subprocess
 import sys
 import tempfile
-import time
+import threading
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -174,18 +174,16 @@ class ServePortTaken(unittest.TestCase):
 
     def test_second_serve_on_the_same_port(self):
         first = subprocess.Popen([sys.executable, '-m', 'demofoundry', 'serve', str(self.port)], cwd=self.cwd, env=self.env,
-                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding='utf-8')
+        self.addCleanup(first.stdout.close)
         self.addCleanup(first.wait)
         self.addCleanup(first.terminate)
-        deadline = time.time() + 15
-        while True:
-            try:
-                socket.create_connection(('127.0.0.1', self.port), timeout=0.5).close()
-                break
-            except OSError:
-                if first.poll() is not None or time.time() > deadline:
-                    self.fail('the first serve did not start listening')
-                time.sleep(0.2)
+        # serve prints its line after it holds the port; a probe connection timed out on a slow CI runner
+        ready = []
+        reader = threading.Thread(target=lambda: ready.append(first.stdout.readline()), daemon=True)
+        reader.start()
+        reader.join(60)
+        self.assertIn(f'127.0.0.1:{self.port}', ready[0] if ready else '', 'the first serve did not start')
         self.assert_one_line(self.serve())
         self.assertIsNone(first.poll(), 'the first serve should keep running')
 

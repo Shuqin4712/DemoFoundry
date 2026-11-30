@@ -5,10 +5,10 @@
 [English](README.md) · 一组 agent skill，支持 Claude Code 和 Codex · 基于 [HyperFrames](https://github.com/heygen-com/hyperframes) · Apache-2.0
 
 <p align="center">
-  <img src=".github/assets/orchard-command-palette.gif" alt="Orchard 第一集：用命令面板移动卡片" width="720">
+  <img src=".github/assets/orchard-command-palette.gif" alt="Orchard 第一集开头：用手拖卡片，引出问题" width="720">
 </p>
 
-<p align="center"><sub>Orchard 示例第一集（33 秒）。每一帧都由代码生成：没有录屏，也没用剪辑软件。<a href="https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0">看带声音的完整成片</a>。</sub></p>
+<p align="center"><sub>Orchard 示例第一集（共 33 秒）的前 8 秒。每一帧都由代码生成：没有录屏，也没用剪辑软件。<a href="https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0">看带声音的完整成片</a>。</sub></p>
 
 ## 视频渲染完就定型了，产品不会
 

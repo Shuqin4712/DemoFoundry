@@ -5,10 +5,10 @@
 [中文](README_CN.md) · Agent skills for Claude Code and Codex · Built on [HyperFrames](https://github.com/heygen-com/hyperframes) · Apache-2.0
 
 <p align="center">
-  <img src=".github/assets/orchard-command-palette.gif" alt="Orchard, episode 1: moving a card with the command palette" width="720">
+  <img src=".github/assets/orchard-command-palette.gif" alt="Orchard, episode 1: the opening, where a card is dragged by hand to set up the problem" width="720">
 </p>
 
-<p align="center"><sub>Episode 1 of the Orchard example (33 s). Every frame is generated from code: no screen recording, no video editor. <a href="https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0">Watch the full film with sound</a>.</sub></p>
+<p align="center"><sub>The first 8 seconds of Orchard episode 1 (33 s). Every frame is generated from code: no screen recording, no video editor. <a href="https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0">Watch the full film with sound</a>.</sub></p>
 
 ## A video is done when it renders. Your product isn't.
 

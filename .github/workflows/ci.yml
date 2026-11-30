@@ -68,6 +68,21 @@ jobs:
           DF_HF_CHECK: "1"
         run: uv run --locked --project ${{ env.ENGINE }} python -m unittest discover -s tests -v
 
+  hygiene:
+    name: No private names or local paths
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # This repo is the public mainline. Fail on names from the private product the engine
+      # grew out of, and on absolute home paths, so they never land in a commit.
+      - name: Forbidden words
+        run: |
+          if git grep -n -i -I -E 'zeemo|zeedemo|/Users/[A-Za-z]|C:\\Users\\' -- . ':!.github/workflows/ci.yml'; then
+            echo "::error::private product names or absolute home paths found (listed above)"
+            exit 1
+          fi
+
   skills:
     name: Skill metadata
     runs-on: ubuntu-latest
@@ -81,3 +96,31 @@ jobs:
           gh --version
           gh skill --help > /dev/null || { echo "::error::this runner's gh has no 'skill' command"; exit 1; }
           gh skill publish --dry-run
+
+  upstream-alert:
+    name: Open an issue when the weekly run fails
+    needs: [test, skills]
+    if: ${{ failure() && github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      # One open issue at a time: later failures comment on it instead of opening another.
+      - name: Open or update the upstream issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          hf="$(npm view hyperframes version 2>/dev/null || echo unknown)"
+          title="Weekly run against HyperFrames latest failed"
+          body="The scheduled CI run failed against HyperFrames ${hf}: ${RUN_URL}
+
+          Triage: if the failure comes from an upstream change, ship a patch release and pin \`render.py\` to the last good version until it's fixed."
+          n="$(gh issue list --state open --label upstream --search "\"$title\" in:title" --json number --jq '.[0].number // empty')"
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "Failed again against HyperFrames ${hf}: ${RUN_URL}"
+          else
+            gh issue create --title "$title" --label upstream --body "$body"
+          fi

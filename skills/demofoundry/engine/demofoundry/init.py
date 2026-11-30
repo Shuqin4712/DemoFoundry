@@ -64,7 +64,12 @@ def main(argv=None):
     root = Path(a.root).resolve()
     dest = root / 'demofoundry'
     if dest.exists():
-        sys.exit(f'✗ already exists: {dest}')
+        if dest.is_dir() and not any(dest.iterdir()):
+            pass  # Empty directory: initialise it normally (e.g. created first, or a half-stopped init).
+        elif dest.is_dir():
+            sys.exit(f'✗ already exists and is not empty: {dest}; remove it or run init with a different --root')
+        else:
+            sys.exit(f'✗ already exists and is not a directory: {dest}; remove it or run init with a different --root')
     copy_template(TEMPLATES / 'studio', dest, {'{{PRODUCT}}': a.product, '{{PREFIX}}': prefix})
     print(f'✓ created {dest} (prefix {prefix})')
 

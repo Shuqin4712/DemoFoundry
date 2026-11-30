@@ -47,6 +47,12 @@ class Studio(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn('already exists', r.stderr)
 
+    def test_refuses_nonempty_studio_with_guidance(self):
+        r = run('init', '--product', 'Acme', '--no-upstream', cwd=self.repo)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('not empty', r.stderr)
+        self.assertIn('--root', r.stderr)
+
     def test_episodes_number_up(self):
         self.assertEqual(run('new-episode', 'first-steps', cwd=self.repo).returncode, 0)
         self.assertEqual(run('new-episode', 'sharing', '--mode', 'auto', cwd=self.root).returncode, 0)
@@ -145,6 +151,16 @@ class Skills(unittest.TestCase):
             self.assertIn(f'name: {name}', head)
             description = head.split('description: ', 1)[1].split('\n', 1)[0]
             self.assertNotIn(': ', description, name)
+
+
+class InitEmptyDirectory(unittest.TestCase):
+    def test_empty_directory_is_initialised(self):
+        repo = tempfile.mkdtemp(prefix='df-cli-empty-')
+        self.addCleanup(shutil.rmtree, repo, True)
+        os.mkdir(os.path.join(repo, 'demofoundry'))
+        r = run('init', '--product', 'Acme', '--no-upstream', cwd=repo)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(os.path.exists(os.path.join(repo, 'demofoundry', 'demofoundry.json')))
 
 
 if __name__ == '__main__':

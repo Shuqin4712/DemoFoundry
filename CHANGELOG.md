@@ -4,6 +4,10 @@ All notable changes to DemoFoundry are listed here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Fixed
+
+- `df serve` on a taken port prints one line naming the port instead of a traceback. On Windows it now claims the port exclusively, so a second serve no longer shares a port with the first one.
+
 ## [0.1.0] - 2026-11-28
 
 First public release.

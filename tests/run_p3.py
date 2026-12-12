@@ -1,6 +1,6 @@
-"""Free end-to-end P3 smoke run in a separate workspace, keeping the byte baseline intact.
+"""Free smoke run from script text to a finished film, in a separate workspace that keeps the byte baseline intact.
 
-uv run --locked --extra local --project skills/demofoundry/engine python tests/run_p3.py --out .tmp/p3-smoke --render
+uv run --locked --extra local --project skills/demofoundry/engine python tests/run_p3.py --out .tmp/voice-smoke --render
 The first run downloads Kokoro and faster-whisper models. No API keys or paid services.
 """
 import argparse

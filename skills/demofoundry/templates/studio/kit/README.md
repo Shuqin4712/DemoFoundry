@@ -5,6 +5,10 @@ The product's UI, rebuilt as code. Only components that really passed QC get a â
 | Library | Evidence | QC |
 | --- | --- | --- |
 
+## Tokens
+
+`tokens.json` holds the product's colours, sizes and words; everything else reads them. To preview a redesign, put only what changes in `variants/<name>.json` and run `demofoundry regen --variant <name>`.
+
 ## Known differences
 
 None yet.

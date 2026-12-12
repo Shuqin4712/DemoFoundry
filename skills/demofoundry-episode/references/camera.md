@@ -6,8 +6,8 @@ The UI is code, so every subject's box is known. Shots are **computed** from tho
 
 ```python
 SHOT = {
-    'cards': lens.frame([ui.col_rect(COLS, i) for i in range(3)], RULES, text=ui.TEXT_BODY, fill=.9),
-    'pal':   lens.frame(PAL_BOX, RULES, layers=[(PAL_BOX, 70)], text=15.5, fill=.74),
+    'cards': lens.frame([ui.col_rect(COLS, i) for i in (1, 2)], RULES, text=ui.TEXT_BODY, fill=1.0, keep=ui.col_rect(COLS, 2), name='cards'),
+    'pal':   lens.frame(PAL_BOX, RULES, text=ui.TEXT_ROW, fill=.94, anchor='centre'),   # shown with lens.held, above the dark world
     'move':  lens.frame([...], RULES, within=(120, 60, 1680, 800)),   # leave the bottom band for a toast
 }
 ```

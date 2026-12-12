@@ -6,7 +6,7 @@
   gaps     narration plays while no animation runs, from the real timelines
   overlap  elements cover each other on screen, from projected bounding boxes
   framing  a shot's subject is too small on screen to read, or sits off centre (needs ``subjects``)
-  cues     a cue listed in SCRIPT.md has no picture event on its word (gen.py's W.event)
+  cues     a cue listed in SCRIPT.md has no picture event on its word (gen.py's w.event)
 
 A full run records the result in ``episode.json`` against the generated files, so
 regenerating asks for a new audit. A failure stops the episode; ``--only`` records nothing.

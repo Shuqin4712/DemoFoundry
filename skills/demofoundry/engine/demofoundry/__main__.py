@@ -2,18 +2,18 @@
 
   init         create demofoundry/ in a product repo
   doctor       check the machine
-  kit         build and track the product's kit
+  kit          build and track the product's kit
   new-episode  open an episode
   status       kit and episode progress
   episode      move an episode through stages and checkpoints
   check        run hyperframes check on an episode
   render       render an episode with its temp files kept inside it
-  audit        picture audits: stillness, narration gaps, overlaps
+  audit        picture audits: stillness, narration gaps, overlaps, framing, cues
   render-check check narration and loudness in a rendered film
   cover        render a cover from the product's template
   publish      assemble the publish folder
   voice-pause  add a pause or slow part of a take
-  tts          local Kokoro or ElevenLabs narration
+  tts          generated narration: local Kokoro, ElevenLabs or HeyGen
   srt          captions from final word times
   master       explicit two-pass final loudness normalization
   voice        recordings → aligned, checked, cut, laid-out narration

@@ -104,7 +104,7 @@ The user sees the table with the script; in auto mode, list it in the final repo
 
 ## Cues
 
-List the key words and the events they carry, one line each: `` - `sec2` `Edit` → click Edit; the copy appears ``. `gen.py` hangs those events on the same words with `W.event(...)`, and `df audit` checks every line.
+List the key words and the events they carry, one line each: `` - `sec2` `Edit` → click Edit; the copy appears ``. `gen.py` hangs those events on the same words with `w.event(...)`, and `df audit` checks every line.
 
 ## Revisions
 

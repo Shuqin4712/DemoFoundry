@@ -61,7 +61,7 @@ Moves that recur are written once, tuned, and called: `from demofoundry import r
 | `anticipate` | A pull-back before one big move per paragraph, sized to be seen on screen | `recipes.anticipate(tl, sel, t, dx=-30)` |
 | `seam_html` + `land(seam=...)` | The visual click as something seats: a feathered line along its bottom edge | put `recipes.seam_html('seam', w)` in the card's layer |
 
-Orchard shows each: `move_card` in episode 1, `lift`/`land` under a cursor drag in episode 2, `accelerating` is there for a deal of many things. Rules the recipes already follow, so a hand-written move must too: the destination is a real slot in the layout, never a spot floating above it; the column makes room before the card lands; only the protagonist gets light.
+Orchard shows `move_card` in episode 1 and `lift`/`land` under a cursor drag in both. Rules the recipes already follow, so a hand-written move must too: the destination is a real slot in the layout, never a spot floating above it; the column makes room before the card lands; only the protagonist gets light.
 
 ## Finish
 
@@ -86,7 +86,7 @@ HyperFrames can blur fast motion (`data-motion-blur="on"` on a composition's roo
 
 Make one format: the first in `demofoundry.json` (16:9 unless the user said otherwise). Another format is a deliverable of its own: make it only when the user asks for it.
 
-When they do, add it to `formats` (e.g. `"vertical": [1080, 1920]`) and give the series a layout for it: headline position, toast, framing areas, and captions if it will be watched without sound. `df gen <ep> --format vertical` writes `<ep>/formats/vertical/`, its own HyperFrames project; `df render <ep> --format vertical` renders it. Never branch the story by format:
+When they do, list both in `formats`, the main one first because the first is the default: `"formats": {"wide": [1920, 1080], "vertical": [1080, 1920]}` (it replaces `canvas`). Give the series a layout for it: headline position, toast, framing areas, and captions if it will be watched without sound. `df gen <ep> --format vertical` writes `<ep>/formats/vertical/`, its own HyperFrames project; `df render <ep> --format vertical` renders it. Never branch the story by format:
 
 - Give shots several subjects with `lens.fit([...])`, most context first. A narrow frame then shows less UI, never smaller text.
 - Areas are fractions of the canvas (`lens.area`) or come from the series (`F.above_toast`), never pixel rects.

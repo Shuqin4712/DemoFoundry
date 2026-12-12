@@ -29,7 +29,7 @@ H = 540                                           # each half is scaled to this 
 def init(ep):
     cues = Path(ep) / '_build' / 'cues.json'
     if not cues.is_file():
-        sys.exit('✗ no _build/cues.json: hang events with W.event(...), call W.write_timeline(ROOT) and generate')
+        sys.exit('✗ no _build/cues.json: hang events with w.event(...), call w.write_timeline(S.out) and generate')
     out = Path(ep) / 'compare.json'
     old = {round(r['t'], 2): r for r in json.loads(out.read_text(encoding='utf-8'))} if out.is_file() else {}
     rows = []

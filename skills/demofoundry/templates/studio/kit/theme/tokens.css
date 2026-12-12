@@ -1,4 +1,4 @@
-/* {{PRODUCT}} tokens: the only source of colours. Every value names where it was sampled. */
+/* {{PRODUCT}}: the scale unit and the font. Colours, sizes and words live in kit/tokens.json. */
 :root {
   --{{PREFIX}}-u: 1;
   --{{PREFIX}}-font: sans-serif;

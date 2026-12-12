@@ -52,7 +52,7 @@ Below, `df` stands for that prefix. Never run the engine with system `python3`.
 | A component the episode needs but the kit lacks | `demofoundry-kit`, then back to the episode |
 | The voice, its speed or a pronunciation; their own recording; music, its level or licence | `demofoundry-audio` |
 | Progress | `df status`, and answer in words |
-| Motion that only code can do: exploded view, 3D camera, UI assembly, state morph | `demofoundry-episode`, `visuals` stage |
+| Motion that only code can do: exploded view, change of world, UI assembly, state morph | `demofoundry-episode`, `visuals` stage |
 
 v1 makes narrated tutorials only. For operation demos with no voice, simulated UI screenshots or music-only motion films, say they are planned and not available yet.
 

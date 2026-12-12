@@ -13,7 +13,7 @@ Start from the selling point in `kit/PRODUCT.md`. Its problem, path, output and 
 
 ## Narration
 
-Budget about 2.6–2.9 words a second; leave silent room for cursor work. Total <n> words, about <n> s.
+Budget about 2.4–2.9 words a second over the whole film; leave silent room for cursor work. Total <n> words, about <n> s.
 
 Order the rows problem → why this feature → steps → what you get → what you do with it.
 

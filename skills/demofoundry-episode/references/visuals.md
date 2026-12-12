@@ -12,21 +12,34 @@ Look at the contact sheet after every change. A picture is judged by looking at 
 
 ## Shape of a `gen.py`
 
-1. **Load the kit.** `ui = S.ui()` for components, `SE = S.kit_module('series.py')` for the product's series: look, framing rules, board, opening, closing, `write`. The episode never redefines what the series owns.
+1. **Load the kit.** `SE = S.kit_module('series.py')` for the product's series (worlds, framing rules, opening, closing, `write`), `ui = SE.ui` for components, `T = SE.T` for colours and labels. The episode never redefines what the series owns, and never writes a hex value or a button label: `T.color('accent')`, `T.text('review')`. A redesign reaches it only through those.
 2. **Times come from words.** `w('sec2', 'Enter')` is the global time of that word. Never type a second: a new take must stay in sync.
 3. **The world comes from geometry.** Every box comes from the kit: `ui.card_rect(...)`, `ui.col_rect(...)`, `ui.palette_h(...)`. Nothing is measured off a screenshot.
 4. **Shots are computed.** `lens.frame(boxes, RULES, text=..., layers=..., within=...)`; see [camera.md](camera.md).
-5. **Opening → selling point → closing.** `SE.opening(...)`, then the beats this episode is about, then `SE.closing(...)`, then `SE.write(...)`.
+5. **Opening → selling point → closing.** `F.opening(...)`, then the beats this episode is about, then `F.closing(...)`, then `F.write(...)`.
 
-## Stage
+## Place
 
-The stage is what surrounds the product: background, light, type, transitions. It serves the UI, never competes with it.
+A product in a black room looks like every other generated film. Give it a place: somewhere only this product would be, with its own light. Design it once, with the first episode, in `series.py` (`light.World`).
 
-- **Write the LOOK first**, at the top of `series.py`: one comment block with every value in it, taken from the product's tokens (kit CSS, source, Figma variables, or `npx hyperframes capture <url>` for a live product's colours and fonts): stage colours and lights, the UI's own ground, ink and accent, type for headline, name and tagline (size, weight, tracking), the reading floor. Orchard's is the example. A look that cannot be written as numbers is being made with effects.
-- Derive it from the product: its ground colour, accent and type. A dark-chromed app sits well on a near-black stage with one soft glow in its accent; a white document app may want a pale stage.
-- Add nothing the product's own look would not wear. A saturated gradient, neon glow or tilted 3D floor that the product lacks reads as a template and pulls the eye off the subject.
-- Depth, light and motion exist to direct attention: dim what is not the subject, light what is, move the camera to where the next action happens.
-- The series sets the stage once, at the first episode's `look` checkpoint, and every episode reuses it.
+- **Find it in the product**: its name, its material, where and when people use it. Orchard is named after an orchard, so its films happen against a wall with leaf shadow moving over it. A finance tool might live on ledger paper, a night-shift tool in a room with one lamp on. Write the reason in the comment at the top of `series.py`; a place with no reason is a wallpaper.
+- **Two worlds, with a job each.** One to look in, one to act in. Orchard's day world holds the board; pressing ⌘K or a button opens the dark one (`light.flood`) from that exact point, and finishing closes it into the thing that changed (`light.drain`). The viewer always knows which they are in.
+- **Light can tell the story.** Episode 2 shows three days of waiting by letting the light leave and come back twice (`light.nights`). Ask what the world could do before adding a label.
+- **Contrast with the interface.** A light interface reads best on a mid-tone ground, a dark one on a pale or warm ground. Look at a frame at thumbnail size: the interface must be the first thing seen.
+- **It stays behind.** Shadows and vignettes live in the ground, never over the interface. The only thing in it that moves during a hold is the light (`light.sway`).
+- **No defaults**: no black stage with a glow, no blue-purple gradient, no tilted floor. If another product could use it unchanged, it is not designed yet.
+
+Write it as numbers in one LOOK comment (colour tokens, type sizes and weights, reading floor).
+
+## One thing carries the film
+
+Pick one real object of the product (a card, a file, a message) and let everything happen to it. It fills the first frame, large, with the headline. The camera pulls back and finds it in the product. It folds into the control that acts on it (`lens.fold`), comes out changed, and is what other people see at the end. The viewer follows a thing, not a tour of screens, and every transition has something to travel with.
+
+Give that object something to look at. A board of grey text rows is dull at any zoom: use realistic content, with the images, colours and people the product really shows.
+
+## Show only what the beat is about
+
+Because the interface is parts, it can be taken apart. `F.isolate(tl, t, (1, 2))` sends the window away and leaves two columns on the wall; `lens.held(...)` draws a palette above the dark world at the size a shot would give it. Prefer this to cropping into a full window: a crop cuts sentences in half at both edges. When the neighbours must stay, step them back with `F.spotlight`.
 
 Video facts the engine checks when it writes the look (`look.lint`, printed by `df gen`): a light that adds fewer than 8 brightness levels over the ground disappears or bands after compression (raise it to an atmosphere of 15–25 % or drop it); a gradient ground needs a little grain. The ground is always radial: a full-screen linear gradient on a dark ground bands in H.264.
 
@@ -42,13 +55,13 @@ Moves that recur are written once, tuned, and called: `from demofoundry import r
 
 | Recipe | For | Call |
 | --- | --- | --- |
-| `move_card` | A card, row or node that travels to a real slot: lift, an arc through depth, seat with a press | `recipes.move_card(tl, '#es-hot', '#hot', t_lift, t_fly, dx, dy, ring='#5b5bd6')` |
+| `move_card` | A card, row or node that travels to a real slot: lift, an arc through depth, seat with a press | `recipes.move_card(tl, '#es-hot', '#hot', t_lift, t_fly, dx, dy, ring=T.color('accent'))` |
 | `lift` / `land` | The same when something else drives the travel (a cursor drag) | `recipes.lift(...)` on the press, `recipes.land(...)` on the drop |
 | `accelerating` | Many things arriving: cue times whose gaps shrink, so they pour in rather than tick | `for p, t in zip(parts, recipes.accelerating(len(parts), start))` |
 | `anticipate` | A pull-back before one big move per paragraph, sized to be seen on screen | `recipes.anticipate(tl, sel, t, dx=-30)` |
 | `seam_html` + `land(seam=...)` | The visual click as something seats: a feathered line along its bottom edge | put `recipes.seam_html('seam', w)` in the card's layer |
 
-Orchard shows each: `move_card` in episode 1, `lift`/`land` under a cursor drag in episode 2, `accelerating` in the series opening. Rules the recipes already follow, so a hand-written move must too: the destination is a real slot in the layout, never a spot floating above it; the column makes room before the card lands; only the protagonist gets light.
+Orchard shows each: `move_card` in episode 1, `lift`/`land` under a cursor drag in episode 2, `accelerating` is there for a deal of many things. Rules the recipes already follow, so a hand-written move must too: the destination is a real slot in the layout, never a spot floating above it; the column makes room before the card lands; only the protagonist gets light.
 
 ## Finish
 
@@ -59,7 +72,8 @@ Choose eases by what the motion does: `polish.ROLE['enter']` for arrivals (long 
 - One block per narration line; the comment names the word it hangs on.
 - Product states change by class (`tl.set(sel, {className: ...})`) or by swapping two drawn states at one instant. Never two fades a few hundredths apart: that flickers.
 - A thing the film moves on its own (a card that flies, a sheet that slides) is drawn outside the window as its own layer, at the same world position, and left out of the window (`skip=`).
-- Behind an overlay, push the board back with the series' `board_back` (shade + blur) and bring it back after.
+- Something that enters uses `tl.enter(sel, from, to, t)`, never a bare `fromto` from `autoAlpha: 0`: that leaves it visible until its turn, so it flashes in place, vanishes, then enters.
+- A panel that opens over a change of world is solid within 0.1 s. A half-clear panel over two worlds is mud.
 - Keys pressed on a keyboard show as key caps (`look.keys`); a pointer action uses the cursor (`stage.Cursor(tl, rig)`), which resolves world points through the rig. The cursor needs its element in the screen layer (`stage.cursor_svg(S.theme)` in `OVER`) and its style (`stage.cursor_css(S.theme)`): without them it moves invisibly.
 - No `onUpdate`, timers or `Math.random`. A derived motion is a real tween, or seeking breaks.
 - HyperFrames layout checks read masked or deliberately covered elements as faults. Mark the layer that covers on purpose (`data-layout-allow-overlap`, `data-layout-allow-occlusion`); never hide a real overlap that way. Text deliberately shaded behind an overlay still fails contrast: say so in the report rather than brightening the backdrop.
@@ -80,6 +94,16 @@ When they do, add it to `formats` (e.g. `"vertical": [1080, 1920]`) and give the
 ## Sound
 
 Cue interface sound at the moment its picture happens: `snd = sfx.Sound()`, `snd.at(t, 'key' | 'click' | 'pop' | 'whoosh' | 'tick' | 'chime' | 'spark', gain)`, and pass `snd` to the series' `write`. The sounds are synthesised, so they need no licence. Music still needs a licensed track (`demofoundry-audio`); without one there is none.
+
+## Watch the motion, not only the frames
+
+Snapshots show poses. After rendering, cut the busiest moments into strips and read them frame by frame: every entrance, every change of world, every landing.
+
+```bash
+ffmpeg -ss 12.8 -i renders/<ep>.mp4 -vf "fps=20,scale=480:-1,tile=5x4" -frames:v 1 strip.jpg
+```
+
+Look for: something that shows before it enters, two copies of one thing, a number that changes before its cause, a panel over the headline, a frame with nothing in it.
 
 ## Before you call a change done
 

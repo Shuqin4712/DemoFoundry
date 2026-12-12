@@ -2,204 +2,223 @@
 
   demofoundry gen <skills>/demofoundry/examples/orchard/demofoundry/episodes/02-automations
 
-Selling point 2 in kit/PRODUCT.md: the board follows up for you. Teaching order:
-the problem (a card waiting in review), why a rule, where Automations lives, the
-rule said in words, the drag that runs it, and who hears about it. Opening,
-closing, look and board come from kit/series.py, the same as every Orchard film.
+Selling point 2 in kit/PRODUCT.md: reviews that start themselves. Teaching order: the problem
+(a card waits until someone remembers), the rule, where it lives, writing it as a sentence,
+an ordinary drag, and what now happens by itself. Same worlds, opening and closing as every
+Orchard film (kit/series.py); time passing is told with the orchard's own light.
 """
 import os
 
-from demofoundry import cues, hf, lens, look, polish, recipes, sfx, stage, studio
+from demofoundry import cues, hf, lens, light, look, polish, recipes, sfx, stage, studio
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 S = studio.Studio(ROOT)
-ui = S.ui()
 SE = S.kit_module('series.py')
+ui, T = SE.ui, SE.T
 KIT = S.sync_kit()
 w = cues.Cues(ROOT, 'voice/final')
-TOTAL = w.total
-F = SE.Series(S)                                # this format's layout, rules and shared shots
+F = SE.Series(S, w)
 COLS, RULES = SE.BOARD, F.rules
+ACC = T.color('accent')
 
 # ───────────────────────── world ─────────────────────────
-HOT = (1, 1)                                    # ORC-139, the card the viewer drags
-HOT_CARD = COLS[1].cards[1]
-SRC = ui.card_rect(COLS, *HOT)
-DST = ui.slot_rect(COLS, 2, 0, lines=HOT_CARD.lines)
-SHIFT = ui.card_h(HOT_CARD.lines) + ui.CARD_GAP
-RULE_ROWS = [
-    ('WHEN', [('trig', 'Pick a trigger', 'Card moves to'),
-              ('stat', 'Pick a status', '<span class="or-ring" style="border-color:#5b5bd6"></span>In review')]),
-    ('THEN', [('act1', 'Add an action', 'Assign'),
-              ('who', 'Someone', f'{ui.avatar("AL")}Alex Lee')]),
-    ('AND', [('act2', 'Add an action', 'Notify'),
-             ('chan', 'A channel', '#review')]),
+WAITING, MOVING = (2, 0), (1, 0)                # the report card waits; the onboarding card is the one dragged
+WAIT_CARD, HOT_CARD = COLS[2].cards[0], COLS[1].cards[0]
+WAIT, SRC = ui.card_rect(COLS, *WAITING), ui.card_rect(COLS, *MOVING)
+DST = ui.slot_rect(COLS, 2, 0, HOT_CARD)
+DX, DY = DST[0] - SRC[0], DST[1] - SRC[1]
+SHIFT = ui.card_h(HOT_CARD) + ui.CARD_GAP
+N1, N2 = len(COLS[1].cards), len(COLS[2].cards)
+GOAL = T.text('review')
+BTN = ui.AUTO_BTN
+RULE = [
+    ('When', [('trig', 'Pick a trigger', 'Card moves to'),
+              ('stat', 'Pick a status', f'<span class="or-ring" style="border-color:{T.var("ring_review")}"></span>{GOAL}')]),
+    ('Then', [('act1', 'Add an action', 'Assign'), ('who', 'Someone', f'{ui.avatar("AL")}Alex Lee')]),
+    ('And', [('act2', 'Add an action', 'Notify'), ('chan', 'A channel', T.text('channel'))]),
 ]
-AUTO = (ui.WIN_W / 2 - ui.AUTO_W / 2 + 60, 150)          # a centred sheet over the board
-AUTO_BOX = (*AUTO, ui.AUTO_W, ui.automation_h(len(RULE_ROWS)))
-Z_AUTO = 60
-CARD_C = (SRC[0] + SRC[2] * .42, SRC[1] + SRC[3] * .45)    # where the cursor grabs the card
-WAIT = ui.card_rect(COLS, 2, 0)                            # ORC-128, already waiting in In review
-BTN = ui.AUTO_BTN                                          # Automations, in the top bar
-BTN_C = (BTN[0] + BTN[2] * .55, BTN[1] + BTN[3] * .55)
+AUTO_BOX = (0, 0, ui.AUTO_W, ui.automation_h(len(RULE)))
+CHAN = (ui.col_x(2) + ui.COL_W + 36, ui.BOARD_Y, ui.CHAN_W, 312)
 
+top_of = lambda a, b, h=470: (ui.col_x(a), ui.BOARD_Y, ui.col_x(b) + ui.COL_W - ui.col_x(a), h)
 SHOT = {
-    'review': lens.frame([ui.col_rect(COLS, 1), ui.col_rect(COLS, 2)], RULES, text=ui.TEXT_BODY, fill=.9),
-    'wait': lens.frame([WAIT, ui.col_rect(COLS, 2)], RULES, text=ui.TEXT_BODY, fill=.62),   # lean in on the waiting card
-    'button': lens.frame((BTN[0] - 220, 0, BTN[2] + 520, ui.TOP_H + 170), RULES, text=13.5, fill=.8),
-    'auto': lens.frame(AUTO_BOX, RULES, layers=[(AUTO_BOX, Z_AUTO)], text=16, fill=.8),
-    'move': lens.frame([ui.col_rect(COLS, 1), ui.col_rect(COLS, 2, extra=SHIFT)], RULES, text=ui.TEXT_BODY,
-                       fill=.92, within=F.above_toast),
+    'wait': F.top_at(lens.frame(top_of(2, 2, 300), RULES, text=ui.TEXT_BODY, fill=.84), ui.BOARD_Y, 60),
+    'button': lens.frame((BTN[0] - 30, 0, ui.WIN_W - BTN[0] + 30, 190), RULES, text=ui.TEXT_BAR, fill=1.0, anchor='centre'),
+    'auto': lens.frame(AUTO_BOX, RULES, text=ui.TEXT_ROW, fill=.9, anchor='centre'),
+    'move': lens.frame(top_of(1, 2, 490), RULES, text=ui.TEXT_BODY, fill=1.0, keep=top_of(1, 2, 400), name='move'),
+    'result': F.top_at(lens.frame((ui.col_x(2), ui.BOARD_Y, CHAN[0] + CHAN[2] - ui.col_x(2), 400), RULES, text=ui.TEXT_BODY, fill=1.0), ui.BOARD_Y, 70),
 }
 
 tl = hf.Timeline()
-snd = sfx.Sound()                               # interface sound, cued with the picture
-rig = lens.Rig(tl, F.shots['open0'], RULES)
+snd = sfx.Sound()
+rig = lens.Rig(tl, F.macro(WAIT), RULES)
 rig.init_state()
 cur = stage.Cursor(tl, rig, size=S.theme.cursor_size)
 cur.init_state()
 
-after = ui.Card(HOT_CARD.cid, HOT_CARD.title, HOT_CARD.label, 'AL', HOT_CARD.due, HOT_CARD.pri, HOT_CARD.lines)
+
+def layer(lid, rect, html):
+    return (f'<div class="es-layer" id="{lid}" data-layout-allow-overlap="" data-layout-allow-occlusion="" '
+            f'style="left:{rect[0]}px;top:{rect[1]}px;width:{rect[2]}px;height:{rect[3]}px">{html}</div>')
+
+
 WAIT_TXT = ('Waiting 1 day', 'Waiting 2 days', 'Waiting 3 days')
 WORLD = [
-    SE.glow(),
-    ui.window('w', 0, 0, COLS, skip={HOT}, counts2={1: 2, 2: 3}),
-    SE.dim_layer(30),
-    f'<div class="es-layer" id="es-hot" data-layout-allow-overlap="" style="left:{SRC[0]}px;top:{SRC[1]}px">'
-    f'{ui.card("hot", HOT_CARD, 0, 0)}{ui.card("hot2", after, 0, 0)}'
-    f'<div style="position:absolute;left:{SRC[2] - 128}px;top:-13px">{ui.badge("ran", "Automation ran")}</div></div>',
-    f'<div class="es-layer" id="es-auto" data-layout-allow-overlap="" data-layout-allow-occlusion="" style="left:0;top:0;transform:translateZ({Z_AUTO}px)">'
-    + ui.automation('au', *AUTO, RULE_ROWS) + '</div>',
-    # the problem beat: how long the card in review has been waiting (explanatory, not product UI)
-    f'<div class="es-layer" id="es-wait" data-layout-allow-overlap="" data-layout-allow-occlusion="" style="left:{WAIT[0] + WAIT[2] - 118}px;top:{WAIT[1] - 12}px">'
-    + ''.join(f'<span class="es-wait" id="wait{i}">{t}</span>' for i, t in enumerate(WAIT_TXT))
-    + '<span class="es-wait es-rule" id="wait-rule"><i class="or-bolt"></i>Ask a reviewer, every time</span></div>',
-    # the recall at the end: the next card was asked for at once
-    f'<div class="es-layer" id="es-now" data-layout-allow-overlap="" data-layout-allow-occlusion="" style="left:{DST[0] + DST[2] - 172}px;top:{DST[1] - 13}px">'
-    '<span class="es-wait es-ok">Review asked · just now</span></div>',
+    ui.window('w', COLS, skip={WAITING, MOVING}, counts2={1: N1 - 1, 2: N2 + 1}),
+    ui.channel('ch', *CHAN[:2], CHAN[3], [
+        ('m0', 'MK', '9:12', 'Sprint demo is on Thursday at 3.'),
+        ('m1', None, 'just now', f'<b>@Alex</b> {HOT_CARD.title} is ready for your review.'),
+        ('m2', 'AL', 'just now', 'On it.')]),
+    layer('es-hot', WAIT, ui.card('wait', WAIT_CARD)
+          + '<div class="es-tags">' + ''.join(ui.badge(f'wait{i}', t, 'wait') for i, t in enumerate(WAIT_TXT)) + ui.badge('wrule', 'Ask a reviewer, every time', 'rule') + '</div>'),
+    layer('es-drag', SRC, ui.card('drag', HOT_CARD)
+          + f'<div class="es-tags">{ui.badge("ran", "Automation ran")}{ui.badge("now", "Review asked just now", "ok")}</div>'),
 ]
-OVER = ['<div class="or-toast or-ui" id="toast" data-layout-allow-overlap=""><i></i><span><b>Alex</b> was asked to review <b>ORC-139</b> · posted in <u>#review</u></span></div>',
+OVER = [light.nights_html(),
+        F.held('auto-at', ui.automation('au', 0, 0, RULE), 0, 0, SHOT['auto']),
         stage.cursor_svg(S.theme).replace('id="es-cur"', 'id="es-cur" data-layout-allow-overflow=""')]
-tl.init('#toast', '{xPercent: -50, scale: 2.3, transformOrigin: "50% 100%"}')       # 13.5px text reads at about 31px
-for sel in ('#es-auto', '#es-dim', '#toast', '#hot2', '#ran', '#w-n1b', '#w-n2b', '#es-wait', '#wait1', '#wait2', '#wait-rule', '#es-now'):
+for sel in ('#au', '#wait0', '#wait1', '#wait2', '#wrule', '#ran', '#now', '#w-n1b', '#w-n2b', '#ch', '#ch-m1', '#ch-m2', '#es-drag'):
     tl.init(sel, '{autoAlpha: 0}')
-tl.init('#es-wait', '{z: 12}'); tl.init('#es-now', '{z: 12}')
 
-# ───────────────────────── opening (series) + the problem ─────────────────────────
-OVER.insert(0, F.opening(tl, rig, 'Let the board do the follow-up.', 6, ['follow-up.'],
-                          title_at=w('sec0', 'A'), title_out_at=w('sec0', 'waits,') - 0.6, extra=['es-hot']))
-t = F.go_to(rig, 3.45, SHOT['review'])                                    # reason: come close to the card that is waiting
+
+def tag_in(sel, t, d=.42):
+    """A tag pops on the card's edge."""
+    tl.enter(sel, '{autoAlpha: 0, scale: .6, y: 10, transformOrigin: "100% 100%"}', f'{{autoAlpha: 1, scale: 1, y: 0, duration: {d}, ease: "back.out(1.9)"}}', t)
+
+
+# ───────────────────────── "A card lands in In review, and then it waits, until someone remembers to ask for a review." ─────────────────────────
+OVER.insert(0, F.opening(tl, rig, WAIT, 'Let the board do the follow-up.', 6, ['follow-up'],
+                         pull_at=w('sec0', 'A') - .08, out_at=w('sec0', 'review') + .1, apart={WAITING, MOVING}, extra=('es-drag',)))
+snd.at(.1, 'tick', .5); snd.at(w('sec0', 'A'), 'whoosh', .35)
+t = rig.glide(w('sec0', 'review') + .22, SHOT['wait'], d=.95)            # reason: close to the card nobody is looking at
+F.spotlight(tl, t - .5, w('sec1', 'rule') + .2, apart={WAITING, MOVING})
+tl.to('#es-drag', '{opacity: .38, duration: .3}', t - .5); tl.to('#es-drag', '{opacity: 1, duration: .35}', w('sec1', 'rule') + .2)
 t_wait = w.event('sec0', 'waits,', 'the waiting badge appears')
-tl.js(f'// "waits" {t_wait}: ORC-128 has been in review a while')
-tl.fromto('#es-wait', '{autoAlpha: 0, y: 8}', '{autoAlpha: 1, y: 0, duration: .35, ease: "back.out(2)"}', t_wait)
-for i, word in ((1, 'someone'), (2, 'remembers')):                       # the days tick on while nobody acts
-    tc = w(f'sec0', word)
-    tl.set(f'#wait{i - 1}', '{autoAlpha: 0}', tc); tl.set(f'#wait{i}', '{autoAlpha: 1}', tc)
-    snd.at(tc, 'tick', 0.25)
-t = F.lean_in(rig, w('sec0', 'remembers') + 0.1, SHOT['wait'])   # reason: lean in while the days add up
-t_turn = w.event('sec1', 'turns', 'the waiting badge becomes a rule')
-tl.js(f'// "turns" {t_turn}: state morph, the reminder becomes a rule')
-tl.to('#wait2', '{autoAlpha: 0, scale: .9, duration: .2, ease: "power2.in"}', t_turn)
-tl.fromto('#wait-rule', '{autoAlpha: 0, scale: .8}', '{autoAlpha: 1, scale: 1, duration: .45, ease: "back.out(2)"}', t_turn + 0.15)
-snd.at(t_turn + 0.15, 'spark', 0.4)
-tl.to('#es-wait', '{autoAlpha: 0, y: -6, duration: .3}', w('sec1', 'rule.') + 0.25)
+tag_in('#wait0', t_wait)
+snd.at(t_wait, 'pop', .3)
+t_n1, t_n2 = w('sec0', 'until') + .42, w('sec0', 'remembers') + .02       # two nights go by
+tl.js(f'// nights at {round(t_n1, 2)} and {round(t_n2, 2)}: the light leaves and comes back, the card is still there')
+light.nights(tl, (t_n1, t_n2), d=.6)
+for i, tn in ((1, t_n1), (2, t_n2)):
+    tl.set(f'#wait{i - 1}', '{autoAlpha: 0}', tn); tl.set(f'#wait{i}', '{autoAlpha: 1}', tn)
+    snd.at(tn, 'tick', .3)
+t_ask = w('sec0', 'ask')
+tl.to('#wait2', '{scale: 1.14, duration: .22, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "100% 100%"}', t_ask)
 
 # ───────────────────────── "An automation turns that reminder into a rule. Open Automations from the top bar." ─────────────────────────
-t = F.go_to(rig, w('sec1', 'rule.') + 0.35, SHOT['button'])               # reason: where Automations lives
-cur.enter(t, *BTN_C, d=0.3)
-t_btn = max(w.event('sec1', 'Automations', 'Automations clicked in the top bar'), t + 0.32)
-tl.to('#w-autobtn', '{boxShadow: "0 0 0 3px rgba(247,107,21,.55)", duration: .25}', t_btn - 0.3)
+t_turn = w.event('sec1', 'turns', 'the waiting badge becomes a rule')
+tl.to('#wait2', '{autoAlpha: 0, scaleX: 1.5, scaleY: 1, duration: .16, ease: "power2.in", transformOrigin: "100% 50%"}', t_turn)
+tl.enter('#wrule', '{autoAlpha: 0, scaleX: .6, transformOrigin: "100% 50%"}', '{autoAlpha: 1, scaleX: 1, duration: .4, ease: "expo.out"}', t_turn + .12)
+snd.at(t_turn + .12, 'spark', .4)
+tl.to('#wrule', '{autoAlpha: 0, y: -8, duration: .25, ease: "power2.in"}', w('sec1', 'rule') + .25)
+t = rig.glide(w('sec1', 'rule') + .1, SHOT['button'], d=.8)               # reason: where Automations lives
+BTN_C = (BTN[0] + BTN[2] * .6, BTN[1] + BTN[3] * .62)
+cur.enter(t, *BTN_C, d=.3)
+t_btn = max(w.event('sec1', 'Automations', 'Automations clicked in the top bar', lead=.1), t + .32)
+tl.fromto('#w-autobtn', f'{{boxShadow: "0 0 0 0px {T.rgba("accent", 0)}"}}', f'{{boxShadow: "0 0 0 4px {T.rgba("accent", .9)}", duration: .22, ease: "power2.out"}}', t_btn - .16)
 cur.click(t_btn)
 snd.at(t_btn, 'click')
-t_open = t_btn + 0.35
-cur.exit(t_open)
-tl.to('#w-autobtn', '{boxShadow: "0 0 0 0px rgba(247,107,21,0)", duration: .3}', t_open)
-tl.js(f'// the sheet opens {t_open}')
-tl.fromto('#au', '{y: 26, scale: .97, transformOrigin: "50% 0%"}', '{y: 0, scale: 1, duration: .5, ease: "expo.out"}', t_open)
-tl.to('#es-auto', '{autoAlpha: 1, duration: .22}', t_open)
-snd.at(t_open, 'pop')
-t = F.open_over(tl, rig, t_open, SHOT['auto'])                            # reason: the rule is the subject now
 
-# ───────────────────────── the rule fills in as it is said ─────────────────────────
-for chip, word, n, what in (('trig', 'moves', 1, 'WHEN Card moves to'), ('stat', 'review,', 1, 'In review'),
-                            ('act1', 'assign', 1, 'THEN Assign'), ('who', 'Alex,', 1, 'Alex Lee'),
-                            ('act2', 'notify', 1, 'AND Notify'), ('chan', 'channel.', 1, '#review')):
-    tc = w.event('sec2', word, f'chip fills: {what}', lead=-0.05, n=n)
-    tl.set(f'#au-{chip}-e', '{autoAlpha: 0}', tc)
-    tl.fromto(f'#au-{chip}-f', '{autoAlpha: 0, scale: .86}', '{autoAlpha: 1, scale: 1, duration: .38, ease: "back.out(2)"}', tc)
-    snd.at(tc, 'click', 0.3)
-t_save = w.event('sec2', 'save', 'the rule switches on and Save rule is pressed')
-tl.set('#au-on', '{className: "or-toggle is-on"}', t_save - 0.1)
-tl.to('#au-save', '{scale: .94, duration: .1, ease: "power2.in"}', t_save + 0.15)
-snd.at(t_save + 0.15, 'click')
-tl.to('#au-save', '{scale: 1, duration: .2, ease: "power2.out"}', t_save + 0.26)
-t_close = w.end['sec2'] + 0.25
-tl.to('#au', '{y: 16, scale: .98, duration: .3, ease: "power2.in"}', t_close)
-tl.to('#es-auto', '{autoAlpha: 0, duration: .28, ease: "power2.in"}', t_close)
+# the click opens the dark world: a rule is being written
+t_open = round(t_btn + .16, 3)
+bx, by, _ = F.place(*BTN_C, SHOT['button'])
+t_dark = F.enter_focus(tl, t_open, (bx, by))
+snd.at(t_open, 'whoosh', .5); snd.at(t_open + .2, 'pop')
+tl.to('#es-cur', '{autoAlpha: 0, duration: .14}', t_open + .12)
+tl.enter('#au', '{y: 74, scale: .9, transformOrigin: "60% 0%"}', '{y: 0, scale: 1, duration: .65, ease: "expo.out"}', t_open + .27)
+tl.to('#au', '{autoAlpha: 1, duration: .1}', t_open + .27)                # solid at once: a half-clear panel over two worlds is mud
+F.isolate(tl, t_dark, (1, 2), d=.01)                                      # under the dark, the window clears down to the two columns
+tl.set('#w-autobtn', '{clearProps: "boxShadow"}', t_dark)
+rig.glide(t_dark, SHOT['move'], d=.6)                                     # and the camera goes to where the rule will act
+
+# ───────────────────────── "When a card moves to In review, assign Alex, and notify the review channel. Then save the rule." ─────────────────────────
+for chip, word, n, what in (('trig', 'moves', 1, 'When Card moves to'), ('stat', 'review,', 1, GOAL),
+                            ('act1', 'assign', 1, 'Then Assign'), ('who', 'Alex,', 1, 'Alex Lee'),
+                            ('act2', 'notify', 1, 'And Notify'), ('chan', 'channel.', 1, T.text('channel'))):
+    tc = w.event('sec2', word, f'chip fills: {what}', lead=-.05, n=n)
+    tl.to(f'#au-{chip}-e', '{autoAlpha: 0, duration: .1}', tc)
+    tl.enter(f'#au-{chip}-f', '{autoAlpha: 0, scale: .8, transformOrigin: "0% 50%"}', '{autoAlpha: 1, scale: 1, duration: .4, ease: "back.out(1.7)"}', tc)
+    snd.at(tc, 'click', .3)
+ax, ay, ak = F.place(0, 0, SHOT['auto'])
+sx, sy = ax + (ui.AUTO_W - 70) * ak, ay + (AUTO_BOX[3] - 34) * ak         # Save rule, on the screen
+t_save = w.event('sec2', 'save', 'the rule switches on and Save rule is pressed', lead=.12)
+tl.set('#es-cur', f'{{x: {round(sx - cur.tipx, 1)}, y: {cur.below}, autoAlpha: 1}}', t_save - .62)
+tl.to('#es-cur', f'{{y: {round(sy - cur.tipy, 1)}, duration: .46, ease: "power3.out"}}', t_save - .62)
+cur.click(t_save)
+tl.to('#au-save', '{scale: .94, duration: .1, ease: "power2.in"}', t_save)
+tl.to('#au-save', '{scale: 1, duration: .2, ease: "power2.out"}', t_save + .11)
+tl.to('#au-on', '{opacity: 1, duration: .22}', t_save + .12)
+tl.to('#au-knob', '{x: 21, duration: .32, ease: "power3.out"}', t_save + .12)
+snd.at(t_save, 'click'); snd.at(t_save + .2, 'spark', .35)
+cur.exit(t_save + .4)
+t_close = w.end['sec2'] + .1
+hx, hy, _ = F.place(DST[0] + DST[2] / 2, DST[1] + DST[3] / 2, SHOT['move'])
+tl.to('#au', '{autoAlpha: 0, duration: .12}', t_close + .28)
+tl.to('#au', f'{{scale: .34, x: {round((hx - ax) / ak - 110, 1)}, y: {round((hy - ay) / ak - 60, 1)}, transformOrigin: "0% 0%", duration: .4, ease: "power3.in"}}', t_close)   # into the column it now watches
+F.leave_focus(tl, t_close + .12, (hx, hy))
 
 # ───────────────────────── "Now drag any card into review, and the rule runs on its own." ─────────────────────────
-t = F.close_back(tl, rig, t_close, SHOT['move'])                             # reason: frame where it leaves and where it lands
-for sel in ('#w-col0', '#w-col3', '#w-head'):
-    tl.to(sel, '{opacity: .28, duration: .6, ease: "power2.inOut"}', t_close + 0.15)
-    tl.to(sel, '{opacity: 1, duration: .8, ease: "power2.inOut"}', w.end['sec4'] + 0.8)
-cur.enter(t, *CARD_C, d=0.3)                                               # rises in once the camera is still
-t_drag = max(w.event('sec3', 'drag', 'the cursor grabs ORC-139', lead=-0.05), t + 0.32)
-tl.js(f'// drag on "drag" {t_drag}')
+GRAB = (SRC[0] + SRC[2] * .56, SRC[1] + SRC[3] * .58)
+t_drag = max(w.event('sec3', 'drag', 'the cursor grabs the onboarding card', lead=.05), t_close + 1.06)
+cur.enter(round(t_drag - .42, 3), *GRAB, d=.36)
 cur.press(t_drag)
 snd.at(t_drag, 'click')
-recipes.lift(tl, '#es-hot', '#hot', t_drag, ring='#5b5bd6', d=0.3)       # held by the cursor
-dx, dy = DST[0] - SRC[0], DST[1] - SRC[1]
-t_go = t_drag + 0.2
-d_go = max(0.6, w('sec3', 'review,') + 0.1 - t_go)
-cur.to(t_go, CARD_C[0] + dx, CARD_C[1] + dy, d_go, ease='power2.inOut')
-snd.at(t_go, 'whoosh', 0.3)
-tl.to('#es-hot', f'{{x: {dx}, y: {dy}, duration: {round(d_go, 3)}, ease: "power2.inOut"}}', t_go)
-N2 = len(COLS[2].cards)
-for k in range(N2):                                                    # In review makes room, the bottom card first
-    tl.to(f'#w-c2-{k}', f'{{y: {SHIFT}, duration: .45, ease: "power3.inOut"}}', t_go + 0.25 + (N2 - 1 - k) * 0.04)
-tl.to('#w-c1-2', f'{{y: {-SHIFT}, duration: .45, ease: "power3.inOut"}}', t_go + 0.15)
-tl.to('#w-colbg1', f'{{height: "-={SHIFT}", duration: .45, ease: "power3.inOut"}}', t_go + 0.15)
-tl.to('#w-colbg2', f'{{height: "+={SHIFT}", duration: .45, ease: "power3.inOut"}}', t_go + 0.25)
-t_drop = t_go + d_go
+recipes.lift(tl, '#es-drag', '#drag', t_drag, ring=ACC, z=0, tilt=-3, d=.25)
+t_go = t_drag + .16
+d_go = round(max(.7, w('sec3', 'review,') + .25 - t_go), 3)
+cur.to(t_go, GRAB[0] + DX, GRAB[1] + DY, d_go, ease='power3.inOut')
+tl.to('#es-drag', f'{{x: {DX}, y: {DY}, duration: {d_go}, ease: "power3.inOut"}}', t_go)
+snd.at(t_go + .1, 'whoosh', .3)
+tl.to('#es-hot', f'{{y: {SHIFT}, duration: .5, ease: "power3.inOut"}}', t_go + .2)      # the column makes room, the bottom card first
+for k in range(1, N2):
+    tl.to(f'#w-c2-{k}', f'{{y: {SHIFT}, duration: .5, ease: "power3.inOut"}}', t_go + .16)
+tl.to('#w-colbg2', f'{{height: "+={SHIFT}", duration: .5, ease: "power3.inOut"}}', t_go + .16)
+for k in range(1, N1):
+    tl.to(f'#w-c1-{k}', f'{{y: {-SHIFT}, duration: .5, ease: "power3.inOut"}}', t_go + .3 + k * .035)
+tl.to('#w-colbg1', f'{{height: "-={SHIFT}", duration: .5, ease: "power3.inOut"}}', t_go + .3)
+t_drop = round(t_go + d_go, 3)
 cur.release(t_drop)
+recipes.land(tl, '#es-drag', '#drag', t_drop)
 snd.at(t_drop, 'tick')
-recipes.land(tl, '#es-hot', '#hot', t_drop)
 for a, b in (('#w-n1', '#w-n1b'), ('#w-n2', '#w-n2b')):
     tl.set(a, '{autoAlpha: 0}', t_drop); tl.set(b, '{autoAlpha: 1}', t_drop)
-cur.exit(t_drop + 0.2)
-t_run = w.event('sec3', 'runs', 'Automation ran on the card', lead=-0.1)
-tl.js(f'// the rule runs on "runs" {t_run}')
-tl.fromto('#ran', '{autoAlpha: 0, scale: .6, y: 6}', '{autoAlpha: 1, scale: 1, y: 0, duration: .45, ease: "back.out(2.2)"}', t_run)
-snd.at(t_run, 'spark', 0.6)
+cur.exit(t_drop + .25)
+t_run = w.event('sec3', 'runs', 'Automation ran on the card', lead=-.08)
+tag_in('#ran', t_run)
+tl.fromto('#drag', f'{{boxShadow: "0 0 0 3px {T.rgba("accent", 1)}, 0 0 0 0px {T.rgba("accent", .5)}"}}',
+          f'{{boxShadow: "0 0 0 1px {T.rgba("ink", .09)}, 0 0 0 22px {T.rgba("accent", 0)}", duration: .8, ease: "power2.out"}}', t_run)      # the one glint of the film
+snd.at(t_run, 'spark', .6)
 
 # ───────────────────────── "Alex is asked right away, and the channel hears about it, with no reminder from anyone." ─────────────────────────
-t_ask = w.event('sec4', 'asked', 'the card is assigned to Alex')
-tl.to('#hot2', '{autoAlpha: 1, duration: .3}', t_ask)
-tl.fromto('#hot2', '{boxShadow: "0 0 0 2px rgba(255,178,36,1), 0 0 0 0 rgba(255,178,36,.5)"}',
-          '{boxShadow: "0 0 0 1px rgba(23,23,28,.07), 0 0 0 18px rgba(255,178,36,0)", duration: .9, ease: "power2.out"}', t_ask)   # the one glint
-t_chan = w.event('sec4', 'channel', 'the toast: posted in #review')
-tl.fromto('#toast', '{autoAlpha: 0, y: 24}', '{autoAlpha: 1, y: 0, duration: .45, ease: "expo.out"}', t_chan)
-snd.at(t_chan, 'chime', 0.5)
-t_now = w.event('sec4', 'reminder', 'recall: Review asked · just now')
-tl.js(f'// "reminder" {t_now}: the hook was 3 days; this one, no wait')
-tl.to('#ran', '{autoAlpha: 0, duration: .2}', t_now - 0.1)
-tl.fromto('#es-now', '{autoAlpha: 0, y: 8}', '{autoAlpha: 1, y: 0, duration: .4, ease: "back.out(2)"}', t_now)
-snd.at(t_now, 'tick', 0.35)
-t_out = w.end['sec4'] + 0.9                                                # the result holds a second before the pull-back
-tl.to('#es-now', '{autoAlpha: 0, duration: .3}', t_out)
-tl.to('#toast', f'{{autoAlpha: 0, y: 12, duration: {polish.exit_duration(.45)}, ease: "{polish.ROLE["exit"]}"}}', t_out)
+tl.to('#w-col1', '{autoAlpha: 0, duration: .4, ease: "power2.inOut"}', w('sec4', 'Alex') - .2)
+rig.glide(w('sec4', 'Alex') - .25, SHOT['result'], d=.85)                 # reason: the two things the rule did, side by side
+t_asked = w.event('sec4', 'asked', 'the card is assigned to Alex', lead=.1)
+tl.to('#drag-who', '{scaleX: 0, duration: .13, ease: "power2.in"}', t_asked)
+tl.set('#drag-who .or-av', f'{{backgroundColor: "{T.color("p_al")}", innerText: "AL"}}', t_asked + .13)
+tl.to('#drag-who', '{scaleX: 1, duration: .16, ease: "power2.out"}', t_asked + .13)
+tl.to('#drag-who', '{scale: 1.7, duration: .22, ease: "power2.out", yoyo: true, repeat: 1}', t_asked + .3)
+snd.at(t_asked + .13, 'pop', .4)
+t_chan = w.event('sec4', 'channel', 'Orchard posts in the channel')
+tl.enter('#ch', '{autoAlpha: 0, x: 130}', '{autoAlpha: 1, x: 0, duration: .65, ease: "expo.out"}', w('sec4', 'Alex') + .12)
+for m, tm, s_ in (('m1', t_chan + .12, 'chime'), ('m2', w('sec4', 'no') + .05, 'pop')):
+    tl.enter(f'#ch-{m}', '{autoAlpha: 0, y: 26}', '{autoAlpha: 1, y: 0, duration: .45, ease: "expo.out"}', tm)
+    snd.at(tm, s_, .45)
+t_now = w.event('sec4', 'reminder', 'recall: asked just now, against three days', lead=-.05)
+tl.to('#ran', '{autoAlpha: 0, duration: .14}', t_now - .08)
+tag_in('#now', t_now)
+tag_in('#wait2', t_now + .22)                                             # the hook's three days, right below it
+snd.at(t_now, 'tick', .35)
 
 # ───────────────────────── closing (series) ─────────────────────────
-OVER.append(F.closing(tl, rig, t_out, w('sec5', 'Orchard.'), w('sec5', 'Plan'), TOTAL))
+t_out = w.end['sec4'] + .5
+ex, ey, _ = F.place(DST[0] + DST[2] - 24, DST[1] + DST[3] - 24, SHOT['result'])
+OVER.append(F.closing(tl, t_out, (ex, ey), w('sec5', 'Orchard.'), w('sec5', 'Plan')))          # opens from Alex, who is on it
+snd.at(t_out, 'whoosh', .45); snd.at(w('sec5', 'Orchard.') - .25, 'tick', .6)
 
-STYLE = f'''
-{stage.cursor_css(S.theme)}{F.toast_css()}      #hot2{{position:absolute;left:0;top:0}}
-      .es-wait{{position:absolute;left:0;top:0;white-space:nowrap;padding:5px 10px;border-radius:999px;background:#fff4e5;color:#a35c00;
-        box-shadow:0 0 0 1px rgba(163,92,0,.25),0 6px 14px -6px rgba(163,92,0,.35);font:700 13px/1 "DM Sans",sans-serif}}
-      .es-rule{{display:inline-flex;align-items:center;gap:6px;left:-70px;background:#fff;color:#17171c;box-shadow:0 0 0 1px rgba(247,107,21,.45),0 8px 18px -8px rgba(247,107,21,.55)}}
-      .es-rule .or-bolt{{width:16px;height:16px;border-radius:5px}} .es-rule .or-bolt::after{{left:5px;top:3px;width:7px;height:10px}}
-      .es-ok{{background:#e6f6ee;color:#1d7a4c;box-shadow:0 0 0 1px rgba(29,122,76,.25),0 6px 14px -6px rgba(29,122,76,.35)}}
-'''
-w.write_timeline(ROOT)                          # for df audit: the cues in SCRIPT.md against these events
-F.write('automations', TOTAL, rig, tl, ''.join(WORLD), ''.join(OVER), STYLE, w.clips(), KIT, snd)
-print(f'✓ generated: 01-story ({len(tl.T)} timeline lines) · index.html  total={TOTAL}')
+STYLE = '''
+      .es-tags{position:absolute;right:-8px;top:-16px}
+      .es-tags .or-badge{right:0;top:0}
+''' + stage.cursor_css(S.theme)
+w.write_timeline(S.out)                         # for df audit: the cues in SCRIPT.md against these events
+F.write('automations', rig, tl, ''.join(WORLD), ''.join(OVER), STYLE, w.clips(), KIT, snd)
+print(f'✓ generated: 01-story ({len(tl.T)} timeline lines) · index.html  total={F.total}')

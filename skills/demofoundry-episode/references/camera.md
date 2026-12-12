@@ -15,19 +15,20 @@ SHOT = {
 - **Subject**: the boxes the viewer must see whole. Include a panel with its node.
 - **`text`**: the smallest text the viewer must read in the subject. `frame` raises if it would be under `RULES.min_text` on screen; then frame less, never lower the rule.
 - **`fill`**: how much of the area the subject takes. 0.8–0.95 for an action; lower when context matters.
+- **`keep`**: the part the shot is really about. When a redesign makes the whole subject too big to read, the camera moves in on `keep` instead of failing, and `df regen` names the shot. Give it to every shot of more than one component.
 - **`within`**: frame into part of the screen, e.g. under a headline or above a toast. Composition is a rectangle, not a guess.
 - **`layers`**: boxes at a depth (lifted, exploded, an overlay at `z`). The fit uses their projection.
-- **`rx`, `ry`**: tilt and turn. Tilted shots are for the opening, closing and concept beats; a shot where the cursor works is frontal.
+- **`rx`, `ry`**: tilt and turn. Leave them at 0 for interface: tilted text is small text. They are for an exploded view that explains structure.
 
-The neighbours of a framed subject often show at the edges. Step them back (opacity) instead of widening the shot.
+The neighbours of a framed subject often show at the edges. Send them away (`F.isolate`) or step them back (`F.spotlight`) instead of widening the shot.
 
 ## Move
 
-- `rig.move(t, d, SHOT[...])` with a reason in the comment: the subject changed, or it was too small to read. Never to fill time.
+- `rig.glide(t, SHOT[...])` with a reason in the comment: the subject changed, or it was too small to read. Never to fill time. It follows a smooth zoom-and-pan route at constant perceived speed, pulls back by itself on long trips, settles long, and picks its own duration from the distance (`d=` overrides). `rig.move` tweens position and zoom separately: keep it for a pure slide or a tilt.
 - Moves never overlap; `Rig` raises. The cursor works only on a still camera; `Rig.scr` raises while moving. Fix the timing, not the check.
 - A held frame may stay still or push in slowly with `rig.drift`; decide per shot. Drift suits a hold where nothing on screen changes and the line runs long; stay still when the subject is acting, when the viewer must read, or when drift would only fill time. Never stack drift on every hold, and never during cursor work.
 - While the subject performs (a card flies, a reveal plays), the camera does not move.
-- Few long moves beat many short ones: 0.9–1.4 s, `power3.inOut`.
+- Let a change of world hide a move: the camera can travel under the dark and already be where the result lands.
 
 ## Depth
 

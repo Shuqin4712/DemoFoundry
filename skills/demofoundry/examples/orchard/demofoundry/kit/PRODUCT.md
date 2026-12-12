@@ -49,10 +49,10 @@ Episode: `episodes/02-automations`.
 
 - **Problem.** A card reaches `In review` and sits there until someone remembers to ask a reviewer. Reviews wait on reminders.
 - **Why this feature.** An automation turns the team's habit into a rule that runs on every move, so nobody has to remember it.
-- **Path.** `Automations` in the top bar → `New automation` → `WHEN` `Card moves to` `In review` → `THEN` `Assign` `Alex Lee` → `AND` `Notify` `#review` → `Save rule`. Then drag any card into `In review`.
-- **Output.** The rule is saved and runs on every board in `Product`. On the drag, the card is assigned to Alex and a toast reads "Alex was asked to review ORC-139 · posted in #review".
+- **Path.** `Automations` in the top bar → `New automation` → `When` `Card moves to` `In review` → `Then` `Assign` `Alex Lee` → `And` `Notify` `#review` → `Save rule`. Then drag any card into `In review`.
+- **Output.** The rule is saved and runs on every board in `Product`. On the drag, the card is assigned to Alex and Orchard posts "@Alex Redesign the onboarding checklist is ready for your review" in `#review`.
 - **Then.** The reviewer hears about the work the moment it is ready, so cards spend less time waiting in `In review`.
-- **Evidence.** `ui.top()` (`Automations`), `ui.automation()` (chips, `Save rule`, footer), `ui.toast()`, `ui.card()`.
+- **Evidence.** `ui.top()` (`Automations`), `ui.automation()` (chips, `Save rule`, footer), `ui.channel()`, `ui.card()`.
 - **Missing.** Nothing for this episode.
 
 ## Not understood yet

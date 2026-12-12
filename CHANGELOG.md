@@ -4,6 +4,19 @@ All notable changes to DemoFoundry are listed here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Added
+
+- `df regen` regenerates the whole series and gives each episode a verdict: same, updated, a shot that had to move in to stay readable, narration that says a word the product no longer uses, or failed. `--check` also runs `hyperframes check`.
+- `kit/tokens.json`: a product's colours, sizes and words in one place, read by the kit's CSS, `ui.py`, the series and the episodes. `kit/variants/<name>.json` with `--variant <name>` previews a redesign on every film without touching the published ones.
+- `light`: the place a product's films happen in, its light, and changes of world that open from the key or click that caused them.
+- `Rig.glide`: camera moves along a smooth zoom-and-pan route at constant perceived speed. `lens.frame(keep=...)` moves in on a shot's subject instead of failing when a redesign makes it too big. `lens.held`, `lens.fold`, `lens.place` and `lens.top_at` stage interface above a change of world.
+- `Timeline.enter`: an entrance that cannot flash before its turn.
+
+### Changed
+
+- Orchard is redesigned and both episodes are remade on it: its own place and colours, one card that carries each film, flat and larger interface.
+- The skills now ask for a place designed for the product, one real object that carries the film, and flat interface. The advice to use a near-black stage and tilted openings is gone.
+
 ### Fixed
 
 - `df serve` on a taken port prints one line naming the port instead of a traceback. On Windows it now claims the port exclusively, so a second serve no longer shares a port with the first one.

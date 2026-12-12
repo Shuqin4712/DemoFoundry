@@ -5,10 +5,10 @@
 [中文](README_CN.md) · Agent skills for Claude Code and Codex · Built on [HyperFrames](https://github.com/heygen-com/hyperframes) · Apache-2.0
 
 <p align="center">
-  <img src=".github/assets/orchard-command-palette.gif" alt="Orchard, episode 1: the opening, where a card is dragged by hand to set up the problem" width="720">
+  <img src=".github/assets/orchard-command-palette.gif" alt="Orchard, episode 1: a card is selected, Command K opens the palette in a dark world, and the card moves itself" width="720">
 </p>
 
-<p align="center"><sub>The first 8 seconds of Orchard episode 1 (33 s). Every frame is generated from code: no screen recording, no video editor. <a href="https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0">Watch the full film with sound</a>.</sub></p>
+<p align="center"><sub>From Orchard episode 1 (32 s). Every frame is generated from code: no screen recording, no video editor.</sub></p>
 
 ## A video is done when it renders. Your product isn't.
 
@@ -22,18 +22,24 @@ DemoFoundry treats your product videos as a codebase. Your UI is rebuilt once as
 | A feature ships | Record, edit, voice | Start over | A new episode reuses the kit; only what is new is written |
 | States you can't reach on camera | Not possible | Screenshots as images | Rebuilt, so any state can be shown |
 
+<p align="center">
+  <img src=".github/assets/orchard-redesign.gif" alt="The same seven seconds of one film, before and after the product was redesigned" width="800">
+</p>
+
+<p align="center"><sub>One film, before and after a redesign: dark interface, wider columns, a renamed column. Nobody touched the film. The product's values changed in one file, and <code>df regen</code> redrew the series.</sub></p>
+
 ## Three pillars
 
 **1. A kit from real sources, proven faithful.** · *Works today*
 The kit is built from your Figma file, source code or a screen recording. Each component passes a QC page against that evidence (to ±0.3 px where the evidence allows), and `df compare` sets the finished film beside the real product. Next: scoring every component against real screenshots with HyperFrames `diff` and `compare`.
 
-**2. Change once, regenerate the series.** · *Partly works*
-Episodes compose kit components, so a change to the kit reaches every episode the next time it is generated, and each episode is checked again before rendering. Next: one command that regenerates the whole series and names the episodes whose framing or text no longer fits.
+**2. Change once, regenerate the series.** · *Works today*
+The product's colours, sizes and words live in one file, `kit/tokens.json`, and everything else reads it. `df regen` redraws every episode and gives each a verdict: unchanged, updated, a shot that moved in so its text stays readable, or narration that says a word the product no longer uses, with the sentences to voice again. `df regen --variant <name>` previews a redesign on every film before it ships. Next: re-voicing those sentences in the same run.
 
 **3. From release to episode draft.** · *Planned*
 Point the agent at a pull request or a changelog. It finds the changed feature and drafts an episode, which then goes through the same review checkpoints as any other.
 
-Picture quality comes from HyperFrames: DemoFoundry uses its renderer, checks and new capabilities rather than rebuilding them, and adds what comes after the first render.
+HyperFrames renders and checks the pictures. DemoFoundry directs them: one real object of your product carries each film, in a place designed for that product, with a camera computed from the interface's own geometry.
 
 ## Install
 
@@ -89,7 +95,7 @@ your product ──► product kit ──► series ──► episode per sellin
                   the UI does)
 ```
 
-1. **Product kit** (`demofoundry/kit/`). What the product is for and its selling points (`PRODUCT.md`), and its UI rebuilt as scoped HTML/CSS components, each QC-proven against the evidence.
+1. **Product kit** (`demofoundry/kit/`). What the product is for and its selling points (`PRODUCT.md`), its colours, sizes and words (`tokens.json`), and its UI rebuilt as scoped HTML/CSS components, each QC-proven against the evidence.
 2. **Series** (`kit/series.py`). Everything the product's films share: the look, derived from the product's own tokens; framing rules; the opening and closing; a small set of named transitions.
 3. **Episode** (`episodes/NN-slug/`). One selling point. A script written in teaching order with a "why" for every step; narration aligned word by word; a `gen.py` that composes kit components and outputs a HyperFrames composition. Shots are framed from component geometry, so they stay centred and readable when the kit changes.
 
@@ -101,10 +107,10 @@ Before anything is rendered, `hyperframes check` and `df audit` look for still f
 
 | Episode | Selling point | Length |
 | --- | --- | --- |
-| [01 · Command palette](skills/demofoundry/examples/orchard/demofoundry/episodes/01-command-palette/) | Move any card without touching the mouse | 33 s |
+| [01 · Command palette](skills/demofoundry/examples/orchard/demofoundry/episodes/01-command-palette/) | Move any card without touching the mouse | 32 s |
 | [02 · Automations](skills/demofoundry/examples/orchard/demofoundry/episodes/02-automations/) | Reviews that start themselves, with one rule | 36 s |
 
-Both films are attached to the [v0.1.0 release](https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0). The agent reads this example before building your kit. It copies the patterns, not the look: every product gets its own.
+Generate and render them yourself with `df gen` and `df render`; the [v0.1.0 release](https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0) has the earlier cuts. The agent reads this example before building your kit. It copies the patterns, not the look: every product gets its own.
 
 ## The four skills
 
@@ -117,7 +123,8 @@ Both films are attached to the [v0.1.0 release](https://github.com/Shuqin4712/De
 
 ## Limitations
 
-- **Pillar 3 is not built yet.** Release-to-draft is the next work, and pillar 2 has no single series-wide command yet.
+- **Pillar 3 is not built yet.** Release-to-draft is the next work.
+- **A redesign that moves things still takes work.** Colours, sizes and words follow by themselves. A control that moves to another place, or a step that no longer exists, is a change to the component or the episode.
 - **Narrated tutorials only, for now.** Silent operation demos, simulated UI screenshots and music-driven promo films are planned.
 - **English narration.** Chinese works but is experimental.
 - **Rebuilding takes agent time.** The first episode of a product is the slow one: the kit is built while making it. Later episodes reuse it.

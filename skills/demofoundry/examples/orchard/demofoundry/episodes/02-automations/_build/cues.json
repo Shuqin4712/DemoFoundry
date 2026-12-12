@@ -17,7 +17,7 @@
   "clip": "sec1",
   "word": "Automations",
   "word_t": 11.14,
-  "t": 11.14,
+  "t": 11.24,
   "what": "Automations clicked in the top bar"
  },
  {
@@ -25,7 +25,7 @@
   "word": "moves",
   "word_t": 14.07,
   "t": 14.02,
-  "what": "chip fills: WHEN Card moves to"
+  "what": "chip fills: When Card moves to"
  },
  {
   "clip": "sec2",
@@ -39,7 +39,7 @@
   "word": "assign",
   "word_t": 15.53,
   "t": 15.48,
-  "what": "chip fills: THEN Assign"
+  "what": "chip fills: Then Assign"
  },
  {
   "clip": "sec2",
@@ -53,7 +53,7 @@
   "word": "notify",
   "word_t": 16.61,
   "t": 16.56,
-  "what": "chip fills: AND Notify"
+  "what": "chip fills: And Notify"
  },
  {
   "clip": "sec2",
@@ -66,28 +66,28 @@
   "clip": "sec2",
   "word": "save",
   "word_t": 18.71,
-  "t": 18.71,
+  "t": 18.83,
   "what": "the rule switches on and Save rule is pressed"
  },
  {
   "clip": "sec3",
   "word": "drag",
   "word_t": 20.93,
-  "t": 20.88,
-  "what": "the cursor grabs ORC-139"
+  "t": 20.98,
+  "what": "the cursor grabs the onboarding card"
  },
  {
   "clip": "sec3",
   "word": "runs",
   "word_t": 23.25,
-  "t": 23.15,
+  "t": 23.17,
   "what": "Automation ran on the card"
  },
  {
   "clip": "sec4",
   "word": "asked",
   "word_t": 25.43,
-  "t": 25.43,
+  "t": 25.53,
   "what": "the card is assigned to Alex"
  },
  {
@@ -95,13 +95,13 @@
   "word": "channel",
   "word_t": 27.05,
   "t": 27.05,
-  "what": "the toast: posted in #review"
+  "what": "Orchard posts in the channel"
  },
  {
   "clip": "sec4",
   "word": "reminder",
   "word_t": 28.81,
-  "t": 28.81,
-  "what": "recall: Review asked · just now"
+  "t": 28.76,
+  "what": "recall: asked just now, against three days"
  }
 ]

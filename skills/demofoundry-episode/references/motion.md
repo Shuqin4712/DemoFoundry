@@ -17,7 +17,7 @@ Read upstream `hyperframes/references/motion.md` for motion craft in general: ea
 
   Pause at any second, and something meaningful is mid-flight. If not, fix the script, not the motion.
 - **Stillness before the payoff:** 0.3–0.75 s between the action and its result.
-- **Transitions with a cause, named in the series.** Every change of view is caused by something on screen: a click opens a sheet and the camera follows it, the narration names the next place and the camera travels there, a result is carried into the next view. The series defines three to five of them once, with fixed durations and eases (Orchard's `go_to`, `open_over`, `close_back`, `lean_in`, plus opening and closing), and episodes call those instead of writing camera moves with their own timings. No crossfade between scenes; hard cuts at most a third of scene changes. ③ is the default boundary between separate scenes.
+- **Transitions with a cause, named in the series.** Every change of view is caused by something on screen: a click opens a sheet and the camera follows it, the narration names the next place and the camera travels there, a result is carried into the next view. The series defines three to five of them once, with fixed durations and eases (Orchard's `enter_focus`, `leave_focus`, `isolate`, `spotlight`, plus opening and closing), and episodes call those instead of writing camera moves with their own timings. No crossfade between scenes; hard cuts at most a third of scene changes. ③ is the default boundary between separate scenes.
 - **Similar things share one ease and duration.** No bounce or elastic on UI.
 
 ## Premium, the way that worked
@@ -33,7 +33,7 @@ These were rejected: a tilted 2.5D platform under operation segments, side-rotat
 
 ## Where 3D goes
 
-3D is kept for four jobs only: the opening assembly, an exploded view that explains structure, a transition that travels between steps, and the closing pull-back to the whole product. Every shot where the cursor works or the viewer reads the UI is frontal. HyperFrames' own launch rules say never tilt product UI in 3D; these four are the exceptions, because in them the viewer is not reading.
+Interface is shown flat. 3D is for an exploded view that explains structure, and for depth between flat layers (a card lifted toward the camera, its shadow growing). A tilted window makes every word smaller and teaches nothing; HyperFrames' own launch rules say the same.
 
 ## Signature motion
 
@@ -42,8 +42,8 @@ Four motions do what a recording cannot. They are the film's highlights, each wi
 | Motion | Job | Rules |
 | --- | --- | --- |
 | Exploded view | Explain structure | Lift layers apart on Z by `data-depth`, oblique from above, so no layer covers another. The layer being named is lit and labelled with a leader line, the others dim. Then close back into the flat UI. |
-| 3D camera | Transition between steps | Travel through the space with fast, large moves: depth reads from parallax, not from tilt angle alone. Land frontal before the cursor works. |
-| UI assembly | Open the film | Real components of the product fly in and lock together. End on the first shot of the episode, so there is no cut. |
+| Change of world | An action takes over, and ends | `light.flood` from the key or click that caused it; `light.drain` into what changed. The object being acted on travels across both. |
+| UI assembly | Open the film | Start on the film's one object, large. Pull back while the rest of the product pours in around it, the window last. |
 | State morph | Show a state change, or before and after a redesign | The same component morphs from one state to the other. Use the real final state, never an invented one. |
 
 Rules for all four:

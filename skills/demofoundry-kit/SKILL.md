@@ -10,9 +10,11 @@ The kit is everything about one product that its films share, in `demofoundry/ki
 
 **Understanding** (`PRODUCT.md`) says who uses the product, what for, and its **selling points**: each one a problem, the path through the UI that solves it, what comes out and what the user does with it next. Every episode is one selling point. Nothing else in the kit is started before this file exists.
 
+**Tokens** (`tokens.json`) hold the product's colours, sizes and words, once. CSS, `ui.py`, the series and every episode read them, so a redesign is an edit there ([components.md](references/components.md)).
+
 **Components** (`ui.py`, `css/`) return markup, and **geometry functions** return world boxes for every part a film points at, frames or moves (`card_rect`, `col_rect`, `palette_h` in Orchard). The film never measures a screenshot. Build the main window from separate parts (frame, sidebar, top bar, each column) so it can come apart in depth. Put the product's tokens and font on a scope class (`.or-ui`) that anything drawn outside the window also carries.
 
-**The series** (`series.py`) holds what every film of the product shares: `look.Look` and `lens.Frame` rules, the demo data (the board), named shots used by every film, `opening(...)`, `closing(...)` and `write(...)`. Design it on the first episode, at the `look` checkpoint; after that episodes reuse it unchanged. Changing it changes every film: say so and regenerate them.
+**The series** (`series.py`) holds what every film of the product shares: the place the films happen in and its light (`light.World`), `look.Look` and `lens.Frame` rules, the demo data (the board), named shots used by every film, `opening(...)`, `closing(...)` and `write(...)`. Design it on the first episode, at the `look` checkpoint; after that episodes reuse it unchanged. Changing it changes every film: say so and run `df regen`.
 
 `df` below means `uv run --locked --project <skills>/demofoundry/engine demofoundry`, where `<skills>` is `.claude/skills` or `.agents/skills`.
 
@@ -25,7 +27,7 @@ Before any component or script: `df status` says whether `kit/PRODUCT.md` exists
 1. **List what is needed.** From the selling point's path in `PRODUCT.md` and the episode's `SCRIPT.md`, list components and states. `df kit check <libs>` shows what is missing or failing.
 2. **Collect evidence.** Best first: product source or Figma, then screenshots, then recording. How to get each, including from a browser, a desktop app or the product's repo, and what you may collect without asking: [capture.md](references/capture.md). Where it goes and which source governs what: [evidence.md](references/evidence.md). Figma values: [figma.md](references/figma.md).
 3. **Start a library.** `df kit new <lib>`. One library per product area.
-4. **Build.** Normalise into CSS and `ui.py`, with anchors and depth. Read [components.md](references/components.md).
+4. **Build.** Put the product's values in `tokens.json`, then normalise into CSS and `ui.py`, with anchors and depth. Read [components.md](references/components.md).
 5. **Prove.** `df kit proof <lib>`, serve with `df serve`, and check the way the evidence demands. Read [qc.md](references/qc.md). Screenshot measuring: read [measurement.md](references/measurement.md) first.
 6. **Record.** `df kit record <lib> --evidence ... --qc ... --precision ...`, then update `kit/README.md`.
 

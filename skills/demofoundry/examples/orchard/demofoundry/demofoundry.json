@@ -11,14 +11,17 @@
   "hyperframes": "latest",
   "language": "en",
   "theme": {
-    "ground": "#07070b",
-    "ink": "#f4f4f6",
-    "ink_mute": "#9a9aa6",
-    "accent": "#5b5bd6",
-    "accent_soft": "#a5a5f5",
-    "accent_glow_rgb": "91,91,214",
+    "ground": "#a7bd93",
+    "ink": "#14231b",
+    "ink_mute": "#54665b",
+    "accent": "#cf430b",
+    "accent_soft": "#ffb38a",
+    "accent_glow_rgb": "207,67,11",
     "font_family": "DM Sans",
-    "font_stack": "\"DM Sans\", Inter, system-ui, sans-serif"
+    "font_stack": "\"DM Sans\", Inter, system-ui, sans-serif",
+    "cursor_fill": "#14231b",
+    "cursor_stroke": "#ffffff",
+    "cursor_size": 104
   },
   "mix": {
     "vo_bus": 1.0,

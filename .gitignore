@@ -28,3 +28,9 @@ tests/fixtures/**/voice/final/clips/*.wav
 **/publish/*.gif
 **/publish/*.srt
 **/publish/manifest.json
+
+# Redesign previews (demofoundry regen --variant)
+**/episodes/*/variants/
+
+# Generated from kit/tokens.json
+**/kit/css/tokens.css

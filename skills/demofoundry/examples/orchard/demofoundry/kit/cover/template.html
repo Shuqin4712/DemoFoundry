@@ -1,29 +1,23 @@
 <!doctype html>
-<!-- Orchard's cover. A still from the film's own world on the right, the benefit in the viewer's words on the left.
+<!-- Orchard's cover: a frame of the film on the orchard's own wall, the benefit in the viewer's words beside it.
      df cover fills {{STILL}}, {{KICKER}} and {{HEADLINE}} from publish/publish.json "cover"; STILL is relative to this file. -->
 <html><head><meta charset="utf-8">
 <style>
   @font-face { font-family: "DM Sans"; src: url("../theme/fonts/DMSans.woff2") format("woff2"); font-weight: 100 1000; }
-  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0a0a0c; }
-  .stage { position: absolute; inset: 0; background: radial-gradient(120% 90% at 30% 40%, #1a1a1e 0%, #0a0a0c 70%); }
-  .still { position: absolute; right: -140px; top: 130px; width: 1340px; height: 754px; border-radius: 22px; overflow: hidden;
-           background: url("{{STILL}}") center / cover; transform: perspective(2400px) rotateY(-14deg) rotateX(4deg);
-           box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 60px 120px -30px rgba(0,0,0,.8); }
-  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0a0a0c 0%, rgba(10,10,12,.92) 36%, rgba(10,10,12,0) 62%); }
-  .text { position: absolute; left: 120px; top: 0; bottom: 0; width: 820px; display: flex; flex-direction: column; justify-content: center; gap: 30px;
-          font-family: "DM Sans", system-ui, sans-serif; color: #f4f4f6; }
-  .kicker { display: flex; align-items: center; gap: 16px; font-size: 34px; font-weight: 600; color: #a5a5f5; letter-spacing: -.01em; }
-  .logo { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(140deg, #7b7bf0, #4a4ac9); position: relative; }
-  .logo::after { content: ""; position: absolute; left: 12px; top: 10px; width: 22px; height: 26px; border-radius: 11px 11px 12px 12px;
-                 background: rgba(255,255,255,.92); clip-path: polygon(50% 0, 100% 35%, 100% 100%, 0 100%, 0 35%); }
-  h1 { margin: 0; font-size: 112px; line-height: .98; font-weight: 750; letter-spacing: -.035em; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0a1b13; }
+  .stage { position: absolute; inset: 0; background: radial-gradient(900px 620px at 18% 112%, rgba(232,120,60,.42), rgba(232,120,60,0)), radial-gradient(110% 95% at 42% 40%, #22543d 0%, #0a1b13 80%); }
+  .still { position: absolute; left: 900px; top: 150px; width: 1387px; height: 780px; border-radius: 34px; background: url("{{STILL}}") left center / cover;
+           box-shadow: 0 60px 140px -30px rgba(0,0,0,.7); }
+  .text { position: absolute; left: 104px; top: 0; bottom: 0; width: 740px; display: flex; flex-direction: column; justify-content: center; gap: 40px;
+          font-family: "DM Sans", system-ui, sans-serif; color: #f6f4e6; }
+  .kicker { display: flex; align-items: center; gap: 18px; font-size: 42px; font-weight: 700; letter-spacing: -.02em; }
+  h1 { margin: 0; font-size: 132px; line-height: .95; font-weight: 800; letter-spacing: -.055em; }
 </style></head>
 <body>
   <div class="stage"></div>
   <div class="still"></div>
-  <div class="shade"></div>
   <div class="text">
-    <div class="kicker"><span class="logo"></span>{{KICKER}}</div>
+    <div class="kicker"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="37" r="22" fill="#ea6a2c"/><path d="M18 32a15 15 0 0 1 9-9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.4" stroke-linecap="round"/><path d="M33 17C33 7 42 2 53 3c0 11-8 17-20 14z" fill="#2f7d55"/></svg>{{KICKER}}</div>
     <h1>{{HEADLINE}}</h1>
   </div>
 </body></html>

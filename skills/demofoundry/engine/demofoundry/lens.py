@@ -21,6 +21,8 @@ lands on screen in any shot.
 from dataclasses import dataclass, replace
 import math
 
+from . import glide as _glide
+
 R3 = lambda v: round(v, 3)
 
 
@@ -110,7 +112,10 @@ class Frame:
         return m, m, W - 2 * m, H - 2 * m
 
 
-def frame(subject, rules=Frame(), anchor='optical', rx=0.0, ry=0.0, text=None, layers=None, fill=None, within=None):
+NOTES = []          # shots ``keep`` had to tighten in this run, for ``demofoundry regen``
+
+
+def frame(subject, rules=Frame(), anchor='optical', rx=0.0, ry=0.0, text=None, layers=None, fill=None, within=None, keep=None, name=None):
     """The shot that shows ``subject`` (a world box, or a list of boxes) whole, centred
     on ``anchor``, as large as ``fill`` allows.
 
@@ -120,7 +125,20 @@ def frame(subject, rules=Frame(), anchor='optical', rx=0.0, ry=0.0, text=None, l
     ``layers``: [(box, z)] to fit instead of flat boxes (exploded or lifted parts).
     ``within``: a screen rect (x, y, w, h) to frame into instead of the safe area, e.g.
     the space left under a title.
+    ``keep``: the part of the subject the shot is really about (a box or a list). When the
+    whole subject no longer fits at a readable size, which is what a redesign does to a shot,
+    the camera moves in on ``keep`` and lets the rest run off the frame instead of failing.
+    The change is noted under ``name`` so ``demofoundry regen`` can say which shots to look at.
     """
+    if keep is not None:
+        try:
+            return frame(subject, rules, anchor, rx, ry, text, layers, fill, within)
+        except ValueError as e:
+            shot = frame(keep, rules, anchor, rx, ry, text, None, fill, within)
+            if text:                                        # no closer than reading needs: keep as much around it as fits
+                shot = frame(keep, replace(rules, max_zoom=max(rules.min_text / text, 0.05)), anchor, rx, ry, None, None, fill, within)
+            NOTES.append({'shot': name or 'shot', 'why': str(e).split(':')[0], 'zoom': R3(shot.s)})
+            return shot
     boxes = subject if isinstance(subject, list) else [subject]
     parts = layers or [(b, 0) for b in boxes]
     sx, sy, sw, sh = within or rules.safe_rect
@@ -191,6 +209,33 @@ def readable(text, shot):
     return text * shot.s
 
 
+# ───────────────────────── interface held on the screen ─────────────────────────
+def place(x, y, shot, rules=Frame()):
+    """(screen x, screen y, zoom) of world point (x, y) under a flat ``shot``."""
+    sx, sy = project((x, y), shot, rules.canvas, rules.persp)
+    return round(sx, 2), round(sy, 2), round(shot.s, 4)
+
+
+def top_at(shot, world_y, screen_y, rules=Frame()):
+    """``shot`` slid up or down so that ``world_y`` sits at ``screen_y``: a column's header at the top edge."""
+    return shot.but(oy=round(shot.oy + screen_y - place(shot.fx, world_y, shot, rules)[1], 3))
+
+
+def held(hid, html, x, y, shot, rules=Frame(), z=17):
+    """Interface in the screen layer, exactly where ``shot`` would show world point (x, y): it stays put,
+    above a change of world (``light.flood``), while the camera travels underneath."""
+    sx, sy, k = place(x, y, shot, rules)
+    return (f'<div id="{hid}" data-layout-allow-overlap="" data-layout-allow-occlusion="" style="position:absolute;left:0;top:0;width:0;height:0;z-index:{z};'
+            f'transform-origin:0 0;transform:translate({sx}px,{sy}px) scale({k})">{html}</div>')
+
+
+def fold(tl, sel, t, frm, to, d=.5, ease='power3.inOut'):
+    """A held thing travels between two ``place``s: a card becomes a chip, and a chip the card again."""
+    p = lambda v: f'x: {v[0]}, y: {v[1]}, scale: {v[2]}'
+    tl.fromto(sel, f'{{{p(frm)}}}', f'{{{p(to)}, duration: {d}, ease: "{ease}"}}', t)
+    return round(t + d, 3)
+
+
 # ───────────────────────── rig ─────────────────────────
 class Rig:
     """The camera rig in a composition: markup, initial state, moves, and lookups.
@@ -243,6 +288,31 @@ class Rig:
         for sel, props in ((f'#{p}-cam', cam), (f'#{p}-orbit', orbit), (f'#{p}-world', world)):
             self.tl.to(sel, f'{{{props}, duration: {d}, ease: "{ease}"}}', t)
         return t + d
+
+    def glide(self, t, shot, d=None, ease=None):
+        """Move to ``shot`` along a smooth zoom-and-pan route (``glide.py``): constant perceived
+        speed, pulling back on long trips. ``d`` defaults to what the distance asks for."""
+        if self.moves and t < self.moves[-1][0] + self.moves[-1][1] - 1e-6:
+            raise ValueError(f'camera move at {t}s starts before the previous one ends')
+        a = self.moves[-1][2] if self.moves else self.start
+        length, at = _glide.route((a.fx, a.fy, a.s), (shot.fx, shot.fy, shot.s), self.rules.canvas[0])
+        d = d or _glide.duration(length)
+        bez = ease or _glide.EASE
+        n = _glide.samples(d)
+        mix = lambda u, v, e: u + (v - u) * e
+        rows = []
+        for i in range(n + 1):
+            e = _glide.bezier(i / n, *bez)
+            x, y, s = at(e) if i < n else (shot.fx, shot.fy, shot.s)
+            rows.append((x, y, s, mix(a.rx, shot.rx, e), mix(a.ry, shot.ry, e), mix(a.ox, shot.ox, e), mix(a.oy, shot.oy, e)))
+        self.moves.append((t, d, shot, 'glide'))
+        col = lambda f: '[' + ', '.join(str(round(f(r), 4)) for r in rows) + ']'
+        p = self.p
+        for sel, props in ((f'#{p}-cam', f'x: {col(lambda r: self.cx + r[5])}, y: {col(lambda r: self.cy + r[6])}'),
+                           (f'#{p}-orbit', f'rotationX: {col(lambda r: r[3])}, rotationY: {col(lambda r: r[4])}, scale: {col(lambda r: r[2])}'),
+                           (f'#{p}-world', f'x: {col(lambda r: -r[0])}, y: {col(lambda r: -r[1])}')):
+            self.tl.to(sel, f'{{keyframes: {{{props}, easeEach: "none"}}, duration: {d}, ease: "none"}}', t)
+        return round(t + d, 3)
 
     def drift(self, t0, t1, k=1.035, ease='sine.inOut'):
         """A slow push on the current shot from ``t0`` to ``t1``. Returns the drifted shot.

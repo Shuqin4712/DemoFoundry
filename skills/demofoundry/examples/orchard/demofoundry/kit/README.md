@@ -6,6 +6,10 @@ Orchard is made up for the worked example, so its components are its only source
 | --- | --- | --- |
 | `orchard` | `ui.py`, `css/orchard.css` (the product's own source) | ✅ by definition |
 
+## A redesign, to try
+
+`variants/evergreen.json` redesigns Orchard: dark interface, wider columns, taller cards, `In review` renamed `Review`. `demofoundry regen --variant evergreen` redraws both films with it and lists the narration to voice again.
+
 ## Known differences
 
 None: nothing to differ from.

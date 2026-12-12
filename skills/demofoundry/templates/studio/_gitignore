@@ -1,5 +1,9 @@
 # Copied from the kit on every generate
 episodes/*/assets/kit/
+# Generated from kit/tokens.json
+kit/css/tokens.css
+# Redesign previews (demofoundry regen --variant)
+episodes/*/variants/
 # Voice takes, render output and render scratch space
 voice/_takes/
 episodes/*/voice/_takes/

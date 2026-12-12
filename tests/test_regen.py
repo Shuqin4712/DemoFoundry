@@ -1,0 +1,150 @@
+"""tokens, glide and regen: a redesign reaches every film, and the command says what needs a look."""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+ENGINE = os.path.join(ROOT, 'skills', 'demofoundry', 'engine')
+sys.path.insert(0, ENGINE)
+
+from demofoundry import glide, hf, lens, light, regen, tokens  # noqa: E402
+
+ORCHARD = os.path.join(ROOT, 'skills', 'demofoundry', 'examples', 'orchard')
+
+
+class Tokens(unittest.TestCase):
+    base = {'prefix': 'ac', 'color': {'ink': '#14231b'}, 'size': {'col_w': 280}, 'text': {'review': 'In review'}}
+
+    def test_css_and_lookup(self):
+        t = tokens.Tokens(self.base)
+        self.assertIn('--ac-col-w: 280px;', t.css())
+        self.assertEqual(t.var('col_w', 'size'), 'var(--ac-col-w)')
+        self.assertEqual(t.rgba('ink', .5), 'rgba(20,35,27,0.5)')
+        with self.assertRaisesRegex(KeyError, 'no color token'):
+            t.color('inc')
+
+    def test_variant_overrides_and_rejects_typos(self):
+        self.assertEqual(tokens.merge(self.base, {'size': {'col_w': 320}})['size']['col_w'], 320)
+        self.assertEqual(self.base['size']['col_w'], 280)
+        with self.assertRaisesRegex(ValueError, 'col_width'):
+            tokens.merge(self.base, {'size': {'col_width': 320}})
+
+
+class Glide(unittest.TestCase):
+    def test_ends_where_it_should(self):
+        for a, b in (((0, 0, 1), (900, 300, 2.5)), ((50, 50, 3), (50, 50, 1)), ((0, 0, 2), (2000, 0, 2))):
+            _, at = glide.route(a, b, 1920)
+            for got, want in zip(at(0) + at(1), a + b):
+                self.assertAlmostEqual(got, want, places=4)
+
+    def test_long_trip_pulls_back(self):
+        _, at = glide.route((0, 0, 3), (4000, 0, 3), 1920)
+        self.assertLess(at(.5)[2], 2)
+
+    def test_rig_lands_on_the_shot(self):
+        tl = hf.Timeline()
+        rig = lens.Rig(tl, lens.Shot(0, 0, 1))
+        end = rig.glide(1.0, lens.Shot(400, 200, 2))
+        self.assertEqual(rig.scr(400, 200, end), (960, 540))
+        with self.assertRaises(ValueError):
+            rig.scr(0, 0, 1.1)
+
+
+class Keep(unittest.TestCase):
+    def test_moves_in_instead_of_failing(self):
+        lens.NOTES.clear()
+        wide, part = (0, 0, 2600, 500), (0, 0, 500, 300)
+        with self.assertRaises(ValueError):
+            lens.frame(wide, text=15)
+        shot = lens.frame(wide, text=15, keep=part, name='board')
+        self.assertGreaterEqual(shot.s * 15, 28 - 1e-3)
+        self.assertEqual([n['shot'] for n in lens.NOTES], ['board'])
+        lens.NOTES.clear()
+
+
+class Light(unittest.TestCase):
+    def test_leaves_are_the_same_every_time(self):
+        self.assertEqual(light.leaves(seed=3), light.leaves(seed=3))
+
+    def test_flood_covers_the_corner_farthest_from_its_cause(self):
+        tl = hf.Timeline()
+        light.flood(tl, 'focus', 1, (0, 0))
+        self.assertIn(f'circle({light._reach(0, 0, (1920, 1080))}px', tl.T[0])
+        self.assertGreater(light._reach(0, 0, (1920, 1080)), 2202)
+
+
+class Enter(unittest.TestCase):
+    def test_hidden_from_the_first_frame(self):
+        tl = hf.Timeline()
+        tl.enter('#a', '{autoAlpha: 0}', '{autoAlpha: 1, duration: .3}', 2)
+        self.assertEqual(tl.INIT, ['gsap.set("#a", {autoAlpha: 0});'])
+
+
+class Redesign(unittest.TestCase):
+    """The promise of the project, on the worked example: change the product, run one command."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp(prefix='df-regen-')
+        cls.root = os.path.join(cls.tmp, 'orchard', 'demofoundry')
+        shutil.copytree(os.path.join(ORCHARD, 'demofoundry'), cls.root, ignore=shutil.ignore_patterns('renders', 'runtime-state', '.hyperframes', 'variants_out'))
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def regen(self, *args):
+        env = {**os.environ, 'PYTHONPATH': ENGINE, 'PYTHONIOENCODING': 'utf-8'}
+        r = subprocess.run([sys.executable, '-m', 'demofoundry', 'regen', '--root', self.root, '--json', *args], env=env, capture_output=True, text=True, encoding='utf-8')
+        self.assertTrue(r.stdout, r.stderr)
+        return r.returncode, {e['name'][:2]: e for e in json.loads(r.stdout)}
+
+    def test_redesign_reaches_every_film(self):
+        self.regen()
+        code, same = self.regen()
+        self.assertEqual((code, {e['verdict'] for e in same.values()}), (0, {'same'}))
+        code, eps = self.regen('--variant', 'evergreen')
+        self.assertEqual(code, 0, eps)
+        for ep in eps.values():
+            self.assertEqual(ep['verdict'], 're-voice')
+            self.assertTrue(any('"In review"' in n and '"Review"' in n for n in ep['notes']), ep)
+            with open(os.path.join(ep['out'], 'assets/kit/css/tokens.css'), encoding='utf-8') as f:
+                self.assertIn('--or-col-w: 322px', f.read())
+        code, after = self.regen()                                      # a preview leaves the published films alone
+        self.assertEqual({e['verdict'] for e in after.values()}, {'same'})
+
+    def test_a_broken_generator_is_reported(self):
+        bad = os.path.join(self.root, 'episodes', '03-broken')
+        os.makedirs(bad)
+        with open(os.path.join(bad, 'gen.py'), 'w', encoding='utf-8') as f:
+            f.write('raise ValueError("no such card")\n')
+        try:
+            code, eps = self.regen()
+        finally:
+            shutil.rmtree(bad)
+        self.assertEqual((code, eps['03']['verdict']), (1, 'failed'))
+        self.assertIn('no such card', eps['03']['notes'][0])
+
+    def test_says_matches_whole_labels(self):
+        self.assertTrue(regen.says('lands in In review, and', 'In review'))
+        self.assertFalse(regen.says('in reviewing', 'In review'))
+
+
+class OrchardHasNoSecondCopies(unittest.TestCase):
+    """What a redesign changes is written once."""
+
+    def test_no_literal_colour_or_label_in_episodes(self):
+        for ep in ('01-command-palette', '02-automations'):
+            with open(os.path.join(ORCHARD, 'demofoundry', 'episodes', ep, 'gen.py'), encoding='utf-8') as f:
+                code = '\n'.join(line.split('# ')[0] for line in f.read().split('"""', 2)[2].splitlines())
+            self.assertNotRegex(code, r"'In review'|>In review<")
+            self.assertNotRegex(code.replace('#fff', ''), r'#[0-9a-fA-F]{6}\b')
+
+
+if __name__ == '__main__':
+    unittest.main()

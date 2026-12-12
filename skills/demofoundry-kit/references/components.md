@@ -8,6 +8,16 @@ One kind of content is the exception in how it is rebuilt, not in being rebuilt:
 
 A rebuilt part is done only when `df compare` shows it beside the product in the same state and nobody can tell them apart at film size.
 
+## Tokens: one place a redesign changes
+
+`kit/tokens.json` holds the product's colours, sizes and words. Fill it first, from evidence: the product's own design tokens, Figma variables, or values measured for QC. Everything else reads it:
+
+- CSS: `var(--<prefix>-accent)`, `var(--<prefix>-col-w)`. `df gen` writes `tokens.css` from the file. No literal colour or repeated size in the kit's CSS.
+- `ui.py` and geometry: `T = tokens.load(<kit folder>)`, `T.size('col_w')`, `T.text('review')`. Derive boxes from sizes; never type a number the CSS also has.
+- Episodes: `T.color('accent')`, `T.rgba('accent', .4)`, `T.text('review')`.
+
+Then a redesign is an edit to that file, and `df regen` redraws the series and says which shots and which narration need a look. To see a redesign before it ships, put only what changes in `kit/variants/<name>.json` and run `df regen --variant <name>`: the published films stay as they are. Test every kit this way once, with a dark or light flip and a 15 % wider main component. What breaks was written twice.
+
 ## From Figma recreation or product source
 
 Keep the values. Put the CSS under one scope with `df kit scope <in.css> kit/css/<lib>.css --scope .<prefix>-<lib>`, drop the JS, turn interaction into classes, and write the markup into `ui.py`. Keep node ids in comments as sources. Scale with a wrapper `transform: scale()`, not rewritten values.
@@ -19,7 +29,7 @@ Keep the values. Put the CSS under one scope with `df kit scope <in.css> kit/css
 - Borders: `outline` with negative `outline-offset`, drawn inside the box. Flex children: `flex: 0 0 auto`. Letter spacing in `em`.
 - Values that differ by type sit under a type class, never as a global default.
 - Beside each constant give the value and source. Mark measurements from a recording "approximate", and deliberate changes "deliberate, not measured".
-- Colours live in `theme/tokens.css` with their sample source. Merge colours of one meaning within 3/255.
+- Colours live in `kit/tokens.json`; note their sample source in the library's evidence. Merge colours of one meaning within 3/255.
 - Strip `left`, `top`, `width`, `height` and `opacity: 0` when lifting styles from a scene.
 - Fonts: confirm the component really uses the product font. Redistributable fonts go in `theme/fonts/`; otherwise gitignore them and say how to get them.
 

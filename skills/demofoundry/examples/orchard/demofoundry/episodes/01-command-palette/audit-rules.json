@@ -8,22 +8,17 @@
     [
       20.1,
       21.2,
-      "the landed card reads in its new column before the ring"
+      "the landed card reads in its new column before the light on it"
     ],
     [
-      22.8,
-      23.9,
-      "teammates' cursors have just appeared; the toast follows on 'land'"
-    ],
-    [
-      24.5,
-      27.5,
-      "the result holds a second, then the pull-back starts (series closing)"
+      29.6,
+      32.2,
+      "the product's name and line hold"
     ]
   ],
   "categories": {
     "node": [
-      ".or-card:not(#ghost)"
+      ".or-card"
     ],
     "sheet": [
       ".or-pal"
@@ -34,11 +29,8 @@
     "keys": [
       ".es-keys"
     ],
-    "pin": [
-      ".es-pin"
-    ],
-    "ghost": [
-      "#ghost"
+    "who": [
+      "#alex"
     ]
   },
   "allow": [
@@ -48,58 +40,103 @@
     ],
     [
       "node",
-      "pin"
-    ],
-    [
-      "node",
-      "ghost"
+      "who"
     ],
     [
       "keys",
       "node"
+    ],
+    [
+      "node",
+      "toast"
     ]
   ],
   "skip": [
     [
       0,
-      3.5,
-      "opening: the board assembles in 3D, boxes overlap by nature"
+      3.4,
+      "opening: the board pours in behind the card"
     ],
     [
-      27.0,
-      32.8,
-      "closing pull-back in 3D"
+      4.3,
+      8.4,
+      "the hand drag: the held card passes over the ones it is aimed past"
+    ],
+    [
+      12.9,
+      18.2,
+      "the dark world covers the board; only what is held above it shows"
+    ],
+    [
+      18.8,
+      19.7,
+      "the card flies over its neighbours"
+    ],
+    [
+      22.2,
+      23.4,
+      "two screens come out from behind Alex's"
+    ],
+    [
+      23.7,
+      24.3,
+      "the card drops in on every screen"
+    ],
+    [
+      26.8,
+      32.2,
+      "closing"
     ]
   ],
   "peripheral": [],
   "subjects": [
     [
-      13.8,
-      16.9,
+      12.0,
+      12.8,
+      [
+        "hot"
+      ]
+    ],
+    [
+      14.0,
+      17.2,
       [
         "pal"
       ]
     ],
     [
-      18.6,
-      26.4,
+      23.5,
+      24.6,
       [
-        "w-colbg1",
-        "w-colbg2"
+        "sc0",
+        "sc1",
+        "sc2"
+      ]
+    ],
+    [
+      25.6,
+      26.7,
+      [
+        "sc1"
       ]
     ]
   ],
   "min_area": 300,
   "off_centre": [
     [
-      15.9,
-      16.9,
+      12.0,
+      12.8,
+      "the card sits high: the keys are pressed below it"
+    ],
+    [
+      14.0,
+      17.2,
       "the palette keeps its top edge when the list narrows to two rows, as the product does"
     ],
     [
-      18.6,
-      26.4,
-      "the shot keeps room on the right for teammates' cursors beside the landed card"
+      23.5,
+      24.6,
+      "the screens sit high: the toast has the band below them"
     ]
   ]
 }

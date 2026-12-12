@@ -5,10 +5,10 @@
 [English](README.md) · 一组 agent skill，支持 Claude Code 和 Codex · 基于 [HyperFrames](https://github.com/heygen-com/hyperframes) · Apache-2.0
 
 <p align="center">
-  <img src=".github/assets/orchard-command-palette.gif" alt="Orchard 第一集开头：用手拖卡片，引出问题" width="720">
+  <img src=".github/assets/orchard-command-palette.gif" alt="Orchard 第一集：选中卡片，按下 ⌘K 进入夜色中的命令面板，卡片自己移动过去" width="720">
 </p>
 
-<p align="center"><sub>Orchard 示例第一集（共 33 秒）的前 8 秒。每一帧都由代码生成：没有录屏，也没用剪辑软件。<a href="https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0">看带声音的完整成片</a>。</sub></p>
+<p align="center"><sub>取自 Orchard 示例第一集（共 32 秒）。每一帧都由代码生成：没有录屏，也没用剪辑软件。</sub></p>
 
 ## 视频渲染完就定型了，产品不会
 
@@ -22,18 +22,24 @@ DemoFoundry 把产品视频当成一个代码库来维护。界面一次性重�
 | 新功能上线 | 录屏、剪辑、配音 | 从头再做 | 新的一集复用产品包，只写新的部分 |
 | 录不到的状态 | 做不到 | 截图当图片贴 | 界面是重建的，任何状态都能摆出来 |
 
+<p align="center">
+  <img src=".github/assets/orchard-redesign.gif" alt="同一支片子的同样七秒：产品改版前和改版后" width="800">
+</p>
+
+<p align="center"><sub>同一支片子，产品改版前后：深色界面、更宽的列、改了名的列。没有人动过片子，只在一个文件里改了产品的设计值，<code>df regen</code> 就重画了整个系列。</sub></p>
+
 ## 三根支柱
 
 **1. 产品包取自真实来源，并证明它忠实。** · *已能用*
 产品包从你的 Figma、源码或录屏建出来。每个组件都要过一张对照证据的验收页（证据允许时精确到 ±0.3 px），`df compare` 把成片和真实产品并排对比。下一步：用 HyperFrames `diff` 和 `compare` 把每个组件和真实截图逐个打分。
 
-**2. 改一处，整个系列重新生成。** · *部分可用*
-每一集都由产品包的组件组合而成，产品包一改，下次生成时每一集都跟着变，渲染前每集都会重新检查。下一步：一条命令重新生成整个系列，并点名取景或文字不再合适的那几集。
+**2. 改一处，整个系列重新生成。** · *已能用*
+产品的颜色、尺寸和界面文字只写在 `kit/tokens.json` 一个文件里，其他地方都从它读取。`df regen` 重画每一集，并逐集给出结论：没变、已更新、某个镜头为了让文字可读而推近了，或者旁白还在说产品已经不用的词，并列出要重录的句子。`df regen --variant <名字>` 可以在改版上线前，先在所有片子上预览。下一步：同一条命令里直接重录这些句子。
 
 **3. 从发布到单集草稿。** · *计划中*
 把一个 PR 或一份 changelog 交给 agent，它找到改动的功能，起草一集，然后和其他集一样走审阅卡点。
 
-画面质量来自 HyperFrames：DemoFoundry 直接用它的渲染、检查和新能力，不自己重做，只补上第一次渲染之后的事。
+渲染和检查由 HyperFrames 完成，DemoFoundry 负责导演：每支片子由产品里的一个真实物件贯穿始终，发生在专为这个产品设计的场景里，镜头由界面自身的几何算出来。
 
 ## 安装
 
@@ -101,10 +107,10 @@ agent 会建一个 `demofoundry/` 目录、检查工具（`df doctor`），然�
 
 | 集 | 卖点 | 时长 |
 | --- | --- | --- |
-| [01 · 命令面板](skills/demofoundry/examples/orchard/demofoundry/episodes/01-command-palette/) | 不碰鼠标也能移动任意卡片 | 33 秒 |
+| [01 · 命令面板](skills/demofoundry/examples/orchard/demofoundry/episodes/01-command-palette/) | 不碰鼠标也能移动任意卡片 | 32 秒 |
 | [02 · 自动化](skills/demofoundry/examples/orchard/demofoundry/episodes/02-automations/) | 一条规则，评审自动开始 | 36 秒 |
 
-两集成片都挂在 [v0.1.0 release](https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0) 上。agent 在建你的产品包之前会先读它。学的是做法，不是外观：每个产品都有自己的样子。
+用 `df gen` 和 `df render` 可以自己生成这两集；[v0.1.0 release](https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0) 里是较早的版本。agent 在建你的产品包之前会先读它。学的是做法，不是外观：每个产品都有自己的样子。
 
 ## 四个 skill
 
@@ -117,7 +123,8 @@ agent 会建一个 `demofoundry/` 目录、检查工具（`df doctor`），然�
 
 ## 限制
 
-- **支柱 3 还没做。** 从发布到草稿是接下来的工作；支柱 2 还没有一条命令覆盖整个系列。
+- **支柱 3 还没做。** 从发布到草稿是接下来的工作。
+- **挪动位置的改版仍要动手。** 颜色、尺寸和文字会自动跟上；控件换了位置，或某个步骤没有了，需要改组件或那一集。
 - **目前只做带旁白的教程。** 无声的操作示意、仿真界面截图、跟音乐走的宣传片在计划中。
 - **旁白以英文为主。** 中文可用，属实验性质。
 - **重建需要 agent 花时间。** 一个产品的第一集最慢，因为产品包是边做边建的；之后各集复用。

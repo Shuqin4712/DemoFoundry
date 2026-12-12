@@ -7,6 +7,9 @@ Shared by the `demofoundry-kit` and `demofoundry-episode` skills (they reference
 | --- | --- |
 | `hf` | Everything HyperFrames-specific: GSAP timeline lines, sub-composition shell, `index.html`, audio attributes |
 | `cues` | Cue timeline: word times scoped by narration clip |
+| `lens`, `glide` | Shots computed from component boxes, the 3D rig, smooth camera routes, interface held on the screen |
+| `light`, `look` | The place a film happens in, its light, changes of world; type, keys and grain |
+| `tokens`, `regen` | The product's colours, sizes and words in one file; regenerate the series after a change and say what needs a look |
 | `stage` | Camera (named shots + moves) and the oversized cursor |
 | `fx` | Strokes, wipe reveal, typing, fly-in |
 | `recipes` | Tuned shot recipes: `move_card` (lift, arc, seat), `lift` / `land`, `accelerating` cue times, `anticipate`, landing seam |

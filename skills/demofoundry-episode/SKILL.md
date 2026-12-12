@@ -45,7 +45,9 @@ Run the engine as `uv run --locked --project <skills>/demofoundry/engine demofou
 - The narration names buttons exactly as the UI does.
 - No `onUpdate`, timers or `Math.random` in compositions. Derived motion is a real tween, or seeking breaks.
 - Shots come from `lens.frame` over the subject's boxes, with the text that must read. Never tune a shot by eye. A move needs a reason; held frames stay still; lock the camera during cursor work.
-- Signature motion does what a recording cannot: exploded view explains structure, 3D camera carries transitions, UI assembly opens the film, state morph shows a state change or a before and after. Use each for its job, with the fixed parameters in [motion.md](references/motion.md); cursor operations stay frontal and readable.
+- Signature motion does what a recording cannot: UI assembly opens the film, a change of world carries an action, state morph shows a before and after, exploded view explains structure. Use each for its job ([motion.md](references/motion.md)); interface stays flat and readable.
+- One real object of the product carries the film from its first frame to its last. The place it happens in belongs to this product alone ([visuals.md](references/visuals.md)).
+- No hex value, size or interface word is typed in `gen.py`: they come from the kit's tokens, or the next redesign breaks the film.
 - Before changing anything, list the confirmed decisions it touches, and check them again afterwards.
 - Never tune a known mismatch until it passes. Report it.
 - A template here means this product's series. Never copy another product's look, opening, closing or cover, including Orchard's.

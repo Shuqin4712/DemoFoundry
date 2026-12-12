@@ -6,15 +6,15 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
       * { box-sizing: border-box; }
-      html, body { width: 1920px; height: 1080px; margin: 0; overflow: hidden; background: #07070b; }
-      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #07070b; }
+      html, body { width: 1920px; height: 1080px; margin: 0; overflow: hidden; background: #a7bd93; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #a7bd93; }
       .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
     </style>
   </head>
   <body>
     <!-- generated; seam blocks are stamped from ledger.json by seam-stamp.mjs -->
-    <div id="root" data-composition-id="automations" data-start="0" data-duration="36.44" data-width="1920" data-height="1080">
-      <div id="scene-story" class="scene" data-composition-id="story" data-composition-src="compositions/frames/01-story.html" data-start="0" data-duration="36.44" data-track-index="1" data-width="1920" data-height="1080"></div>
+    <div id="root" data-composition-id="automations" data-start="0" data-duration="35.84" data-width="1920" data-height="1080">
+      <div id="scene-story" class="scene" data-composition-id="story" data-composition-src="compositions/frames/01-story.html" data-start="0" data-duration="35.84" data-track-index="1" data-width="1920" data-height="1080"></div>
       <hf-audio-group id="voiceover" data-label="Voiceover" data-volume="1.0"></hf-audio-group>
       <audio id="vo-sec0" src="voice/final/clips/sec0.wav" data-start="1.1" data-duration="5.641" data-audio-group="voiceover" data-track-index="10" data-volume="1" data-fx-chain='{"version":1,"nodes":[{"type":"gain","id":"g1","params":{"gain":6.5}},{"type":"limiter","id":"g2","params":{"limit":-1,"attack":5,"release":80}}]}'></audio>
       <audio id="vo-sec1" src="voice/final/clips/sec1.wav" data-start="7.54" data-duration="5.547" data-audio-group="voiceover" data-track-index="10" data-volume="1" data-fx-chain='{"version":1,"nodes":[{"type":"gain","id":"g1","params":{"gain":6.5}},{"type":"limiter","id":"g2","params":{"limit":-1,"attack":5,"release":80}}]}'></audio>
@@ -22,24 +22,33 @@
       <audio id="vo-sec3" src="voice/final/clips/sec3.wav" data-start="20.67" data-duration="3.839" data-audio-group="voiceover" data-track-index="10" data-volume="1" data-fx-chain='{"version":1,"nodes":[{"type":"gain","id":"g1","params":{"gain":6.5}},{"type":"limiter","id":"g2","params":{"limit":-1,"attack":5,"release":80}}]}'></audio>
       <audio id="vo-sec4" src="voice/final/clips/sec4.wav" data-start="24.91" data-duration="5.313" data-audio-group="voiceover" data-track-index="10" data-volume="1" data-fx-chain='{"version":1,"nodes":[{"type":"gain","id":"g1","params":{"gain":6.5}},{"type":"limiter","id":"g2","params":{"limit":-1,"attack":5,"release":80}}]}'></audio>
       <audio id="vo-sec5" src="voice/final/clips/sec5.wav" data-start="31.62" data-duration="2.318" data-audio-group="voiceover" data-track-index="10" data-volume="1" data-fx-chain='{"version":1,"nodes":[{"type":"gain","id":"g1","params":{"gain":6.5}},{"type":"limiter","id":"g2","params":{"limit":-1,"attack":5,"release":80}}]}'></audio>
-      <audio id="sfx-0" src="assets/sfx/tick.wav" data-start="4.5" data-duration="0.12" data-track-index="30" data-volume="0.25"></audio>
-      <audio id="sfx-1" src="assets/sfx/tick.wav" data-start="4.88" data-duration="0.12" data-track-index="30" data-volume="0.25"></audio>
-      <audio id="sfx-2" src="assets/sfx/spark.wav" data-start="8.33" data-duration="0.5" data-track-index="30" data-volume="0.4"></audio>
-      <audio id="sfx-3" src="assets/sfx/click.wav" data-start="11.43" data-duration="0.05" data-track-index="30" data-volume="0.5"></audio>
-      <audio id="sfx-4" src="assets/sfx/pop.wav" data-start="11.78" data-duration="0.16" data-track-index="30" data-volume="0.4"></audio>
-      <audio id="sfx-5" src="assets/sfx/click.wav" data-start="14.02" data-duration="0.05" data-track-index="30" data-volume="0.3"></audio>
-      <audio id="sfx-6" src="assets/sfx/click.wav" data-start="14.76" data-duration="0.05" data-track-index="30" data-volume="0.3"></audio>
-      <audio id="sfx-7" src="assets/sfx/click.wav" data-start="15.48" data-duration="0.05" data-track-index="30" data-volume="0.3"></audio>
-      <audio id="sfx-8" src="assets/sfx/click.wav" data-start="15.84" data-duration="0.05" data-track-index="30" data-volume="0.3"></audio>
-      <audio id="sfx-9" src="assets/sfx/click.wav" data-start="16.56" data-duration="0.05" data-track-index="30" data-volume="0.3"></audio>
-      <audio id="sfx-10" src="assets/sfx/click.wav" data-start="17.46" data-duration="0.05" data-track-index="30" data-volume="0.3"></audio>
-      <audio id="sfx-11" src="assets/sfx/click.wav" data-start="18.86" data-duration="0.05" data-track-index="30" data-volume="0.5"></audio>
-      <audio id="sfx-12" src="assets/sfx/click.wav" data-start="21.342" data-duration="0.05" data-track-index="30" data-volume="0.5"></audio>
-      <audio id="sfx-13" src="assets/sfx/whoosh.wav" data-start="21.542" data-duration="0.6" data-track-index="30" data-volume="0.3"></audio>
-      <audio id="sfx-14" src="assets/sfx/tick.wav" data-start="22.142" data-duration="0.12" data-track-index="31" data-volume="0.5"></audio>
-      <audio id="sfx-15" src="assets/sfx/spark.wav" data-start="23.15" data-duration="0.5" data-track-index="30" data-volume="0.6"></audio>
-      <audio id="sfx-16" src="assets/sfx/chime.wav" data-start="27.05" data-duration="0.9" data-track-index="30" data-volume="0.5"></audio>
-      <audio id="sfx-17" src="assets/sfx/tick.wav" data-start="28.81" data-duration="0.12" data-track-index="30" data-volume="0.35"></audio>
+      <audio id="sfx-0" src="assets/sfx/tick.wav" data-start="0.1" data-duration="0.12" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="sfx-1" src="assets/sfx/whoosh.wav" data-start="1.1" data-duration="0.6" data-track-index="30" data-volume="0.35"></audio>
+      <audio id="sfx-2" src="assets/sfx/pop.wav" data-start="3.54" data-duration="0.16" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-3" src="assets/sfx/tick.wav" data-start="4.24" data-duration="0.12" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-4" src="assets/sfx/tick.wav" data-start="4.9" data-duration="0.12" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-5" src="assets/sfx/spark.wav" data-start="8.3" data-duration="0.5" data-track-index="30" data-volume="0.4"></audio>
+      <audio id="sfx-6" src="assets/sfx/click.wav" data-start="11.24" data-duration="0.05" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="sfx-7" src="assets/sfx/whoosh.wav" data-start="11.4" data-duration="0.6" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="sfx-8" src="assets/sfx/pop.wav" data-start="11.6" data-duration="0.16" data-track-index="31" data-volume="0.4"></audio>
+      <audio id="sfx-9" src="assets/sfx/click.wav" data-start="14.02" data-duration="0.05" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-10" src="assets/sfx/click.wav" data-start="14.76" data-duration="0.05" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-11" src="assets/sfx/click.wav" data-start="15.48" data-duration="0.05" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-12" src="assets/sfx/click.wav" data-start="15.84" data-duration="0.05" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-13" src="assets/sfx/click.wav" data-start="16.56" data-duration="0.05" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-14" src="assets/sfx/click.wav" data-start="17.46" data-duration="0.05" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-15" src="assets/sfx/click.wav" data-start="18.83" data-duration="0.05" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="sfx-16" src="assets/sfx/spark.wav" data-start="19.03" data-duration="0.5" data-track-index="30" data-volume="0.35"></audio>
+      <audio id="sfx-17" src="assets/sfx/click.wav" data-start="20.98" data-duration="0.05" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="sfx-18" src="assets/sfx/whoosh.wav" data-start="21.24" data-duration="0.6" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-19" src="assets/sfx/tick.wav" data-start="22.28" data-duration="0.12" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="sfx-20" src="assets/sfx/spark.wav" data-start="23.17" data-duration="0.5" data-track-index="30" data-volume="0.6"></audio>
+      <audio id="sfx-21" src="assets/sfx/pop.wav" data-start="25.66" data-duration="0.16" data-track-index="30" data-volume="0.4"></audio>
+      <audio id="sfx-22" src="assets/sfx/chime.wav" data-start="27.17" data-duration="0.9" data-track-index="30" data-volume="0.45"></audio>
+      <audio id="sfx-23" src="assets/sfx/pop.wav" data-start="28.62" data-duration="0.16" data-track-index="30" data-volume="0.45"></audio>
+      <audio id="sfx-24" src="assets/sfx/tick.wav" data-start="28.76" data-duration="0.12" data-track-index="31" data-volume="0.35"></audio>
+      <audio id="sfx-25" src="assets/sfx/whoosh.wav" data-start="30.723" data-duration="0.6" data-track-index="30" data-volume="0.45"></audio>
+      <audio id="sfx-26" src="assets/sfx/tick.wav" data-start="31.37" data-duration="0.12" data-track-index="30" data-volume="0.6"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });

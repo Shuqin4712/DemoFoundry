@@ -41,6 +41,13 @@ class Timeline:
     def to(self, sel, props, t): self.js(f'tl.to("{sel}", {props}, {R3(t + self.offset)});')
     def fromto(self, sel, a, b, t): self.js(f'tl.fromTo("{sel}", {a}, {{...{b}, immediateRender: false}}, {R3(t + self.offset)});')
 
+    def enter(self, sel, a, b, t):
+        """An entrance: ``fromto``, with the element already in its ``a`` state from the first frame.
+        A bare ``fromto`` from ``autoAlpha: 0`` leaves the element visible until ``t``: if its parent
+        shows first, it flashes in place, vanishes, then enters."""
+        self.init(sel, a)
+        self.fromto(sel, a, b, t)
+
     def show(self, sel, t, d=0.0):
         if d == 0: self.set(sel, '{autoAlpha: 1}', t)
         else: self.to(sel, f'{{autoAlpha: 1, duration: {d}}}', t)

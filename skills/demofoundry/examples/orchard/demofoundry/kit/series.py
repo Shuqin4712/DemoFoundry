@@ -1,171 +1,179 @@
-"""Orchard's series format: what every Orchard film shares.
+"""Orchard's series: what every Orchard film shares.
 
-Decided once for the product, reused by every episode: the look, the framing
-rules, the board the films live on, the opening (the board builds itself in
-depth under a headline) and the closing (pull back, product name, tagline,
-fade). An episode only writes its selling point in between.
+THE PLACE. Orchard is named after an orchard, so its films happen in one. Two worlds:
+  day     a wall in morning light, leaf shadows moving over it. The board lives here.
+  focus   the same orchard after dark. An action takes over: the palette, a rule being written.
+A key or a click opens `focus` as a circle from where it was pressed; finishing closes it
+back into the thing that changed. The viewer always knows whether they are looking or acting.
 
-Orchard ships one format, 16:9. Another format would be another entry in
-``LAYOUT`` (headline, toast and framing areas for that canvas), never another story.
+THE CAST. One card carries a film from its first frame to its last: it fills the opening, the
+camera pulls back to find it on a full board, everything that happens, happens to it.
+
+THE CAMERA. Interface is seen flat and large, never tilted. Moves are `rig.glide`. What a beat is
+about is kept (`isolate`) and the rest of the window leaves, so no shot shows half a sentence.
 """
-from demofoundry import hf, io, lens, look, recipes
+from demofoundry import hf, io, lens, light, look, polish
 
 import importlib.util, os
 _spec = importlib.util.spec_from_file_location('orchard_ui', os.path.join(os.path.dirname(__file__), 'ui.py'))
 ui = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(ui)
+T = ui.T
 
-# LOOK, from Orchard's own tokens (kit/css/orchard.css, demofoundry.json theme):
-#   stage #0a0a0c -> #1a1a1e radial, one white light 7 % top-left; grain 0.05; vignette 0.55
-#   UI as the product draws it: #fbfbfc ground, #17171c ink, accent #5b5bd6 only on what the viewer acts on
-#   type DM Sans: headline 92 px / 700 / -0.035 em, name 150 px / 750 / -0.045 em, tagline 46 px / 500
-#   reading floor 28 px on screen; toasts shown x2.3 (31 px)
-# The stage is a quiet graphite room: Orchard's UI is light and neutral, so the stage stays
-# neutral and adds nothing the product would not wear.
-LOOK = look.Look(base='#0a0a0c', lift='#1a1a1e', glows=[(28, 16, 1000, '255,255,255', .07)])
-ACCENT_RGB = '91,91,214'
+# LOOK: every colour is a token; type DM Sans, headline 104 px / 750 / -0.045 em, name 190 px / 800
+LOOK = look.Look(base=T.color('day_base'), lift=T.color('day_lift'), ink=T.color('stage_ink'), glows=[], grain=.045, vignette=0,
+                 key=('#fffdf6', '#efe9d6', '#14231b'))
+DAY = light.World(lift=T.color('day_lift'), base=T.color('day_base'), centre=(40, 30), ink=T.color('stage_ink'),
+                  lights=[(20, 4, 980, T.rgb('day_sun'), .85)],
+                  pattern=light.leaves(T.color('day_leaf'), seed=11, blur=12), pattern_alpha=.34)
+FOCUS = light.World(lift=T.color('focus_lift'), base=T.color('focus_base'), centre=(50, 45), ink=T.color('stage_ink_focus'),
+                    lights=[(50, 112, 900, T.rgb('focus_glow'), .34), (84, -6, 700, T.rgb('day_sun'), .16)],
+                    pattern=light.leaves(T.color('focus_leaf'), seed=23, blur=16), pattern_alpha=.62)
 TAGLINE = 'Plan at the speed of thought.'
 NARRATION_GAIN_DB = 6.5          # Kokoro reads at about -25 LUFS; lifted (then limited at -1 dBTP) the film lands near -16
+END_HOLD = 1.9                   # after the last word
 
 C = ui.Card
 BOARD = [
-    ui.Column('Backlog', '#a1a1aa', [C('ORC-160', 'Keyboard shortcuts cheat sheet', 'Docs', 'AL', 'Nov 28', 1),
-                                     C('ORC-158', 'Dark mode for embeds', 'Feature', 'JS', 'Dec 2', 2),
-                                     C('ORC-155', 'Audit colour contrast', 'Design', 'NV', 'Dec 4', 1)]),
-    ui.Column('In progress', '#f5a524', [C('ORC-142', 'Redesign the onboarding checklist', 'Design', 'MK', 'Nov 18', 3, lines=2),
-                                         C('ORC-139', 'Rate-limit the public API', 'Infra', 'RT', 'Nov 20', 2),
-                                         C('ORC-151', 'Fix flicker when dragging cards', 'Bug', 'JS', 'Nov 19', 3)]),
-    ui.Column('In review', '#5b5bd6', [C('ORC-128', 'Export sprint report as PDF', 'Feature', 'AL', 'Nov 17', 2),
-                                       C('ORC-133', 'Migration guide for v3', 'Docs', 'MK', 'Nov 21', 1)]),
-    ui.Column('Done', '#30a46c', [C('ORC-121', 'Faster search index', 'Infra', 'RT', 'Nov 12', 2),
-                                  C('ORC-119', 'New empty states', 'Design', 'NV', 'Nov 11', 1),
-                                  C('ORC-117', 'Single sign-on for teams', 'Feature', 'JS', 'Nov 13', 3)]),
+    ui.Column(T.text('backlog'), 'ring_backlog', [C('ORC-160', 'Keyboard shortcuts cheat sheet', 'Docs', 'AL', 'Nov 28', 1),
+                                                  C('ORC-158', 'Dark mode for embeds', 'Feature', 'JS', 'Dec 2', 2, cover='night'),
+                                                  C('ORC-155', 'Audit colour contrast', 'Design', 'NV', 'Dec 4', 1),
+                                                  C('ORC-152', 'Expire old invite links', 'Bug', 'RT', 'Dec 5', 1)]),
+    ui.Column(T.text('progress'), 'ring_progress', [C('ORC-142', 'Redesign the onboarding checklist', 'Design', 'MK', 'Nov 18', 3, cover='checklist'),
+                                                    C('ORC-139', 'Rate-limit the public API', 'Infra', 'RT', 'Nov 20', 2),
+                                                    C('ORC-151', 'Fix flicker when dragging', 'Bug', 'JS', 'Nov 19', 3)]),
+    ui.Column(T.text('review'), 'ring_review', [C('ORC-128', 'Export sprint report as PDF', 'Feature', 'AL', 'Nov 17', 2, cover='report'),
+                                                C('ORC-133', 'Migration guide for v3', 'Docs', 'MK', 'Nov 21', 1)]),
+    ui.Column(T.text('done'), 'ring_done', [C('ORC-119', 'New empty states', 'Design', 'NV', 'Nov 11', 1),
+                                            C('ORC-121', 'Faster search index', 'Infra', 'RT', 'Nov 12', 3, cover='index'),
+                                            C('ORC-117', 'Single sign-on for teams', 'Feature', 'JS', 'Nov 13', 3)]),
 ]
 WIN = ui.win_rect()
 
-# Screen layout per orientation, as fractions of the canvas where it is an area.
-LAYOUT = {
-    'wide': dict(safe=.07, head_y=104, head_size=92, under=(160 / 1920, 330 / 1080, 1600 / 1920, 760 / 1080),
-                 close=(180 / 1920, 430 / 1080, 1560 / 1920, 700 / 1080), above_toast=(120 / 1920, 60 / 1080, 1680 / 1920, 800 / 1080),
-                 name_y=150, tag_y=330, toast_from_bottom=172),
-}
-
 
 class Series:
-    """The series for one format: framing rules, layout and the shared shots, opening, closing."""
+    """The series for one format: framing rules, the shared shots, worlds, opening and closing."""
 
-    def __init__(self, studio):
-        self.studio = studio
-        self.lay = LAYOUT['wide']
-        self.rules = lens.Frame(canvas=studio.canvas, min_text=28, safe=self.lay['safe'])
-        r = self.rules
-        under, close = lens.area(r, *self.lay['under']), lens.area(r, *self.lay['close'])
-        self.above_toast = lens.area(r, *self.lay['above_toast'])      # leaves the bottom band for a toast
-        self.shots = {
-            'open0': lens.frame(WIN, r, rx=40, ry=-12, within=under, fill=.9),
-            'open1': lens.frame(WIN, r, rx=30, ry=-8, within=under, fill=.96),
-            'close': lens.frame(WIN, r, rx=36, ry=8, within=close, fill=1.0),
-        }
+    def __init__(self, studio, cues):
+        self.studio, self.cues = studio, cues
+        self.total = round(cues.end[cues.clips()[-1]['clip']] + END_HOLD, 2)
+        W, H = self.canvas = studio.canvas
+        self.rules = lens.Frame(canvas=studio.canvas, min_text=28, safe=.05, max_zoom=4.2)
+        self.above_toast = (110, 40, W - 220, H - 200)          # leaves the bottom band for a toast
+        s = (W * .9) / ui.WIN_W                                 # the window under a headline, running off the bottom edge
+        self.wide = lens.Shot(ui.WIN_W / 2, 0, s, oy=300 - H / 2)
 
-    # ── transitions ──
-    # Every change of view has a cause on screen, and an Orchard film uses only these five:
-    #   opening    the board assembles in depth and lands on the first shot     (series start)
-    #   go_to      the camera travels to where the next action is              (the narration names it)
-    #   open_over  a click opens a sheet: the board steps back, camera follows (the click)
-    #   close_back the sheet closes: the board returns, camera to the result   (Enter, Save)
-    #   lean_in    a slow push while something accumulates; once a film at most (a wait, a count)
-    #   closing    pull back to the whole product for the name                (series end)
-    MOVE_D, OVERLAY_D, LEAN_D = 0.8, 0.9, 1.6
+    # ── the opening ──
+    def macro(self, rect):
+        """The first frame: the film's card, large, under the headline."""
+        return lens.frame(rect, self.rules, within=(0, 320, self.canvas[0], 700), fill=1.0)
 
-    def go_to(self, rig, t, shot):
-        """Travel to where the next action happens. Returns when the camera is still."""
-        return rig.move(t, self.MOVE_D, shot)
-
-    def open_over(self, tl, rig, t, shot):
-        """A click opens a sheet at ``t``: the board steps back and the camera follows the sheet."""
-        board_back(tl, t)
-        return rig.move(round(t + 0.05, 3), self.OVERLAY_D, shot)
-
-    def close_back(self, tl, rig, t, shot):
-        """The sheet closes at ``t``: the board returns and the camera goes to where the result lands."""
-        board_back(tl, t, on=False)
-        return rig.move(round(t + 0.1, 3), self.OVERLAY_D, shot)
-
-    def lean_in(self, rig, t, shot):
-        """A slow push while something builds up. Once a film at most."""
-        return rig.move(t, self.LEAN_D, shot, 'power1.inOut')
-
-    def opening(self, tl, rig, headline, n_words, accent, title_at, title_out_at, extra=()):
-        """The board builds itself part by part out of depth, under a rising headline.
-        ``extra``: more world ids (e.g. a card drawn on its own) that land with the board."""
-        parts = ui.part_ids('w', BOARD) + list(extra)
-        tl.js('// opening: the board builds itself in depth under the headline')
-        cues = recipes.accelerating(len(parts), 0.05, first=0.13, last=0.03)   # parts pour in faster and faster
-        for i, (p, t) in enumerate(zip(parts, cues)):
-            tl.fromto(f'#{p}', f'{{z: {320 + i * 60}, autoAlpha: 0}}', '{z: 0, autoAlpha: 1, duration: 1.25, ease: "expo.out"}', t)
-        tl.fromto('#es-glow', '{autoAlpha: 0, scale: .6}', '{autoAlpha: 1, scale: 1, duration: 2.2, ease: "power2.out"}', 0.0)
-        rig.move(0.0, 3.4, self.shots['open1'], 'power2.out')               # reason: a drift that lands the assembly
+    def opening(self, tl, rig, rect, headline, n_words, accent, pull_at, out_at, apart=(), extra=()):
+        """The film's card lands under the headline; on the first words the camera pulls back and
+        the sprint pours in around it. ``rig`` starts on ``macro(rect)``.
+        ``apart``: (column, card) pairs the episode draws itself; ``extra``: layers of its own that pour in with the board."""
+        tl.js('// opening: the card, then the board it lives on')
+        tl.fromto('#es-hot', '{y: 70, rotation: 5, scale: 1.1, transformOrigin: "50% 50%"}', '{y: 0, rotation: 0, scale: 1, duration: .95, ease: "expo.out"}', 0.0)
         look.title_init(tl, 'open-t', n_words)
-        look.title_in(tl, 'open-t', n_words, title_at - 0.15, stagger=0.07)
-        look.title_out(tl, 'open-t', n_words, title_out_at)
-        return look.title('open-t', headline, self.lay['head_y'], size=self.lay['head_size'], accent=accent)
+        look.title_in(tl, 'open-t', n_words, 0.0, stagger=.05, d=.7)
+        for sel in ('w-frame', 'w-sidebg', 'w-side', 'w-top', 'w-head'):
+            tl.init(f'#{sel}', '{autoAlpha: 0}')
+            tl.to(f'#{sel}', '{autoAlpha: 1, duration: .24, ease: "power1.out"}', pull_at + (.72 if sel in ('w-frame', 'w-sidebg') else .82))   # once it has sunk below the headline
+        k = 0
+        for ci, col in enumerate(BOARD):                                # cards arrive from where the camera is going
+            tl.init(f'#w-col{ci}', '{autoAlpha: 0}')
+            tl.to(f'#w-col{ci}', '{autoAlpha: 1, duration: .3}', pull_at + .12 + ci * .05)
+            for j in range(len(col.cards)):
+                if (ci, j) in apart:
+                    continue
+                tl.enter(f'#w-c{ci}-{j}', f'{{y: {190 + j * 46}, autoAlpha: 0}}', '{y: 0, autoAlpha: 1, duration: .8, ease: "expo.out"}', pull_at + .16 + k * .035)
+                k += 1
+        for sel in extra:
+            tl.enter(f'#{sel}', '{y: 210, autoAlpha: 0}', '{y: 0, autoAlpha: 1, duration: .8, ease: "expo.out"}', pull_at + .3)
+        look.title_out(tl, 'open-t', n_words, out_at)
+        rig.glide(pull_at, self.wide, d=1.3)                               # reason: the card is one of many
+        return look.title('open-t', headline, 104, size=104, weight=750, track=-.045, accent=accent)
 
-    def closing(self, tl, rig, t, name_at, tag_at, end):
-        """Pull back to the whole product, name and tagline rise, the picture fades out."""
-        rig.move(t, 1.9, self.shots['close'], 'power3.inOut')               # reason: pull back to the whole product for the name
-        rig.drift(t + 1.9, end, k=1.05)                                     # reason: the sign-off pushes in while it holds
+    # ── keeping only what a beat is about ──
+    def isolate(self, tl, t, cols, d=.45):
+        """The window leaves; the columns in ``cols`` stay, on the wall."""
+        for sel in ['w-frame', 'w-sidebg', 'w-side', 'w-top', 'w-head'] + [f'w-col{i}' for i in range(len(BOARD)) if i not in cols]:
+            tl.to(f'#{sel}', f'{{autoAlpha: 0, duration: {d}, ease: "power2.inOut"}}', t)
+
+    def rejoin(self, tl, t, cols, d=.45):
+        """What ``isolate`` sent away comes back. ``cols``: the columns that had stayed."""
+        for sel in ['w-frame', 'w-sidebg', 'w-side', 'w-top', 'w-head'] + [f'w-col{i}' for i in range(len(BOARD)) if i not in cols]:
+            tl.to(f'#{sel}', f'{{autoAlpha: 1, duration: {d}, ease: "power2.inOut"}}', t)
+
+    def spotlight(self, tl, t, t1, apart=()):
+        """Every card on the board but those in ``apart`` (column, card: drawn by the episode) steps back between ``t`` and ``t1``: the eye goes to what is left."""
+        for ci in range(len(BOARD)):
+            for j in range(len(BOARD[ci].cards)):
+                if (ci, j) not in apart:
+                    tl.to(f'#w-c{ci}-{j}', '{opacity: .38, duration: .3, ease: "power2.out"}', t)
+                    tl.to(f'#w-c{ci}-{j}', '{opacity: 1, duration: .35, ease: "power2.inOut"}', t1)
+
+    # ── worlds ──
+    # `focus` covers the board; what is acted in sits above it, held in place on the screen by `held`.
+    def enter_focus(self, tl, t, at):
+        """An action takes over: the orchard goes dark from screen point ``at``."""
+        return light.flood(tl, 'focus', t, at, self.canvas, d=.55)
+
+    def leave_focus(self, tl, t, at):
+        """The action is done: the dark closes into ``at``, where the change is."""
+        return light.drain(tl, 'focus', t, at, self.canvas, d=.6)
+
+    # the engine's helpers with this format's rules filled in
+    def place(self, x, y, shot): return lens.place(x, y, shot, self.rules)
+    def held(self, hid, html, x, y, shot, z=17): return lens.held(hid, html, x, y, shot, self.rules, z)
+    def top_at(self, shot, world_y, screen_y): return lens.top_at(shot, world_y, screen_y, self.rules)
+
+    # ── the closing ──
+    def closing(self, tl, t, at, name_at, tag_at):
+        """The last click opens the dark world once more; the fruit drops into it, and the name."""
+        t_full = light.flood(tl, 'close', t, at, self.canvas, d=.7)
+        tl.set('#es-cam', '{autoAlpha: 0}', t_full)                     # covered for good: nothing left to draw under it
+        W, H = self.canvas
+        t_mark = max(t + .35, name_at - .5)
+        tl.init('#es-end', '{autoAlpha: 0}')
+        tl.set('#es-end', '{autoAlpha: 1}', t_mark)
+        tl.fromto('#end-m', '{y: -620, rotation: -28}', '{y: 0, rotation: 0, duration: .62, ease: "bounce.out"}', t_mark)   # a fruit falls: the one thing in the film allowed to bounce
+        tl.fromto('#end-m-leaf', '{scale: 0, rotation: -60, svgOrigin: "33 17"}', '{scale: 1, rotation: 0, duration: .5, ease: "back.out(2.2)"}', t_mark + .42)
         look.title_init(tl, 'close-n', 1); look.title_init(tl, 'close-t', len(TAGLINE.split()))
-        look.title_in(tl, 'close-n', 1, name_at - 0.1)
-        look.title_in(tl, 'close-t', len(TAGLINE.split()), tag_at - 0.1, stagger=0.05)
-        tl.to('#es-glow', '{autoAlpha: .65, duration: 1.5}', t)
-        tl.init('#es-fade', '{autoAlpha: 0}')
-        tl.to('#es-fade', '{autoAlpha: 1, duration: .9, ease: "power2.in"}', round(end - 0.9, 3))
-        return (look.title('close-n', 'Orchard', self.lay['name_y'], size=150, weight=750, track=-.045)
-                + look.title('close-t', TAGLINE, self.lay['tag_y'], size=46, weight=500, track=-.01))
+        look.title_in(tl, 'close-n', 1, name_at - .04, d=.8)
+        look.title_in(tl, 'close-t', len(TAGLINE.split()), tag_at - .06, stagger=.06)
+        ink = FOCUS.ink
+        return (f'<div id="es-end" class="or-ui" data-layout-ignore="" style="position:absolute;left:{W / 2 - 105}px;top:{H * .155}px;z-index:21">{ui.mark(210, "end-m")}</div>'
+                + look.title('close-n', 'Orchard', H * .37, size=236, weight=800, track=-.06, ink=ink)
+                + look.title('close-t', TAGLINE, H * .645, size=62, weight=550, track=-.022, ink=ink))
 
-    def toast_css(self, sel='#toast'):
-        """A screen-space toast, centred near the bottom of this format."""
-        return f'      {sel}{{position:absolute;left:50%;top:{self.studio.canvas[1] - self.lay["toast_from_bottom"]}px;z-index:21}}\n'
+    def toast_at(self, tl, sel, t, t_out, y=None):
+        """A toast in screen space, centred in the bottom band. Its 15 px text reads at 31 px."""
+        tl.init(sel, f'{{xPercent: -50, left: "50%", top: {y or self.canvas[1] - 148}, scale: 2.05, transformOrigin: "50% 50%", zIndex: 22, autoAlpha: 0}}')
+        tl.enter(sel, '{autoAlpha: 0, y: 70}', '{autoAlpha: 1, y: 0, duration: .5, ease: "expo.out"}', t)
+        tl.to(sel, f'{{autoAlpha: 0, y: 34, duration: {polish.exit_duration(.5)}, ease: "{polish.ROLE["exit"]}"}}', t_out)
 
-    def write(self, slug, total, rig, tl, world, over, style, clips, kit, sound=None):
+    def write(self, slug, rig, tl, world, over, style, clips, kit, sound=None):
         """Write the story composition and index.html into the format's project; ``sound``: an ``sfx.Sound``."""
-        studio = self.studio
+        studio, total = self.studio, self.total
         root = studio.out
+        for wid in ('day', 'focus'):
+            light.sway(tl, wid, 0, total)
+        back = light.ground([('day', DAY)])
+        focus = light.ground([('focus', FOCUS)], waiting=True, z=16)           # over the board, under what is `held`
+        close = light.ground([('close', FOCUS)], waiting=True, z=19)          # above the interface, under the name
         css = f'''
-      #root{{position:absolute;inset:0;width:{studio.canvas[0]}px;height:{studio.canvas[1]}px;overflow:hidden;--acc:#8b8bf5}}
-{rig.css()}{look.css(LOOK)}      #es-fade{{position:absolute;inset:0;background:#000;z-index:40;pointer-events:none}}
-{style}'''
+      #root{{position:absolute;inset:0;width:{studio.canvas[0]}px;height:{studio.canvas[1]}px;overflow:hidden;--acc:{T.color("stage_accent")}}}
+{rig.css()}{look.css(LOOK)}{light.css()}{style}'''
         init_js, tl_js = tl.script()
-        body = rig.html(world, back=look.ground(LOOK), front=over + look.finish() + '<div id="es-fade"></div>')
+        body = rig.html(world, back=back, front=focus + close + over + look.finish())
         script = f'''{init_js}
       const tl = gsap.timeline({{ paused: true }});
       {tl_js}'''
         io.write(root, 'compositions/frames/01-story.html',
                  hf.composition_html('story', total, f'      <div class="clip" id="story-clip" data-start="0" data-duration="{total}">{body}</div>',
-                                     style=css, script=script, links=[f'{kit}/css/orchard.css'], canvas=studio.canvas))
+                                     style=css, script=script, links=[f'{kit}/css/tokens.css', f'{kit}/css/orchard.css'], canvas=studio.canvas))
         io.write(root, 'index.html', hf.index_html(
             slug, total, [('scene-story', 'story', 'compositions/frames/01-story.html', 0, total)],
             clips, 'voice/final/clips', studio.theme, vo_bus=studio.mix['vo_bus'], bgm=None, canvas=studio.canvas,
             vo_chain=hf.gain_limiter(NARRATION_GAIN_DB),
             extra_audio=sound.write(root) if sound else ()))
-
-
-def glow():
-    return look.glow('es-glow', WIN, '235,235,245', spread=1.3, alpha=.16, z=-90)     # soft light behind the window, not a colour
-
-
-def dim_layer(z=40):
-    """The shade drawn over the board while a sheet or palette sits on top."""
-    return (f'<div class="es-layer" id="es-dim" data-layout-allow-occlusion="" style="left:0;top:0;width:{ui.WIN_W}px;'
-            f'height:{ui.WIN_H}px;border-radius:14px;background:rgba(12,12,20,.42);transform:translateZ({z}px)"></div>')
-
-
-def board_back(tl, t, on=True):
-    """Push the board behind an overlay (shade + soft blur) at ``t``, or bring it back."""
-    if on:
-        tl.to('#es-dim', '{autoAlpha: 1, duration: .3, ease: "power2.out"}', t)
-        tl.fromto('#w', '{filter: "blur(0px)"}', '{filter: "blur(2.5px)", duration: .35, ease: "power2.out"}', t)
-        tl.set('#w', '{attr: {"aria-hidden": "true"}}', t)                # a backdrop now: not meant to be read
-    else:
-        tl.to('#es-dim', '{autoAlpha: 0, duration: .3}', t)
-        tl.to('#w', '{filter: "blur(0px)", duration: .3}', t)
-        tl.set('#w', '{filter: "none", attr: {"aria-hidden": "false"}}', round(t + 0.31, 3))   # filters flatten 3D: drop it once clear

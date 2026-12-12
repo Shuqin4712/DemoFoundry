@@ -17,12 +17,17 @@ the first is the default. ``demofoundry gen <ep> --format vertical`` sets ``DEMO
 The default format is written into the episode folder; any other into its own HyperFrames
 project at ``<episode>/formats/<name>/`` (``out``), with the narration and project files copied
 in, so preview, check, snapshot and render work on it unchanged.
+
+Variants: ``--variant <name>`` draws the same films with ``kit/variants/<name>.json`` laid over
+``kit/tokens.json`` (see ``tokens.py``), into ``<episode>/variants/<name>/``: a redesign previewed
+on every film while the published ones stay as they are.
 """
 import importlib.util
 import json
 import os
 import shutil
 
+from . import tokens
 from .theme import Theme
 
 KIT_ASSETS = ('theme', 'css', 'icons', 'fonts')
@@ -46,6 +51,9 @@ class Studio:
         self.vertical = self.canvas[1] > self.canvas[0]
         self.out = self.episode if self.format == self.default_format else \
             os.path.join(self.episode, 'formats', self.format)
+        self.variant = os.environ.get('DEMOFOUNDRY_VARIANT', '')
+        if self.variant:
+            self.out = os.path.join(self.out, 'variants', self.variant)
         if self.out != self.episode:
             self._prepare_out()
         self.mix = {'vo_bus': 0.75, 'bgm_vol': 0.32, **self.config.get('mix', {})}
@@ -84,7 +92,7 @@ class Studio:
                     text = fh.read()
                 name = os.path.basename(self.episode)
                 with open(os.path.join(self.out, f), 'w', encoding='utf-8', newline='\n') as fh:
-                    fh.write(text.replace(f'-{name}"', f'-{name}-{self.format}"'))
+                    fh.write(text.replace(f'-{name}"', f'-{name}-{self.variant or self.format}"'))
         for rel in (('voice', 'final'), ('assets', 'media')):          # narration and the episode's own media
             src, dst = os.path.join(self.episode, *rel), os.path.join(self.out, *rel)
             if os.path.isdir(dst):
@@ -101,6 +109,7 @@ class Studio:
             src = os.path.join(self.kit_dir, d)
             if os.path.isdir(src):
                 shutil.copytree(src, os.path.join(dst_root, d))
+        tokens.write_css(self.kit_dir, os.path.join(dst_root, 'css'))      # the design values, beside the kit's own CSS
         # kit/assets/<x> lands at <out>/assets/<x>, for component libraries whose CSS uses fixed paths
         extra = os.path.join(self.kit_dir, 'assets')
         if os.path.isdir(extra):

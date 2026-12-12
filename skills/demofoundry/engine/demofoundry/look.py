@@ -31,6 +31,7 @@ class Look:
     grain: float = .05
     vignette: float = .55
     font: str = '"DM Sans", Inter, system-ui, sans-serif'
+    key: tuple = ('#2a2a35', '#1b1b23', '#f4f4f6')      # key caps: face top, face bottom, legend
 
 
 MIN_LIFT = 8          # brightness levels (of 255) a light must change the ground by to survive H.264
@@ -78,7 +79,7 @@ def css(look, p='es'):
             f'      .{p}-title .w>span{{display:inline-block}}\n'
             f'      .{p}-keys{{position:absolute;display:flex;gap:18px;z-index:22;pointer-events:none}}\n'
             f'      .{p}-key{{display:flex;align-items:center;justify-content:center;min-width:112px;height:112px;padding:0 26px;border-radius:24px;'
-            f'background:linear-gradient(180deg,#2a2a35,#1b1b23);color:#f4f4f6;font:600 54px/1 {look.font};'
+            f'background:linear-gradient(180deg,{look.key[0]},{look.key[1]});color:{look.key[2]};font:600 54px/1 {look.font};'
             f'box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 -6px 0 0 rgba(0,0,0,.45) inset,0 18px 40px -10px rgba(0,0,0,.7)}}\n')
 
 
@@ -105,13 +106,14 @@ def glow(gid, box, rgb, spread=1.5, alpha=.55, z=-60):
 
 
 # ───────────────────────── type ─────────────────────────
-def title(tid, text, y, size=96, weight=700, track=-0.035, accent=None, p='es'):
-    """Big centred headline at screen ``y`` (top). Words wrapped for the rise; ``accent``: words drawn in the accent colour."""
+def title(tid, text, y, size=96, weight=700, track=-0.035, accent=None, p='es', ink=None):
+    """Big centred headline at screen ``y`` (top). Words wrapped for the rise; ``accent``: words drawn in the
+    accent colour; ``ink``: this line's colour when it sits on another world than the look's."""
     accent = set(accent or ())
     words = ''.join(f'<span class="w"><span id="{tid}-w{i}"{" style=color:var(--acc)" if w.strip(".,!?") in accent else ""}>{w}</span></span> '
                     for i, w in enumerate(text.split()))
     # masked kinetic type: hidden words sit under their mask, which layout checks read as overlap
-    return (f'<div class="{p}-title" id="{tid}" data-layout-ignore="" style="top:{y}px;font-size:{size}px;font-weight:{weight};letter-spacing:{track}em;line-height:1.08">'
+    return (f'<div class="{p}-title" id="{tid}" data-layout-ignore="" style="top:{y}px;font-size:{size}px;font-weight:{weight};letter-spacing:{track}em;line-height:1.08{f";color:{ink}" if ink else ""}">'
             f'{words.strip()}</div>')
 
 

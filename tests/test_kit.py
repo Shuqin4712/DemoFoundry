@@ -19,7 +19,7 @@ def run(*args, cwd):
     return subprocess.run([sys.executable, '-m', 'demofoundry', *map(str, args)], cwd=cwd, env=env, capture_output=True, text=True, encoding='utf-8')
 
 
-class Library(unittest.TestCase):
+class Kit(unittest.TestCase):
     def setUp(self):
         self.repo = Path(tempfile.mkdtemp(prefix='df-kit-'))
         self.addCleanup(shutil.rmtree, self.repo, True)
@@ -30,6 +30,8 @@ class Library(unittest.TestCase):
     def data(self):
         return json.loads((self.m / 'kit.json').read_text(encoding='utf-8'))
 
+
+class Library(Kit):
     def test_new_lays_out_library(self):
         for rel in ('css/editor.css', 'proof/editor.page.html', 'proof/editor.gen.py', 'proof/gallery.html', 'evidence/editor/README.md'):
             self.assertTrue((self.m / rel).is_file(), rel)
@@ -62,10 +64,13 @@ class Library(unittest.TestCase):
 
     def test_check_blocks_until_passed_and_names_inexact(self):
         self.assertNotEqual(run('kit', 'check', cwd=self.repo).returncode, 0)
-        run('kit', 'record', 'editor', '--evidence', 'recording', '--qc', 'pass', '--precision', 'behaviour', cwd=self.repo)
+        data = self.data()
+        data['libs']['editor'] = {'evidence': ['recording'], 'qc': 'pass', 'precision': 'behaviour', 'note': 'seen by eye', 'passed_over': ['nothing shown']}
+        (self.m / 'kit.json').write_text(json.dumps(data), encoding='utf-8')
         r = run('kit', 'check', cwd=self.repo)
         self.assertEqual(r.returncode, 0)
         self.assertIn('not exactly measured: editor', r.stdout)
+        self.assertIn('editor passed over nothing shown (seen by eye)', r.stdout)
 
     def test_check_names_missing_library(self):
         r = run('kit', 'check', 'panels', cwd=self.repo)
@@ -82,6 +87,61 @@ class Library(unittest.TestCase):
         css = (ep / 'assets/kit/css/tokens.css').read_text(encoding='utf-8')
         self.assertIn('--acme-ink: #111111;', css)
         self.assertIn('--acme-font-ui: Inter;', css)
+
+
+class ProofVerdict(unittest.TestCase):
+    SPEC = '<section class="spec" data-mode="side"><div class="stack"><img src="{}" width="10"></div><table>{}</table></section>'
+    OK, BAD = '<tr class="pass"><td>width</td></tr>', '<tr class="fail"><td>title &amp; ink</td><td>17</td></tr>'
+
+    def problems(self, dom, precision='exact'):
+        return kit.proof_problems(dom, Path(__file__).parent, precision)
+
+    def test_clean_page_passes(self):
+        self.assertEqual(self.problems(self.SPEC.format('test_kit.py', self.OK)), [])
+
+    def test_failing_rows_are_named(self):
+        self.assertEqual(self.problems(self.SPEC.format('test_kit.py', self.OK + self.BAD)), ['1 of 2 measurements fail: title & ink'])
+
+    def test_empty_page_proves_nothing(self):
+        self.assertIn('no specimen', self.problems('<div id="sheet"></div><script>el.innerHTML=\'' + self.SPEC + '\'</script>')[0])
+
+    def test_exact_needs_a_measurement_but_behaviour_does_not(self):
+        dom = self.SPEC.format('test_kit.py', '')
+        self.assertIn('nothing is measured', self.problems(dom)[0])
+        self.assertEqual(self.problems(dom, 'behaviour'), [])
+
+    def test_missing_evidence_image_is_named(self):
+        self.assertEqual(self.problems(self.SPEC.format('gone.png', self.OK)), ['no such evidence image: gone.png'])
+
+
+@unittest.skipUnless(os.environ.get('DF_HF_CHECK') == '1', 'set DF_HF_CHECK=1 to open proof pages')
+class RecordReadsTheProof(Kit):
+    def specimen(self, width):
+        (self.m / 'ui.py').write_text('def card(i): return f\'<div class="acme-editor" id="{i}" style="position:absolute;width:120px;height:40px"></div>\'\n')
+        gen = self.m / 'proof/editor.gen.py'
+        gen.write_text(gen.read_text(encoding='utf-8').replace("# 'card': ui.card('c'),", "'card': ui.card('c'),"))
+        (self.m / 'evidence/editor/card.png').write_bytes(b'')
+        page = self.m / 'proof/editor.page.html'
+        page.write_text(page.read_text(encoding='utf-8').replace('var SPECS = [', "var SPECS = [{id:'card',title:'Card',ref:'../evidence/editor/card.png',rw:400,rh:200,x:0,y:0,s:1,"
+                        "metrics:[['card width', %d, (n,q)=>n.getBoundingClientRect().width]],html:()=>MARKUP.card}," % width), encoding='utf-8')
+
+    def record(self, *extra):
+        return run('kit', 'record', 'editor', '--evidence', 'screenshot', '--qc', 'pass', '--precision', 'exact', *extra, cwd=self.repo)
+
+    def test_a_matching_page_passes(self):
+        self.specimen(120)
+        r = self.record()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertNotIn('passed_over', self.data()['libs']['editor'])
+
+    def test_a_failing_page_is_refused_until_a_note_explains(self):
+        self.specimen(124)
+        r = self.record()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('1 of 1 measurements fail: card width', r.stderr)
+        self.assertEqual(self.data()['libs']['editor']['qc'], 'unchecked')
+        self.assertEqual(self.record('--note', 'the product changed it last week').returncode, 0)
+        self.assertEqual(self.data()['libs']['editor']['passed_over'], ['1 of 1 measurements fail: card width'])
 
 
 class Scope(unittest.TestCase):

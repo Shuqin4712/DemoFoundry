@@ -63,8 +63,10 @@ def main(argv=None):
         sys.exit(f'✗ prefix must be 1-12 lowercase letters or digits, starting with a letter: {prefix}')
     root = Path(a.root).resolve()
     dest = root / 'demofoundry'
-    if dest.exists():
-        sys.exit(f'✗ already exists: {dest}')
+    if (dest / 'demofoundry.json').is_file():
+        sys.exit(f'✗ already set up: {dest}. Run demofoundry status to see where it stands')
+    if dest.exists() and not (dest.is_dir() and all(p.name == '.DS_Store' for p in dest.iterdir())):
+        sys.exit(f'✗ already exists and is not empty: {dest}. Move it away, or delete it if an earlier init left it half done, then run init again')
     copy_template(TEMPLATES / 'studio', dest, {'{{PRODUCT}}': a.product, '{{PREFIX}}': prefix})
     print(f'✓ created {dest} (prefix {prefix})')
 

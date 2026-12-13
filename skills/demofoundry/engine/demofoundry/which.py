@@ -58,6 +58,12 @@ def puppeteer():
     return max(hits, key=os.path.getmtime)
 
 
+def headless(page, *args):
+    """Open a local page in headless Chrome, give it 6 s of page time, and return what Chrome printed."""
+    return subprocess.run([headless_chrome(), '--headless', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
+                           '--virtual-time-budget=6000', *args, page.as_uri()], check=True, capture_output=True).stdout
+
+
 def headless_chrome():
     """The Chrome HyperFrames renders with: its own download (~/.cache/hyperframes/chrome/) when
     there is one, else whatever ``hyperframes browser path`` resolves (an env override or the

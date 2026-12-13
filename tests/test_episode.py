@@ -273,6 +273,20 @@ class RenderCheck(unittest.TestCase):
         self.assertIn('cut short', bad[0])
         self.assertIn('silent', bad[1])
 
+    def test_loudness_out_of_range_fails_and_names_the_fix(self):
+        self.assertIsNone(rendercheck.level_problem(-16.4))
+        self.assertIn('+9.0 dB', rendercheck.level_problem(-25.0))
+        self.assertIn('no sound', rendercheck.level_problem(None))
+        ep = Path(tempfile.mkdtemp(prefix='df-rc-'))
+        self.addCleanup(shutil.rmtree, ep, True)
+        (ep / 'renders').mkdir()
+        (ep / 'voice/final/clips').mkdir(parents=True)
+        (ep / 'voice/final/layout.json').write_text(json.dumps({'clips': []}))
+        for gain, code in ((0, 1), (5, 0)):                   # ffmpeg's sine reads -21 LUFS
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', f'sine=f=1000:d=4,volume={gain}dB', str(ep / 'renders/film.mp4')], check=True)
+            r = run('render-check', ep, cwd=ep)
+            self.assertEqual(r.returncode, code, r.stdout + r.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

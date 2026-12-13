@@ -20,7 +20,7 @@ from . import which
 SR, WIN = 16000, 160          # 10 ms windows
 SILENCE = 30                  # int16 RMS
 TOLERANCE = 0.3               # sentence ends trail off by up to 0.2 s
-LUFS_RANGE = (-17.0, -15.0)
+LUFS = -16.0                  # the film's loudness, within 1
 PEAK_MAX = -1.0
 
 
@@ -43,6 +43,20 @@ def loudness(path):
                          capture_output=True, text=True, encoding='utf-8', errors='replace').stderr
     i, p = re.findall(r'I:\s+(-?[\d.]+) LUFS', err), re.findall(r'Peak:\s+(-?[\d.]+) dBFS', err)
     return (float(i[-1]) if i else None, float(p[-1]) if p else None)
+
+
+def level_problem(lufs):
+    """Why the film's loudness is wrong and what fixes it, or None."""
+    if lufs is None or lufs <= -69:                 # ffmpeg reports silence as -70
+        return 'the film has no sound: check that the narration is in index.html, then render again'
+    if abs(lufs - LUFS) <= 1:
+        return None
+    return (f'loudness {lufs} LUFS is outside {LUFS:g} ±1: change the narration gain in kit/series.py by about {LUFS - lufs:+.1f} dB '
+            '(hf.gain_limiter) and render again, or run demofoundry master <film> <out>')
+
+
+def peak_note(peak):
+    return f'true peak {peak} dBFS is above {PEAK_MAX:g}' if peak is not None and peak > PEAK_MAX else None
 
 
 def compare(film, layout, clip_dir):
@@ -79,8 +93,13 @@ def main(argv=None):
         print(f'  ✗ {line}')
     print(f'narration: {len(layout["clips"])} clips, ' + (f'{len(bad)} with problems' if bad else 'all complete ✓'))
     lufs, peak = loudness(film)
-    print(f'loudness: {lufs} LUFS, true peak {peak} dBFS')
-    sys.exit(1 if bad else 0)
+    level = level_problem(lufs)
+    print(f'loudness: {lufs} LUFS, true peak {peak} dBFS' + ('' if level else ' ✓'))
+    if level:
+        print(f'  ✗ {level}')
+    if peak_note(peak):
+        print(f'  ⚠ {peak_note(peak)}')
+    sys.exit(1 if bad or level else 0)
 
 
 if __name__ == '__main__':

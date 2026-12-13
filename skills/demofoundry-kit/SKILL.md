@@ -29,7 +29,7 @@ Before any component or script: `df status` says whether `kit/PRODUCT.md` exists
 3. **Start a library.** `df kit new <lib>`. One library per product area.
 4. **Build.** Put the product's values in `tokens.json`, then normalise into CSS and `ui.py`, with anchors and depth. Read [components.md](references/components.md).
 5. **Prove.** `df kit proof <lib>`, serve with `df serve`, and check the way the evidence demands. Read [qc.md](references/qc.md). Screenshot measuring: read [measurement.md](references/measurement.md) first.
-6. **Record.** `df kit record <lib> --evidence ... --qc ... --precision ...`, then update `kit/README.md`.
+6. **Record.** `df kit record <lib> --evidence ... --qc ... --precision ...` (a pass is checked against the proof page), then update `kit/README.md`.
 
 ## Hard rules
 

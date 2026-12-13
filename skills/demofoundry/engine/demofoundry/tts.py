@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from urllib.request import Request, urlopen
 from urllib.parse import quote
@@ -20,13 +21,32 @@ from . import io, voice, which
 
 RELEASE = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/'
 FILES = ('kokoro-v1.0.onnx', 'voices-v1.0.bin')
+TRANSCRIBER = 'small.en'          # listens to the generated voice for word times
+SIZE = 'about 820 MB: the voice 354, the transcriber that times its words 464'
+LOCAL = 'uv run --locked --project <engine> --extra local demofoundry tts'
 
 
 def model_dir():
     return Path(os.environ.get('DEMOFOUNDRY_MODEL_DIR', Path.home() / '.cache' / 'demofoundry'))
 
 
+def models_ready():
+    """Whether both local models are on this machine. Needs the ``local`` extra."""
+    from faster_whisper import download_model
+    try:
+        download_model(TRANSCRIBER, local_files_only=True)
+    except Exception:                    # the hub raises its own error types for "not cached"
+        return False
+    return all((model_dir() / name).is_file() for name in FILES)
+
+
 def setup():
+    """Everything local narration downloads, in one announced step."""
+    try:
+        from faster_whisper import download_model
+        import kokoro_onnx               # noqa: F401  the runtime, checked before a long download
+    except ImportError as e:
+        raise ValueError(f'{e.name} is not installed, so the models would be of no use yet. Run: {LOCAL} setup') from e
     root = model_dir()
     root.mkdir(parents=True, exist_ok=True)
     manifest = {}
@@ -49,7 +69,9 @@ def setup():
         manifest[name] = {'url': RELEASE + name, 'sha256': digest.hexdigest()}
     manifest['license'] = 'Kokoro model: Apache-2.0; kokoro-onnx runtime: MIT; see upstream repository.'
     io.write_json(str(root), 'sources.json', manifest, indent=1)
-    print(root)
+    print(f'downloading the {TRANSCRIBER} transcriber (if it is not here yet)', flush=True)
+    download_model(TRANSCRIBER)
+    print(f'✓ local narration is ready: {root}')
 
 
 def character_words(alignment):
@@ -77,12 +99,12 @@ class Kokoro:
             from faster_whisper import WhisperModel
         except ImportError as e:
             raise ValueError(f'{e.name} is not installed: run the engine with --extra local '
-                             '(uv run --locked --project <engine> --extra local demofoundry tts ...)') from e
+                             f'({LOCAL} ...)') from e
         root = model_dir()
         if not all((root / name).exists() for name in FILES):
             raise ValueError('Kokoro files missing; run demofoundry tts setup first')
         self.runtime = Runtime(str(root / FILES[0]), str(root / FILES[1]))
-        self.transcriber = WhisperModel(config.get('transcribe_model', 'small.en'), device='cpu', compute_type='int8')
+        self.transcriber = WhisperModel(config.get('transcribe_model', TRANSCRIBER), device='cpu', compute_type='int8')
 
     def synthesize(self, text, output, config, paragraph=None):
         speed = config.get('para_speed', {}).get(paragraph, config.get('speed', 1.0))
@@ -196,7 +218,7 @@ def generate(spec_path, take):
             shutil.rmtree(target)
         raise
     io.write_json(str(target), 'provider.json', {'provider': name, 'voice_id': config.get('voice_id'),
-                     'transcribe_model': config.get('transcribe_model', 'small.en'), 'alignment_warnings': notes,
+                     'transcribe_model': config.get('transcribe_model', TRANSCRIBER), 'alignment_warnings': notes,
                      'review_required': any(notes.values())}, indent=1)
     voice.cmd_build(config, str(raw), target)
     return target
@@ -209,7 +231,7 @@ def main(argv=None):
     run = subs.add_parser('generate')
     run.add_argument('spec'); run.add_argument('--take', required=True)
     args = ap.parse_args(argv)
-    if args.cmd == 'setup':
-        setup()
-    else:
-        generate(args.spec, args.take)
+    try:
+        setup() if args.cmd == 'setup' else generate(args.spec, args.take)
+    except ValueError as e:              # something to fix, not a crash
+        sys.exit(f'✗ {e}')

@@ -167,6 +167,11 @@ class RealRun(unittest.TestCase):
         self.rules()
         self.assertEqual(run('audit', self.ep, '--only', 'overlap').returncode, 0)
 
+    def test_a_headline_that_has_left_collides_with_nothing(self):
+        self.rules(categories={**self.committed['categories'], 'title': ['#open-t']})      # over the board until its words leave
+        r = run('audit', self.ep, '--only', 'overlap')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
     def test_missing_stylesheet_stops_the_probe(self):
         self.break_story('css/orchard.css', 'css/missing.css')
         r = run('audit', self.ep, '--only', 'overlap')

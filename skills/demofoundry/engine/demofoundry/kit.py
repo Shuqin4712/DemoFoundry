@@ -8,17 +8,21 @@
 
 Run from the product repo or give ``--root``. ``--precision`` is ``exact`` when sizes were
 measured from Figma, source or screenshots, ``behaviour`` when only a recording backs them.
+``--qc pass`` opens the proof page and reads its table: a page that fails, or shows nothing,
+is refused unless ``--note`` says why it passes anyway.
 """
 import argparse
 import datetime
+import html
 import json
 import os
 from pathlib import Path
 import re
 import runpy
+import subprocess
 import sys
 
-from . import episode, init, io, tokens
+from . import episode, init, io, tokens, which
 
 QC = ('pass', 'fail', 'unchecked')
 PRECISION = ('exact', 'behaviour')
@@ -147,6 +151,34 @@ def proof(root, lib):
     print(f'✓ {gen.with_name(lib + ".html")}')
 
 
+def proof_problems(dom, folder, precision):
+    """What a rendered proof page says against a pass. ``dom``: the page after it measured."""
+    dom = re.sub(r'<script\b.*?</script>', '', dom, flags=re.S)          # the page's own code spells the same rows
+    if 'class="spec"' not in dom:
+        return ['the proof page shows no specimen']
+    failed = [html.unescape(m) for m in re.findall(r'<tr class="fail"><td>(.*?)</td>', dom)]
+    passed = dom.count('<tr class="pass">')
+    out = []
+    if failed:
+        out.append(f'{len(failed)} of {len(failed) + passed} measurements fail: {", ".join(failed)}')
+    if precision == 'exact' and not failed and not passed:
+        out.append('nothing is measured, so it cannot be exact')
+    refs = {html.unescape(m) for m in re.findall(r'<div class="stack"><img src="([^"]*)"', dom)}
+    out += [f'no such evidence image: {r}' for r in sorted(refs) if not (Path(folder) / r).is_file()]
+    return out
+
+
+def judge(root, lib, precision):
+    """Open the library's proof page as it is now and return what speaks against a pass."""
+    page = Path(root) / 'kit' / 'proof' / f'{lib}.html'
+    proof(root, lib)
+    try:
+        dom = which.headless(page, '--dump-dom').decode('utf-8', errors='replace')
+    except subprocess.CalledProcessError as e:
+        return [f'the proof page did not open: {e.stderr.decode(errors="replace")[-200:]}']
+    return proof_problems(dom, page.parent, precision)
+
+
 def record(root, a):
     data = io.load_json(root, 'kit/kit.json')
     if a.lib not in data['libs']:
@@ -155,14 +187,21 @@ def record(root, a):
         sys.exit('✗ a passing library needs --precision')
     if a.precision == 'exact' and not set(a.evidence) & {'figma', 'source', 'screenshot'}:
         sys.exit('✗ exact precision needs figma, source or screenshot evidence')
+    problems = judge(root, a.lib, a.precision) if a.qc == 'pass' else []
+    if problems and not a.note:
+        sys.exit(f'✗ {a.lib} does not pass:\n' + '\n'.join(f'  {p}' for p in problems) + '\n  Fix it, record --qc fail, or pass it anyway with --note "<why>"')
     entry = {'evidence': a.evidence, 'qc': a.qc, 'precision': a.precision, 'at': datetime.date.today().isoformat()}
     if a.failed:
         entry['failed'] = a.failed
     if a.note:
         entry['note'] = a.note
+    if problems:
+        entry['passed_over'] = problems
     data['libs'][a.lib] = entry
     io.write_json(root, 'kit/kit.json', data)
     print(f'✓ {a.lib}: qc {a.qc}, precision {a.precision}')
+    for p in problems:
+        print(f'  ⚠ passed over: {p}')
 
 
 def check(root, names):
@@ -171,6 +210,9 @@ def check(root, names):
         print(f'  ✗ {line}')
     if inexact:
         print(f'  · sizes not exactly measured: {", ".join(inexact)}')
+    for name, lib in io.load_json(root, 'kit/kit.json')['libs'].items():
+        if lib.get('passed_over') and (not names or name in names):
+            print(f'  ⚠ {name} passed over {"; ".join(lib["passed_over"])} ({lib["note"]})')
     if blocking:
         sys.exit(1)
     print('✓ kit ready')

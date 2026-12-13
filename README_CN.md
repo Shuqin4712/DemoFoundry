@@ -53,7 +53,9 @@ DemoFoundry 把产品视频当成一个代码库来维护。界面一次性重�
 npx skills add Shuqin4712/DemoFoundry --skill '*'
 ```
 
-**需要：** Node 22+、[uv](https://docs.astral.sh/uv/)、ffmpeg。Python 由 uv 提供；HyperFrames 和它用的无头 Chrome 在第一次使用时自动下载。本地配音用 [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M)，第一次需下载约 354 MB，agent 会先告诉你。
+**需要：** Node 22+、[uv](https://docs.astral.sh/uv/)、ffmpeg。Python 由 uv 提供；HyperFrames 和它用的无头 Chrome 在第一次使用时自动下载。本地配音用 [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M)，第一次需下载约 820 MB 模型，agent 会先告诉你。另外，程序本身和无头 Chrome 约 450 MB。
+
+DemoFoundry 不收集任何数据。它调用的 HyperFrames 会收集匿名编号的使用数据，用 `npx hyperframes telemetry disable` 可以关闭。
 
 skill 装在项目级，每个产品仓库锁定自己的引擎版本。
 

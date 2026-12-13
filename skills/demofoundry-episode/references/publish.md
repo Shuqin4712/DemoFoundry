@@ -23,7 +23,7 @@ df cover <episode>
 df publish <episode>
 ```
 
-1. **Render and check.** `render-check` measures the film, not the sources. Loudness should be -16 LUFS ±1, peak at most -1 dBTP. Outside that, `df master <film> <out>` fixes it: in review mode only on the user's say; in auto mode, report it and leave the film alone.
+1. **Render and check.** `render-check` measures the film, not the sources. It fails when a clip is missing or cut, or the loudness is outside -16 LUFS ±1, and names the gain to change in `kit/series.py`; fix that and render again. `df master <film> <out>` is for a film that cannot be rendered again, in review mode, on the user's say.
 2. **Cover.** The first cover of a product is designed with the product, like its opening: `kit/cover/template.html`, a 1920×1080 page whose `{{KEY}}` fields `df cover` fills from the `cover` block of `publish/publish.json`. Make it a still from the film's world (the product's real UI, its accent, one short headline in the viewer's words), not a generic template. Later episodes reuse the template and change only its fields. Look at the PNG before moving on.
 3. **Clip and GIF.** In `publish/publish.json`, `clip` and `gif` each take `start` and `end`. Pick the moment where the result appears, not the opening.
 4. **Copy.** `publish/copy.md`, each part in its own fenced block so it can be copied cleanly:

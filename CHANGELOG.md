@@ -21,12 +21,20 @@ All notable changes to DemoFoundry are listed here. The format follows [Keep a C
 - The engine has no default palette. `look.Look` needs `ink`, `font` and `key`; lights belong to `light.World`, and `light.lint` checks them. `stage.cursor_svg` takes a fill and a stroke, `hf.index_html` a ground colour.
 - The studio template's `kit/theme/tokens.css` is now `kit/theme/base.css`; only the generated file is called `tokens.css`.
 
+- `df kit record --qc pass` opens the library's proof page and refuses the pass when a measurement fails, nothing is shown or measured, or an evidence image is missing. `--note` passes it anyway; `df kit check` keeps showing what was passed over.
+- `df render-check` fails a film outside -16 LUFS ±1 and says by how many dB to change the narration gain.
+- `df tts setup` fetches everything local narration needs (about 820 MB, the transcriber included) and stops first when the `local` extra is missing.
+
 ### Removed
 
 - The first-generation engine, which no film used any more: `scene`, `geom`, `layout`, `interact`, `theme`, `stage.Camera`, the series badge, `look.ground`, `look.glow`, `look.captions`, the `image` extra and the studio template's `kit/intro-outro/` folder.
 
 ### Fixed
 
+- `df init` fills an empty `demofoundry/` folder, and says what to do about one that is not empty.
+- On a machine without Chrome, the proof page and the cover download the one HyperFrames uses instead of stopping.
+- `df audit` no longer reports a headline that has already left as overlapping what is under it.
+- The engine ignores its own build leftovers, so they do not turn up in a product repo's commits.
 - Skill text brought in line with the engine: adding a second format keeps the main one as the default, Figma colours go into `kit/tokens.json`, and the camera example frames flat interface.
 - A `keep` shot shows the rest of its subject instead of the empty space beside it.
 - Generated files are the same on Windows and macOS: a coordinate that rounds to zero is never written `-0.0`.

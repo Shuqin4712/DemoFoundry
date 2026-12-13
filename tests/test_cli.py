@@ -1,6 +1,7 @@
 """Subcommands that set up and track a studio. No network: upstream install is skipped."""
 import json
 import os
+from pathlib import Path
 import shutil
 import socket
 import subprocess
@@ -47,7 +48,23 @@ class Studio(unittest.TestCase):
     def test_refuses_existing_studio(self):
         r = run('init', '--product', 'Acme', '--no-upstream', cwd=self.repo)
         self.assertNotEqual(r.returncode, 0)
-        self.assertIn('already exists', r.stderr)
+        self.assertIn('already set up', r.stderr)
+
+    def test_voice_setup_names_the_missing_runtime_before_downloading(self):
+        from unittest import mock
+        from demofoundry import tts
+        with mock.patch.dict(sys.modules, {'faster_whisper': None}), self.assertRaisesRegex(ValueError, '--extra local demofoundry tts setup'):
+            tts.setup()
+
+    def test_fills_an_empty_folder_but_not_a_used_one(self):
+        shutil.rmtree(self.root)
+        os.mkdir(self.root)
+        Path(self.root, '.DS_Store').write_bytes(b'')
+        self.assertEqual(run('init', '--product', 'Acme', '--no-upstream', cwd=self.repo).returncode, 0)
+        os.remove(os.path.join(self.root, 'demofoundry.json'))
+        r = run('init', '--product', 'Acme', '--no-upstream', cwd=self.repo)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('not empty', r.stderr)
 
     def test_episodes_number_up(self):
         self.assertEqual(run('new-episode', 'first-steps', cwd=self.repo).returncode, 0)

@@ -72,11 +72,7 @@ def main(argv=None):
     info = av.probe(str(out))
     lufs, peak = rendercheck.loudness(str(out))
     files = {out.name: {'w': info['w'], 'h': info['h'], 'fps': info['fps'], 'duration': info['dur'], 'lufs': lufs, 'true_peak': peak}}
-    notes = []
-    if lufs is None or not rendercheck.LUFS_RANGE[0] <= lufs <= rendercheck.LUFS_RANGE[1]:
-        notes.append(f'loudness {lufs} LUFS is outside -16 ±1; demofoundry master fixes it')
-    if peak is not None and peak > rendercheck.PEAK_MAX:
-        notes.append(f'true peak {peak} dBFS is above -1')
+    notes = [n for n in (rendercheck.level_problem(lufs), rendercheck.peak_note(peak)) if n]
 
     srt_out = pub / f'{name}.srt'
     files[srt_out.name] = {'cues': srt.export(ep / 'voice' / 'final', srt_out)}

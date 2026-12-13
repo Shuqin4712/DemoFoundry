@@ -134,9 +134,17 @@ for (const scene of job.scenes) {
         }
         return o;
       };
+      // An empty frame is nothing to collide with: a headline that has left keeps its box, its words are hidden.
+      const bare = s => s.backgroundColor === 'rgba(0, 0, 0, 0)' && s.backgroundImage === 'none' && s.boxShadow === 'none' && !parseFloat(s.borderTopWidth);
+      const draws = n => n.matches('img,svg,video,canvas') || [...n.childNodes].some(c => c.nodeType === 3 && c.data.trim());
+      const left = el => {
+        if (draws(el) || !bare(getComputedStyle(el))) return false;
+        const inner = [...el.querySelectorAll('*')], painted = inner.filter(n => draws(n) || !bare(getComputedStyle(n)));
+        return painted.length > 0 && painted.every(n => seen(n) < .2);
+      };
       const out = [];
       for (const [cat, sels] of Object.entries(cats)) for (const sel of sels) for (const el of document.querySelectorAll(sel)) {
-        if (seen(el) < .2) continue;
+        if (seen(el) < .2 || left(el)) continue;
         const r = el.getBoundingClientRect();
         const x0 = Math.max(0, r.left), y0 = Math.max(0, r.top), x1 = Math.min(W, r.right), y1 = Math.min(H, r.bottom);
         if (x1 - x0 < 4 || y1 - y0 < 4) continue;

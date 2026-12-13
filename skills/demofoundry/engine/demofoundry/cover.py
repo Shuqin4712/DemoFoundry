@@ -42,9 +42,7 @@ def render(ep):
     hi = ep / 'publish' / f'.{ep.name}-cover@2x.png'
     out = ep / 'publish' / f'{ep.name}-cover.png'
     try:
-        subprocess.run([which.headless_chrome(), '--headless', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
-                        '--force-device-scale-factor=2', f'--window-size={CANVAS[0]},{CANVAS[1]}', '--virtual-time-budget=6000',
-                        f'--screenshot={hi}', page.as_uri()], check=True, capture_output=True)
+        which.headless(page, '--force-device-scale-factor=2', f'--window-size={CANVAS[0]},{CANVAS[1]}', f'--screenshot={hi}')
         subprocess.run([which.ffmpeg(), '-v', 'error', '-y', '-i', str(hi), '-vf', f'scale={CANVAS[0]}:{CANVAS[1]}:flags=lanczos', str(out)], check=True)
     finally:
         page.unlink(missing_ok=True)

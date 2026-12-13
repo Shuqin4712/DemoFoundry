@@ -53,7 +53,7 @@ Or run it yourself in your product's repo:
 npx skills add Shuqin4712/DemoFoundry --skill '*'
 ```
 
-**Requirements:** Node 22+, [uv](https://docs.astral.sh/uv/), and ffmpeg. uv provides Python; HyperFrames and its headless Chrome download on first use. Local narration uses [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), which downloads about 354 MB the first time. The agent says so before it starts.
+**Requirements:** Node 22+, [uv](https://docs.astral.sh/uv/), and ffmpeg. uv provides Python; HyperFrames and its headless Chrome download on first use. Local narration uses [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), which downloads about 820 MB of models the first time; the agent says so before it starts. The programs themselves and headless Chrome add about 400 MB.
 
 Skills install at project level, so each product repo pins its own engine version.
 

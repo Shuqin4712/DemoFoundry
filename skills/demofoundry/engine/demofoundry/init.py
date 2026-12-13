@@ -68,7 +68,7 @@ def main(argv=None):
     if dest.exists() and not (dest.is_dir() and all(p.name == '.DS_Store' for p in dest.iterdir())):
         sys.exit(f'✗ already exists and is not empty: {dest}. Move it away, or delete it if an earlier init left it half done, then run init again')
     copy_template(TEMPLATES / 'studio', dest, {'{{PRODUCT}}': a.product, '{{PREFIX}}': prefix})
-    print(f'✓ created {dest} (prefix {prefix})')
+    print(f'✓ created {dest} (prefix {prefix})', flush=True)           # before the installer's own output
 
     if a.no_upstream:
         return

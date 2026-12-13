@@ -12,6 +12,8 @@ import shutil
 import subprocess
 import sys
 
+from .tts import LOCAL
+
 MIN_NODE = 22
 MIN_PYTHON = (3, 10)
 
@@ -47,12 +49,12 @@ def heygen():
 
 
 def kokoro():
-    from .tts import FILES, model_dir
+    from .tts import SIZE, models_ready
     import importlib.util
     if not all(importlib.util.find_spec(m) for m in ('kokoro_onnx', 'faster_whisper')):
-        return False, 'runtime not installed: run the engine with --extra local (uv run --locked --project <engine> --extra local demofoundry ...)'
-    have = all((model_dir() / f).is_file() for f in FILES)
-    return have, 'model cached' if have else 'not downloaded (about 354 MB, on first local use)'
+        return False, f'not seen: this run has no --extra local (downloads {SIZE})'
+    have = models_ready()
+    return have, 'models cached' if have else f'not downloaded ({SIZE})'
 
 
 def upstream_skill(root, name):
@@ -71,7 +73,7 @@ def collect(root):
     ]
     optional = [
         ('heygen voice', *heygen(), 'Run: npx hyperframes auth login'),
-        ('kokoro voice', *kokoro(), 'Run: demofoundry tts setup'),
+        ('kokoro voice', *kokoro(), f'Run: {LOCAL} setup'),
         ('media-use skill', *upstream_skill(root, 'media-use'), 'Run: demofoundry init, or install it with the skills CLI'),
     ]
     row = lambda r: dict(zip(('name', 'ok', 'detail', 'fix'), r))

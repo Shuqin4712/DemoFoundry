@@ -1,0 +1,4 @@
+# Left here by uv; nothing in it belongs in a commit
+.venv/
+*.egg-info/
+__pycache__/

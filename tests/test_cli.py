@@ -50,6 +50,12 @@ class Studio(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn('already set up', r.stderr)
 
+    def test_voice_setup_names_the_missing_runtime_before_downloading(self):
+        from unittest import mock
+        from demofoundry import tts
+        with mock.patch.dict(sys.modules, {'faster_whisper': None}), self.assertRaisesRegex(ValueError, '--extra local demofoundry tts setup'):
+            tts.setup()
+
     def test_fills_an_empty_folder_but_not_a_used_one(self):
         shutil.rmtree(self.root)
         os.mkdir(self.root)

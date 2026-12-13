@@ -8,7 +8,7 @@ Use the first that applies. `df doctor` shows what is ready.
 
 1. The user's own recording, or audio files already provided: `engine: "import"`. A person reading the script is usually the best voice there is. Ask them to record each paragraph as one take (one file per paragraph, named after it, e.g. `p1.wav`), in a quiet room, at a steady pace. The pipeline transcribes, aligns every word to the script and cuts at real silences, so small slips are caught, not hidden. Use `tempo` (e.g. 1.04) to tighten a slow read without re-recording.
 2. A source the user configured (a key, or an MCP server): generate through it. For an MCP source, call it yourself, save one file per paragraph named after the paragraph id, then import. The engine does not know about MCP.
-3. Local Kokoro: `engine: "kokoro"`, the default; set `voice_id` (Orchard: `af_heart`). Free and on this machine. Run `df tts setup` once; say first that it downloads about 354 MB.
+3. Local Kokoro: `engine: "kokoro"`, the default; set `voice_id` (Orchard: `af_heart`). Free and on this machine. Run `df tts setup` once (with the `local` extra); say first that it downloads about 820 MB: the voice, and the transcriber that times its words.
 
 HeyGen (`engine: "heygen"`) counts as a configured source only when the user has a paid HyperFrames plan or an API key: `npx hyperframes auth status` shows the plan, and a Free account is refused.
 

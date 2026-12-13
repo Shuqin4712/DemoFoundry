@@ -32,9 +32,9 @@ Below, `df` stands for that prefix. Never run the engine with system `python3`.
 ## Set up
 
 1. Take the product name from the user or the repo. Ask only if neither gives it.
-2. `df init --product "<name>"`. This creates `demofoundry/` and installs the upstream HyperFrames skills. The prefix it picks never changes, so say what it picked.
+2. `df init --product "<name>"`. This creates `demofoundry/` and installs the upstream HyperFrames skills. The prefix it picks never changes, so say what it picked. The installer prints third-party risk ratings for those skills (some read High or Critical): they are HyperFrames' own skills, rated so because they run commands and use the network. Tell the user, so the table does not come as a surprise.
 3. `df doctor`. Required items that fail: fix them or tell the user the exact step. Optional items only limit which routes are open.
-4. Narration defaults to local Kokoro, which needs the engine's `local` extra (`uv run --locked --project <engine> --extra local demofoundry …`; see `demofoundry-audio`). If `doctor` shows it not downloaded, run `df tts setup` with that extra after saying it downloads about 354 MB. Users with their own audio, a voice API key or a paid HyperFrames plan (for HeyGen) can use that instead.
+4. Narration defaults to local Kokoro, which needs the engine's `local` extra (`uv run --locked --project <engine> --extra local demofoundry …`; see `demofoundry-audio`). Run `doctor` with that extra too; if it shows the models not downloaded, run `df tts setup` with the extra after saying it downloads about 820 MB. Users with their own audio, a voice API key or a paid HyperFrames plan (for HeyGen) can use that instead.
 5. **Understand the product before making anything.** Go to `demofoundry-kit`, Understand: ask for sources and capabilities, and write `kit/PRODUCT.md` with the selling points. The user assumes you already know their product. You do not, and a film made without knowing it shows the wrong steps in the wrong order.
 
 ## Route

@@ -15,25 +15,15 @@ import datetime
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 
-from . import __version__, io, rendercheck, srt, which
+from . import __version__, av, io, rendercheck, srt, which
 
 GIF_MAX = 10 * 1024 * 1024
 
 
-def probe(path):
-    out = subprocess.run([which.ffprobe(), '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate:format=duration',
-                          '-of', 'json', str(path)], capture_output=True, text=True, check=True).stdout
-    d = json.loads(out)
-    s = d['streams'][0]
-    num, den = s['r_frame_rate'].split('/')
-    return {'w': s['width'], 'h': s['height'], 'fps': round(int(num) / int(den), 3), 'duration': float(d['format']['duration'])}
-
-
 def ffmpeg(*args):
-    subprocess.run([which.ffmpeg(), '-y', '-v', 'error', *map(str, args)], check=True)
+    av.run([which.ffmpeg(), '-y', '-v', 'error', *map(str, args)])
 
 
 def clip(film, out, start, end):
@@ -79,9 +69,9 @@ def main(argv=None):
 
     out = pub / f'{name}.mp4'
     ffmpeg('-i', film, '-c', 'copy', '-movflags', '+faststart', out)
-    info = probe(out)
+    info = av.probe(str(out))
     lufs, peak = rendercheck.loudness(str(out))
-    files = {out.name: {**info, 'lufs': lufs, 'true_peak': peak}}
+    files = {out.name: {'w': info['w'], 'h': info['h'], 'fps': info['fps'], 'duration': info['dur'], 'lufs': lufs, 'true_peak': peak}}
     notes = []
     if lufs is None or not rendercheck.LUFS_RANGE[0] <= lufs <= rendercheck.LUFS_RANGE[1]:
         notes.append(f'loudness {lufs} LUFS is outside -16 ±1; demofoundry master fixes it')

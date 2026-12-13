@@ -16,8 +16,7 @@ import re
 import sys
 
 from . import io
-
-R3 = lambda v: round(v, 3)
+from .num import R3
 
 # Same pin HyperFrames' own project template uses (hyperframes init, 0.8.114); not redistributed in this repo.
 GSAP_CDN = 'https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js'
@@ -105,13 +104,6 @@ def gain_limiter(gain_db, prefix='g', limit=-1, attack=5, release=80):
                     {'type': 'limiter', 'id': f'{prefix}2', 'params': {'limit': limit, 'attack': attack, 'release': release}})
 
 
-def bgm_length_check(root, total, rel='assets/bgm/track.wav'):
-    """The BGM trim is baked into the wav, so a changed episode length needs a re-trim (the fade-out must land on the end)."""
-    n = io.wav_duration(root, rel)
-    if abs(n - total) > 0.02:
-        print(f'! {rel} is {n:.2f}s, episode is {total}s: re-trim it so the fade-out lands on the end')
-
-
 def carve(root, rel='_build/bgm-carve.json', index='index.html', extra_lanes=(), extra_nodes=()):
     """Persist and replay the voice-ducking attributes written by upstream ``carve.mjs``.
 
@@ -147,19 +139,17 @@ def carve(root, rel='_build/bgm-carve.json', index='index.html', extra_lanes=(),
 
 
 # ───────────────────────── index.html ─────────────────────────
-def index_html(comp_id, total, scenes, vo, clip_dir, theme, vo_bus=0.75, bgm_vol=0.32, carve_attrs='',
-               bgm='assets/bgm/track.wav', vo_chain=None, extra_audio=(), badge_hide_at=None, badge_hide_ranges=(),
+def index_html(comp_id, total, scenes, vo, clip_dir, ground, vo_bus=0.75, bgm_vol=0.32, carve_attrs='',
+               bgm='assets/bgm/track.wav', vo_chain=None, extra_audio=(),
                canvas=(1920, 1080), gsap_src=GSAP_CDN):
-    """The root timeline: scene mounts, the voiceover group, BGM and an optional series badge.
+    """The root timeline: scene mounts, the voiceover group and BGM.
 
     scenes = [(element id, composition id, src, start, duration)]
     vo     = [{clip, start, dur}] from the voice layout
     vo_chain: ``data-fx-chain`` for every narration clip (see ``gain_limiter``); put it
               on the clips, not on the group (group chains lost the audio on export in 0.8.34)
     extra_audio: ready-made ``<audio>`` tags, e.g. a product clip's own sound
-    theme: ``Theme``; its ``badge_text`` / ``badge_logo`` draw the series badge (empty = none)
-    badge_hide_at: hide the badge from this time on (e.g. the end card)
-    badge_hide_ranges: [(a, b)] fade the badge out over scenes it would cover, back in at b
+    ground: the page colour behind everything, a token (``T.color(...)``)
     bgm: set to None when there is no track yet
     """
     w, h = canvas
@@ -173,16 +163,6 @@ def index_html(comp_id, total, scenes, vo, clip_dir, theme, vo_bus=0.75, bgm_vol
     audios += ''.join('\n      ' + a for a in extra_audio)
     bgm_line = (f'\n      <audio id="bgm" src="{bgm}" data-start="0" data-duration="{total}" '
                 f'data-track-index="20" data-volume="{bgm_vol}"{carve_attrs}></audio>') if bgm else ''
-    badge, badge_css = '', ''
-    if theme.badge_text or theme.badge_logo:
-        logo = f'<img src="{theme.badge_logo}" alt="">' if theme.badge_logo else ''
-        badge = f'\n      <div id="seriesBrand" class="series-brand" data-layout-ignore="">{logo}{theme.badge_text}</div>'
-        badge_css = (f'\n      {theme.font_face()}'
-                     f'\n      .series-brand {{ position: absolute; left: 82px; top: 67px; z-index: 50; display: flex; align-items: center; color: {theme.badge_ink}; font-family: {theme.font_stack}; font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; pointer-events: none; }}'
-                     f'\n      .series-brand img {{ width: 24px; height: 24px; display: block; margin-right: 10px; border-radius: 6px; }}')
-    hide = f'\n      tl.set("#seriesBrand", {{autoAlpha:0}}, {badge_hide_at});' if badge and badge_hide_at is not None else ''
-    if badge:
-        hide += ''.join(f'\n      tl.to("#seriesBrand", {{autoAlpha:0, duration:0.3}}, {a});\n      tl.to("#seriesBrand", {{autoAlpha:1, duration:0.3}}, {b});' for a, b in badge_hide_ranges)
     return f'''<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -191,22 +171,22 @@ def index_html(comp_id, total, scenes, vo, clip_dir, theme, vo_bus=0.75, bgm_vol
     <script src="{gsap_src}"></script>
     <style>
       * {{ box-sizing: border-box; }}
-      html, body {{ width: {w}px; height: {h}px; margin: 0; overflow: hidden; background: {theme.ground}; }}
-      #root {{ position: relative; width: {w}px; height: {h}px; overflow: hidden; background: {theme.ground}; }}
-      .scene {{ position: absolute; inset: 0; width: 100%; height: 100%; }}{badge_css}
+      html, body {{ width: {w}px; height: {h}px; margin: 0; overflow: hidden; background: {ground}; }}
+      #root {{ position: relative; width: {w}px; height: {h}px; overflow: hidden; background: {ground}; }}
+      .scene {{ position: absolute; inset: 0; width: 100%; height: 100%; }}
     </style>
   </head>
   <body>
     <!-- generated; seam blocks are stamped from ledger.json by seam-stamp.mjs -->
     <div id="root" data-composition-id="{comp_id}" data-start="0" data-duration="{total}" data-width="{w}" data-height="{h}">
 {scene_lines}
-      <hf-audio-group id="voiceover" data-label="Voiceover" data-volume="{vo_bus}"></hf-audio-group>{badge}{bgm_line}
+      <hf-audio-group id="voiceover" data-label="Voiceover" data-volume="{vo_bus}"></hf-audio-group>{bgm_line}
 {audios}
     </div>
     <script>
       const tl = gsap.timeline({{ paused: true }});
       // <seams:auto>
-      // </seams:auto>{hide}
+      // </seams:auto>
       window.__timelines["{comp_id}"] = tl;
     </script>
   </body>

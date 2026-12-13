@@ -4,7 +4,7 @@
 
 Reads ``kit/cover/template.html`` and the ``cover`` block of ``publish/publish.json``.
 Each ``{{KEY}}`` is filled from a key of the same name in lower case. The engine ships
-no template: each product designs its own. Writes ``publish/<episode>-cover.png``.
+no template: each product designs its own, linking ``../css/tokens.css`` for its colours and fonts. Writes ``publish/<episode>-cover.png``.
 """
 import html
 import json
@@ -14,7 +14,7 @@ import re
 import subprocess
 import sys
 
-from . import which
+from . import tokens, which
 from .studio import Studio
 
 CANVAS = (1920, 1080)
@@ -36,6 +36,7 @@ def render(ep):
         sys.exit(f'✗ no {template}: design one for this product first')
     with (ep / 'publish' / 'publish.json').open(encoding='utf-8') as f:
         values = json.load(f).get('cover', {})
+    tokens.write_css(studio.kit_dir, os.path.join(studio.kit_dir, 'css'))
     page = template.with_name('.cover.rendered.html')
     page.write_text(fill(template.read_text(encoding='utf-8'), values), encoding='utf-8', newline='\n')
     hi = ep / 'publish' / f'.{ep.name}-cover@2x.png'

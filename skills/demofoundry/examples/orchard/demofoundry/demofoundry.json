@@ -1,30 +1,7 @@
 {
   "product": "Orchard",
-  "series": "Orchard",
-  "formats": {
-    "wide": [
-      1920,
-      1080
-    ]
-  },
-  "fps": 60,
-  "hyperframes": "latest",
   "language": "en",
-  "theme": {
-    "ground": "#a7bd93",
-    "ink": "#14231b",
-    "ink_mute": "#54665b",
-    "accent": "#cf430b",
-    "accent_soft": "#ffb38a",
-    "accent_glow_rgb": "207,67,11",
-    "font_family": "DM Sans",
-    "font_stack": "\"DM Sans\", Inter, system-ui, sans-serif",
-    "cursor_fill": "#14231b",
-    "cursor_stroke": "#ffffff",
-    "cursor_size": 104
-  },
-  "mix": {
-    "vo_bus": 1.0,
-    "bgm_vol": 0.3
-  }
+  "formats": { "wide": [1920, 1080] },
+  "fps": 60,
+  "mix": { "vo_bus": 1.0, "bgm_vol": 0.3 }
 }

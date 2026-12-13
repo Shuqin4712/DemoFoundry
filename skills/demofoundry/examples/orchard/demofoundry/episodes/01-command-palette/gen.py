@@ -43,14 +43,13 @@ SX, SY = ui.col_x(2) - ui.SCREEN_PAD, ui.BOARD_Y - ui.SCREEN_BAR
 SCREENS = [('sc0', 'MK', SX - ui.SCREEN_W - SCREEN_GAP), ('sc1', 'AL', SX), ('sc2', 'JS', SX + ui.SCREEN_W + SCREEN_GAP)]
 AFTER = ui.Column(COLS[2].name, COLS[2].ring, [HOT_CARD] + COLS[2].cards)
 
-top_of = lambda a, b, h=470: (ui.col_x(a), ui.BOARD_Y, ui.col_x(b) + ui.COL_W - ui.col_x(a), h)       # the top of columns a..b
 SHOT = {
-    'board': F.top_at(lens.frame(top_of(0, 2), RULES, text=ui.TEXT_BODY, fill=1.0, keep=top_of(1, 2), name='board'), ui.BOARD_Y, 26),
+    'board': F.top_at(lens.frame(ui.cols_top(0, 2), RULES, text=ui.TEXT_BODY, fill=1.0, keep=ui.cols_top(1, 2), name='board'), ui.BOARD_Y, 26),
     # the top bar around Search ⌘K: where the palette lives, read at its own text size
     'search': lens.frame((ui.SEARCH[0] - 170, 0, ui.WIN_W - ui.SEARCH[0] + 170, 190), RULES, text=ui.TEXT_BAR, fill=1.0, anchor='centre'),
-    'card': F.top_at(lens.frame(top_of(1, 1, 300), RULES, text=ui.TEXT_BODY, fill=.84), ui.BOARD_Y, 34),
+    'card': F.top_at(lens.frame(ui.cols_top(1, 1, 300), RULES, text=ui.TEXT_BODY, fill=.84), ui.BOARD_Y, 34),
     'pal': lens.frame(PAL_BOX, RULES, text=ui.TEXT_ROW, fill=.94, anchor='centre'),
-    'move': lens.frame(top_of(1, 2, 490), RULES, text=ui.TEXT_BODY, fill=1.0, keep=top_of(1, 2, 400), name='move'),
+    'move': lens.frame(ui.cols_top(1, 2, 490), RULES, text=ui.TEXT_BODY, fill=1.0, keep=ui.cols_top(1, 2, 400), name='move'),
     'team': F.top_at(lens.frame((SCREENS[0][2], SY, SCREENS[2][2] + ui.SCREEN_W - SCREENS[0][2], SCREEN_H), RULES, text=ui.TEXT_BODY, anchor='centre',
                                 within=(36, 40, F.canvas[0] - 72, 1000), fill=1.0, keep=(SX - 60, SY, ui.SCREEN_W + 120, SCREEN_H), name='team'), SY, 70),
     'alex': lens.frame((SX, SY, ui.SCREEN_W, SCREEN_H), RULES, text=ui.TEXT_BODY, fill=1.0, anchor='centre'),
@@ -60,8 +59,7 @@ tl = hf.Timeline()
 snd = sfx.Sound()                               # interface sound, cued with the picture
 rig = lens.Rig(tl, F.macro(SRC), RULES)
 rig.init_state()
-cur = stage.Cursor(tl, rig, size=S.theme.cursor_size)
-cur.init_state()
+cur = F.cursor(tl, rig)
 
 WORLD = [
     ui.window('w', COLS, skip={HOT}, counts2={1: N1 - 1, 2: N2 + 1}),
@@ -73,9 +71,9 @@ WORLD = [
 PAL_AT = F.place(0, 0, SHOT['pal'])
 OVER = [F.held('pal-at', ui.palette('pal', 0, 0, ROWS, typed_html='<span class="pt-car" id="pt-caret0"></span>' + fx.typing_html(TYPED, 'pt'), ctx=HOT_CARD.cid, alt=ALT), 0, 0, SHOT['pal']),
         F.held('fold', ui.card('fold-card', HOT_CARD), SRC[0], SRC[1], SHOT['card'], z=18),        # the card on its way into the palette and out again
-        stage.cursor_svg(S.theme).replace('id="es-cur"', 'id="es-cur" data-layout-allow-overflow=""'),
+        SE.CURSOR,
         look.keys('kk', ['⌘', 'K'], S.canvas, y=884), look.keys('ke', ['↵'], S.canvas, y=884),
-        f'<div id="alex" data-layout-ignore=""><svg viewBox="0 0 64 64"><path d="M11 6v43l11-11 9 19 9-5-9-18h17z" fill="{ui.person("AL")}" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg><b>{ui.PEOPLE["AL"]}</b></div>',
+        f'<div id="alex" data-layout-ignore=""><svg viewBox="0 0 64 64"><path d="{stage.ARROW}" fill="{ui.person("AL")}" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg><b>{ui.PEOPLE["AL"]}</b></div>',
         ui.toast('toast', f'<b>{HOT_CARD.cid}</b> moved to <u>{GOAL}</u> · synced to 6 people')]
 for sel in ('#pal', '#w-n1b', '#w-n2b', '#pt-caret0', '#es-slot', '#alex', '#fold', '#ke', '#sc0', '#sc1', '#sc2', '#sc0-n0b', '#sc2-n0b'):
     tl.init(sel, '{autoAlpha: 0}')
@@ -261,9 +259,9 @@ STYLE = f'''
       #es-slot{{border:2.5px dashed {T.rgba("accent", .85)};border-radius:{T.size("radius")}px;background:{T.rgba("accent", .07)}}}
       .pt-car{{display:inline-block;width:2.5px;height:26px;margin-right:-2.5px;background:{ACC};vertical-align:-5px}}
       #alex{{position:absolute;left:0;top:0;z-index:18}} #alex svg{{display:block;width:112px;height:112px;filter:drop-shadow(0 8px 12px rgba(10,27,19,.35))}}
-      #alex b{{position:absolute;left:84px;top:84px;padding:9px 18px;border-radius:6px 22px 22px 22px;background:{ui.person("AL").replace("var(--or-p-al)", T.color("p_al"))};color:#fff;font:700 32px/1.1 "DM Sans",sans-serif}}
+      #alex b{{position:absolute;left:84px;top:84px;padding:9px 18px;border-radius:6px 22px 22px 22px;background:{ui.person("AL")};color:#fff;font:700 32px/1.1 {T.var("ui", "font")}}}
       #alex path{{fill:{T.color("p_al")}}}
-''' + stage.cursor_css(S.theme)
+'''
 w.write_timeline(S.out)                         # for df audit: the cues in SCRIPT.md against these events
 F.write('command-palette', rig, tl, ''.join(WORLD), ''.join(OVER), STYLE, w.clips(), KIT, snd)
 print(f'✓ generated: 01-story ({len(tl.T)} timeline lines) · index.html  total={F.total}')

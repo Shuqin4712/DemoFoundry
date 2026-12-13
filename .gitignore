@@ -10,10 +10,9 @@ renders/
 # Episode build artefacts (regenerated from the kit / voice pipeline)
 **/episodes/*/assets/kit/
 **/voice/_takes/
-tests/fixtures/**/voice/final/clips/*.wav
 *.egg-info/
 
-# Local P3 runs and model downloads
+# Local runs and model downloads
 .tmp/
 
 # Render scratch kept inside each episode

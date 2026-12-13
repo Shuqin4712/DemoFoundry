@@ -9,7 +9,6 @@ Then run ``demofoundry voice build``. Each run starts again from the original.
 like a glitch. Use ``stretch`` there. Pauses of 0.08-0.22 s sound natural.
 """
 import array
-import json
 import math
 import os
 import shutil
@@ -17,7 +16,7 @@ import subprocess
 import sys
 import wave
 
-from . import which
+from . import io, which
 
 
 def load(path):
@@ -39,17 +38,6 @@ def originals(td, para):
         if not os.path.exists(os.path.join(orig, f'para-{para}{ext}')):
             shutil.copy(os.path.join(raw, f'para-{para}{ext}'), orig)
     return raw, orig
-
-
-def read_words(path):
-    with open(path, encoding='utf-8') as f:
-        data = json.load(f)
-    return data, data['words'] if isinstance(data, dict) else data
-
-
-def write_words(path, data):
-    with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
 
 
 def gap(td, para, cuts):
@@ -82,12 +70,12 @@ def gap(td, para, cuts):
     with wave.open(os.path.join(raw, f'para-{para}.wav'), 'wb') as o:
         o.setparams(params)
         o.writeframes(out.tobytes())
-    data, words = read_words(os.path.join(orig, f'para-{para}.words.json'))
-    for w in words:
+    data = io.load_json(orig, f'para-{para}.words.json')
+    for w in data['words'] if isinstance(data, dict) else data:
         shift = sum(d for t, d in shifts if w['start'] >= t - 1e-3)
         w['start'] = round(w['start'] + shift, 3)
         w['end'] = round(w['end'] + shift, 3)
-    write_words(os.path.join(raw, f'para-{para}.words.json'), data)
+    io.write_json(raw, f'para-{para}.words.json', data, indent=1)
     print(f'✓ {para}: inserted', [(round(t, 3), d) for t, d in shifts])
 
 
@@ -98,12 +86,12 @@ def stretch(td, para, t0, speed):
     subprocess.run([which.ffmpeg(), '-y', '-loglevel', 'error', '-i', src, '-filter_complex',
                     f'[0]atrim=0:{t0},asetpts=PTS-STARTPTS[a];[0]atrim={t0},asetpts=PTS-STARTPTS,atempo={speed}[b];[a][b]concat=n=2:v=0:a=1',
                     '-ar', str(params.framerate), '-ac', str(params.nchannels), '-c:a', 'pcm_s16le', os.path.join(raw, f'para-{para}.wav')], check=True)
-    data, words = read_words(os.path.join(orig, f'para-{para}.words.json'))
-    for w in words:
+    data = io.load_json(orig, f'para-{para}.words.json')
+    for w in data['words'] if isinstance(data, dict) else data:
         for key in ('start', 'end'):
             if w[key] > t0:
                 w[key] = round(t0 + (w[key] - t0) / speed, 3)
-    write_words(os.path.join(raw, f'para-{para}.words.json'), data)
+    io.write_json(raw, f'para-{para}.words.json', data, indent=1)
     print(f'✓ {para}: {speed}× from {t0}s (start inside a real pause)')
 
 

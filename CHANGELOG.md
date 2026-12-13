@@ -7,7 +7,7 @@ All notable changes to DemoFoundry are listed here. The format follows [Keep a C
 ### Added
 
 - `df regen` regenerates the whole series and gives each episode a verdict: same, updated, a shot that had to move in to stay readable, narration that says a word the product no longer uses, or failed. `--check` also runs `hyperframes check`.
-- `kit/tokens.json`: a product's colours, sizes and words in one place, read by the kit's CSS, `ui.py`, the series and the episodes. `kit/variants/<name>.json` with `--variant <name>` previews a redesign on every film without touching the published ones.
+- `kit/tokens.json`: a product's colours, fonts, sizes and words in one place, read by the kit's CSS, `ui.py`, the series and the episodes. `kit/variants/<name>.json` with `--variant <name>` previews a redesign on every film without touching the published ones.
 - `light`: the place a product's films happen in, its light, and changes of world that open from the key or click that caused them.
 - `Rig.glide`: camera moves along a smooth zoom-and-pan route at constant perceived speed. `lens.frame(keep=...)` moves in on a shot's subject instead of failing when a redesign makes it too big. `lens.held`, `lens.fold`, `lens.place` and `lens.top_at` stage interface above a change of world.
 - `Timeline.enter`: an entrance that cannot flash before its turn.
@@ -17,13 +17,20 @@ All notable changes to DemoFoundry are listed here. The format follows [Keep a C
 
 - Orchard is redesigned and both episodes are remade on it: its own place and colours, one card that carries each film, flat and larger interface.
 - The skills now ask for a place designed for the product, one real object that carries the film, and flat interface. The advice to use a near-black stage and tilted openings is gone.
+- `demofoundry.json` holds settings only. Its `theme` block is gone: cursor, page and type colours are tokens, so they follow a redesign like everything else. `canvas` is gone too: use `formats`.
+- The engine has no default palette. `look.Look` needs `ink`, `font` and `key`; lights belong to `light.World`, and `light.lint` checks them. `stage.cursor_svg` takes a fill and a stroke, `hf.index_html` a ground colour.
+- The studio template's `kit/theme/tokens.css` is now `kit/theme/base.css`; only the generated file is called `tokens.css`.
+
+### Removed
+
+- The first-generation engine, which no film used any more: `scene`, `geom`, `layout`, `interact`, `theme`, `stage.Camera`, the series badge, `look.ground`, `look.glow`, `look.captions`, the `image` extra and the studio template's `kit/intro-outro/` folder.
 
 ### Fixed
 
 - Skill text brought in line with the engine: adding a second format keeps the main one as the default, Figma colours go into `kit/tokens.json`, and the camera example frames flat interface.
 - A `keep` shot shows the rest of its subject instead of the empty space beside it.
 - Generated files are the same on Windows and macOS: a coordinate that rounds to zero is never written `-0.0`.
-- The engine README lists every module and all three optional extras.
+- The engine README lists every module and both optional extras.
 - `df serve` on a taken port prints one line naming the port instead of a traceback. On Windows it now claims the port exclusively, so a second serve no longer shares a port with the first one.
 
 ## [0.1.0] - 2026-11-28

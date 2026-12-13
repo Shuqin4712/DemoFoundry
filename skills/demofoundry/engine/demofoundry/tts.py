@@ -16,7 +16,7 @@ import tempfile
 from urllib.request import Request, urlopen
 from urllib.parse import quote
 
-from . import voice, which
+from . import io, voice, which
 
 RELEASE = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/'
 FILES = ('kokoro-v1.0.onnx', 'voices-v1.0.bin')
@@ -48,7 +48,7 @@ def setup():
                 digest.update(chunk)
         manifest[name] = {'url': RELEASE + name, 'sha256': digest.hexdigest()}
     manifest['license'] = 'Kokoro model: Apache-2.0; kokoro-onnx runtime: MIT; see upstream repository.'
-    voice.write_json(str(root / 'sources.json'), manifest)
+    io.write_json(str(root), 'sources.json', manifest, indent=1)
     print(root)
 
 
@@ -195,9 +195,9 @@ def generate(spec_path, take):
         if not any(raw.iterdir()):            # nothing was made, so the take name stays free for a retry
             shutil.rmtree(target)
         raise
-    voice.write_json(str(Path(target) / 'provider.json'), {'provider': name, 'voice_id': config.get('voice_id'),
+    io.write_json(str(target), 'provider.json', {'provider': name, 'voice_id': config.get('voice_id'),
                      'transcribe_model': config.get('transcribe_model', 'small.en'), 'alignment_warnings': notes,
-                     'review_required': any(notes.values())})
+                     'review_required': any(notes.values())}, indent=1)
     voice.cmd_build(config, str(raw), target)
     return target
 

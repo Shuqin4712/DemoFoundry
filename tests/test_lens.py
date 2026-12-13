@@ -1,9 +1,6 @@
-"""lens: projection, computed framing and the camera rig; Orchard episodes regenerate byte for byte."""
+"""lens: projection, computed framing and the camera rig."""
 import os
-import shutil
-import subprocess
 import sys
-import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -11,7 +8,7 @@ ROOT = os.path.dirname(HERE)
 ENGINE = os.path.join(ROOT, 'skills', 'demofoundry', 'engine')
 sys.path.insert(0, ENGINE)
 
-from demofoundry import glide, hf, lens  # noqa: E402
+from demofoundry import hf, lens, num  # noqa: E402
 
 
 class Projection(unittest.TestCase):
@@ -80,7 +77,7 @@ class RigRules(unittest.TestCase):
 
     def test_no_negative_zero_on_the_page(self):
         # the sign of a rounding residue differs between platforms; the generated files must not
-        self.assertEqual([str(glide.num(v)) for v in (-0.0, -1e-9, 0.0, 0, -0.0015)], ['0.0', '0.0', '0.0', '0', '-0.002'])
+        self.assertEqual([str(num.R3(v)) for v in (-0.0, -1e-9, 0.0, 0, -0.0015)], ['0.0', '0.0', '0.0', '0', '-0.002'])
         self.rig.start = lens.Shot(0.0, 1e-9, 1.0)
         self.rig.glide(0.0, lens.Shot(400.0, 300.0, 1.5))
         self.assertNotRegex('\n'.join(self.tl.T), r'-0\.0\b')
@@ -89,29 +86,6 @@ class RigRules(unittest.TestCase):
         self.rig.move(0.0, 1.0, lens.Shot(10, 20, 1.5))
         d = self.rig.drift(1.0, 3.0, k=1.04)
         self.assertEqual((d.fx, d.fy), (10, 20)); self.assertAlmostEqual(d.s, 1.56)
-
-
-class OrchardRegression(unittest.TestCase):
-    """Regenerate each Orchard episode in a copy and compare with what is committed."""
-
-    def test_episodes_regenerate_unchanged(self):
-        src = os.path.join(ROOT, 'skills', 'demofoundry', 'examples', 'orchard')
-        if not os.path.isdir(src):
-            self.skipTest('no Orchard example')
-        tmp = tempfile.mkdtemp(prefix='df-orchard-')
-        self.addCleanup(shutil.rmtree, tmp, True)
-        dst = os.path.join(tmp, 'orchard')
-        shutil.copytree(src, dst, ignore=shutil.ignore_patterns('renders', '_build', '.hyperframes', '_takes', 'assets'))
-        eps = os.path.join(dst, 'demofoundry', 'episodes')
-        env = {**os.environ, 'PYTHONPATH': ENGINE, 'PYTHONIOENCODING': 'utf-8'}
-        for ep in sorted(os.listdir(eps)):
-            r = subprocess.run([sys.executable, '-m', 'demofoundry', 'gen', os.path.join(eps, ep)], env=env,
-                               capture_output=True, text=True, encoding='utf-8')
-            self.assertEqual(r.returncode, 0, r.stderr)
-            for rel in ('index.html', 'compositions/frames/01-story.html'):
-                with open(os.path.join(eps, ep, rel), 'rb') as a, \
-                        open(os.path.join(src, 'demofoundry', 'episodes', ep, rel), 'rb') as b:
-                    self.assertEqual(a.read(), b.read(), f'{ep}/{rel} changed: regenerate and review it')
 
 
 if __name__ == '__main__':

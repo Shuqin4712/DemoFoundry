@@ -81,7 +81,7 @@ class Keep(unittest.TestCase):
 
 class Light(unittest.TestCase):
     def test_leaves_are_the_same_every_time(self):
-        self.assertEqual(light.leaves(seed=3), light.leaves(seed=3))
+        self.assertEqual(light.leaves('#1d3a2a', seed=3), light.leaves('#1d3a2a', seed=3))
 
     def test_flood_covers_the_corner_farthest_from_its_cause(self):
         tl = hf.Timeline()

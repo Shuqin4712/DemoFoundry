@@ -34,7 +34,7 @@ DemoFoundry treats your product videos as a codebase. Your UI is rebuilt once as
 The kit is built from your Figma file, source code or a screen recording. Each component passes a QC page against that evidence (to ±0.3 px where the evidence allows), and `df compare` sets the finished film beside the real product. Next: scoring every component against real screenshots with HyperFrames `diff` and `compare`.
 
 **2. Change once, regenerate the series.** · *Works today*
-The product's colours, sizes and words live in one file, `kit/tokens.json`, and everything else reads it. `df regen` redraws every episode and gives each a verdict: unchanged, updated, a shot that moved in so its text stays readable, or narration that says a word the product no longer uses, with the sentences to voice again. `df regen --variant <name>` previews a redesign on every film before it ships. Next: re-voicing those sentences in the same run.
+The product's colours, fonts, sizes and words live in one file, `kit/tokens.json`, and everything else reads it. `df regen` redraws every episode and gives each a verdict: unchanged, updated, a shot that moved in so its text stays readable, or narration that says a word the product no longer uses, with the sentences to voice again. `df regen --variant <name>` previews a redesign on every film before it ships. Next: re-voicing those sentences in the same run.
 
 **3. From release to episode draft.** · *Planned*
 Point the agent at a pull request or a changelog. It finds the changed feature and drafts an episode, which then goes through the same review checkpoints as any other.
@@ -95,7 +95,7 @@ your product ──► product kit ──► series ──► episode per sellin
                   the UI does)
 ```
 
-1. **Product kit** (`demofoundry/kit/`). What the product is for and its selling points (`PRODUCT.md`), its colours, sizes and words (`tokens.json`), and its UI rebuilt as scoped HTML/CSS components, each QC-proven against the evidence.
+1. **Product kit** (`demofoundry/kit/`). What the product is for and its selling points (`PRODUCT.md`), its colours, fonts, sizes and words (`tokens.json`), and its UI rebuilt as scoped HTML/CSS components, each QC-proven against the evidence.
 2. **Series** (`kit/series.py`). Everything the product's films share: the look, derived from the product's own tokens; framing rules; the opening and closing; a small set of named transitions.
 3. **Episode** (`episodes/NN-slug/`). One selling point. A script written in teaching order with a "why" for every step; narration aligned word by word; a `gen.py` that composes kit components and outputs a HyperFrames composition. Shots are framed from component geometry, so they stay centred and readable when the kit changes.
 

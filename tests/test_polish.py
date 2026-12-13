@@ -1,4 +1,6 @@
 """Finish helpers and the film-against-product comparison list."""
+import contextlib
+import io
 import json
 import os
 from pathlib import Path
@@ -80,20 +82,21 @@ class Timing(unittest.TestCase):
 
 class LookFacts(unittest.TestCase):
     def test_faint_light_and_grainless_gradient_are_flagged(self):
-        from demofoundry import look
-        ok = look.Look(base='#0a0a0c', lift='#1a1a1e', glows=[(28, 16, 1000, '255,255,255', .07)])
-        self.assertEqual(look.lint(ok), [])
-        faint = look.Look(base='#0a0a0c', lift='#1a1a1e', glows=[(50, 50, 900, '91,91,214', .07)], grain=0)
-        found = look.lint(faint)
-        self.assertEqual(len(found), 2)
+        from demofoundry import light, look
+        world = lambda *lights: light.World(lift='#1a1a1e', base='#0a0a0c', lights=list(lights))
+        self.assertEqual(light.lint(world((28, 16, 1000, '255,255,255', .07))), [])
+        found = light.lint(world((50, 50, 900, '91,91,214', .07)))
+        self.assertEqual(len(found), 1)
         self.assertIn('levels', found[0])
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            look.css(look.Look(ink='#fff', font='Inter', key=('#fff', '#eee', '#111'), grain=0))
+        self.assertIn('bands', err.getvalue())
 
 
 class Facts(unittest.TestCase):
     def test_pale_ground_tint_is_measured_by_size_not_sign(self):
-        from demofoundry import look
-        pale = look.Look(base='#f6f6f9', lift='#ececf4', glows=[(30, 30, 900, '91,91,214', .2)])
-        self.assertEqual(look.lint(pale), [])
+        from demofoundry import light
+        self.assertEqual(light.lint(light.World(lift='#ececf4', base='#f6f6f9', lights=[(30, 30, 900, '91,91,214', .2)])), [])
 
     def test_still_span_with_a_cue_inside_is_explained(self):
         from demofoundry import audit

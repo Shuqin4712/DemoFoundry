@@ -113,7 +113,7 @@ def new(root, lib, root_sel):
     if not css.exists():
         css.write_text(f'/* {lib}: scoped under .{prefix}-{lib}. Every constant gives its value and source. */\n', encoding='utf-8', newline='\n')
     sel = root_sel or f'.{prefix}-{lib}'
-    subs = {'__LIB__': lib, '__LIB_DIR__': '../', '__LIB_FILES__': json.dumps(['theme/tokens', *(['css/tokens'] if tokens.write_css(str(kit_dir), str(kit_dir / 'css')) else []), f'css/{lib}']), '__ROOT_SEL__': sel, '__LIB_JS__': '[]',
+    subs = {'__LIB__': lib, '__LIB_DIR__': '../', '__LIB_FILES__': json.dumps(['theme/base', *(['css/tokens'] if tokens.write_css(str(kit_dir), str(kit_dir / 'css')) else []), f'css/{lib}']), '__ROOT_SEL__': sel, '__LIB_JS__': '[]',
             '__STAGE_BG__': '#09090b', '__PROOF_PAGE__': f'{lib}.html'}
     source = init.TEMPLATES / 'proof'
 

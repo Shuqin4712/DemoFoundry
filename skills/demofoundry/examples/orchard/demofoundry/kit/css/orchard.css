@@ -8,11 +8,10 @@
 .or-ui, .or-ui * { box-sizing: border-box; }
 /* .or-ui: the product's type; anything drawn outside the window (a flying card, the palette) carries it too */
 .or-ui {
-  --or-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --or-hair: 0 0 0 1px color-mix(in srgb, var(--or-ink) 9%, transparent);
   --or-rest: var(--or-hair), 0 1px 2px rgba(10,27,19,.06), 0 4px 10px -4px rgba(10,27,19,.10);
   --or-float: var(--or-hair), 0 14px 34px -10px rgba(10,27,19,.30), 0 44px 110px -24px rgba(10,27,19,.42);
-  font-family: "DM Sans", system-ui, sans-serif; color: var(--or-ink);
+  font-family: var(--or-font-ui); color: var(--or-ink);
   -webkit-font-smoothing: antialiased; letter-spacing: -0.006em;
 }
 .or-ic { width: 18px; height: 18px; stroke: var(--or-mute); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -33,14 +32,14 @@
 .or-search { display: flex; align-items: center; gap: 8px; width: 250px; height: 34px; padding: 0 8px 0 11px; border: 1px solid var(--or-line); border-radius: 10px; background: var(--or-surface); color: var(--or-faint); font-size: 14.5px; flex: none; }
 .or-search .or-ic { width: 16px; height: 16px; }
 .or-search .or-kbd { margin-left: auto; }
-.or-kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 22px; padding: 0 6px; border: 1px solid var(--or-line); border-bottom-width: 2px; border-radius: 6px; background: var(--or-surface); color: var(--or-mute); font: 600 12px/1 var(--or-mono); }
-.or-btn { height: 34px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--or-line); background: var(--or-surface); color: var(--or-ink); font: 650 14.5px/32px "DM Sans", sans-serif; }
+.or-kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 22px; padding: 0 6px; border: 1px solid var(--or-line); border-bottom-width: 2px; border-radius: 6px; background: var(--or-surface); color: var(--or-mute); font: 600 12px/1 var(--or-font-mono); }
+.or-btn { height: 34px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--or-line); background: var(--or-surface); color: var(--or-ink); font: 650 14.5px/32px var(--or-font-ui); }
 .or-btn.is-pri { background: var(--or-inverse); border-color: var(--or-inverse); color: var(--or-on-inverse); }
 .or-share { width: 84px; flex: none; }
 .or-autobtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 142px; padding: 0 10px; flex: none; }
 
 /* avatars: initials on a colour */
-.or-av { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 700 10.5px/1 "DM Sans", sans-serif; flex: none; }
+.or-av { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 700 10.5px/1 var(--or-font-ui); flex: none; }
 .or-avs { display: flex; width: 72px; justify-content: center; flex: none; }
 .or-avs .or-av { box-shadow: 0 0 0 2px var(--or-bg); } .or-avs .or-av + .or-av { margin-left: -5px; }
 
@@ -79,7 +78,7 @@
 .or-card { position: absolute; width: var(--or-card-w); padding: 12px; border-radius: var(--or-radius); background: var(--or-surface); box-shadow: var(--or-rest); }
 .or-cover { height: var(--or-cover-h); margin-bottom: 12px; border-radius: calc(var(--or-radius) - 5px); overflow: hidden; }
 .or-cover svg { display: block; width: 100%; height: 100%; }
-.or-id { color: var(--or-faint); font: 600 12px/12px var(--or-mono); }
+.or-id { color: var(--or-faint); font: 600 12px/12px var(--or-font-mono); }
 .or-ct { margin: 8px 0 10px; font-size: calc(var(--or-card-text)); font-weight: 650; line-height: var(--or-card-line); letter-spacing: -0.012em; color: var(--or-ink); }
 .or-meta { display: flex; align-items: center; gap: 8px; height: 24px; }
 .or-lab { display: inline-flex; align-items: center; height: 23px; padding: 0 9px; border-radius: 7px; font-size: 12.5px; font-weight: 650; }
@@ -115,7 +114,7 @@
 .or-pal-foot span { display: inline-flex; align-items: center; gap: 6px; }
 
 /* toast */
-.or-toast { position: absolute; display: flex; align-items: center; gap: 11px; height: 48px; padding: 0 18px 0 14px; border-radius: 14px; background: var(--or-inverse); color: var(--or-on-inverse); font: 600 15px/1 "DM Sans", sans-serif; box-shadow: 0 16px 40px -8px rgba(10,27,19,.5); white-space: nowrap; }
+.or-toast { position: absolute; display: flex; align-items: center; gap: 11px; height: 48px; padding: 0 18px 0 14px; border-radius: 14px; background: var(--or-inverse); color: var(--or-on-inverse); font: 600 15px/1 var(--or-font-ui); box-shadow: 0 16px 40px -8px rgba(10,27,19,.5); white-space: nowrap; }
 .or-toast i { width: 21px; height: 21px; border-radius: 50%; background: var(--or-ok); position: relative; flex: none; }
 .or-toast i::after { content: ""; position: absolute; left: 7.5px; top: 4px; width: 6px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .or-toast u { color: var(--or-on-inverse-accent); text-decoration: none; }
@@ -140,7 +139,7 @@
 .or-auto-f .or-btn { height: 42px; padding: 0 20px; border-radius: 12px; font-size: 16.5px; }
 
 /* badges on a card's edge */
-.or-badge { position: absolute; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 13px; border-radius: 15px; font: 700 15px/1 "DM Sans", sans-serif; white-space: nowrap; box-shadow: 0 8px 18px -6px rgba(10,27,19,.4); }
+.or-badge { position: absolute; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 13px; border-radius: 15px; font: 700 15px/1 var(--or-font-ui); white-space: nowrap; box-shadow: 0 8px 18px -6px rgba(10,27,19,.4); }
 .or-badge.is-ran { padding-left: 6px; background: var(--or-inverse); color: var(--or-on-inverse); }
 .or-badge.is-rule { padding-left: 6px; background: var(--or-surface); color: var(--or-ink); box-shadow: 0 0 0 1.5px var(--or-accent-line), 0 8px 18px -6px rgba(10,27,19,.35); }
 .or-badge.is-wait { background: var(--or-wait-soft); color: var(--or-wait-ink); }

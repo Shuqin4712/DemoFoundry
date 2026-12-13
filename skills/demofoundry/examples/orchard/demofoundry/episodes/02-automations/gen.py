@@ -9,7 +9,7 @@ Orchard film (kit/series.py); time passing is told with the orchard's own light.
 """
 import os
 
-from demofoundry import cues, hf, lens, light, look, polish, recipes, sfx, stage, studio
+from demofoundry import cues, hf, lens, light, recipes, sfx, studio
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 S = studio.Studio(ROOT)
@@ -40,12 +40,11 @@ RULE = [
 AUTO_BOX = (0, 0, ui.AUTO_W, ui.automation_h(len(RULE)))
 CHAN = (ui.col_x(2) + ui.COL_W + 36, ui.BOARD_Y, ui.CHAN_W, 312)
 
-top_of = lambda a, b, h=470: (ui.col_x(a), ui.BOARD_Y, ui.col_x(b) + ui.COL_W - ui.col_x(a), h)
 SHOT = {
-    'wait': F.top_at(lens.frame(top_of(2, 2, 300), RULES, text=ui.TEXT_BODY, fill=.84), ui.BOARD_Y, 60),
+    'wait': F.top_at(lens.frame(ui.cols_top(2, 2, 300), RULES, text=ui.TEXT_BODY, fill=.84), ui.BOARD_Y, 60),
     'button': lens.frame((BTN[0] - 30, 0, ui.WIN_W - BTN[0] + 30, 190), RULES, text=ui.TEXT_BAR, fill=1.0, anchor='centre'),
     'auto': lens.frame(AUTO_BOX, RULES, text=ui.TEXT_ROW, fill=.9, anchor='centre'),
-    'move': lens.frame(top_of(1, 2, 490), RULES, text=ui.TEXT_BODY, fill=1.0, keep=top_of(1, 2, 400), name='move'),
+    'move': lens.frame(ui.cols_top(1, 2, 490), RULES, text=ui.TEXT_BODY, fill=1.0, keep=ui.cols_top(1, 2, 400), name='move'),
     'result': F.top_at(lens.frame((ui.col_x(2), ui.BOARD_Y, CHAN[0] + CHAN[2] - ui.col_x(2), 400), RULES, text=ui.TEXT_BODY, fill=1.0), ui.BOARD_Y, 70),
 }
 
@@ -53,8 +52,7 @@ tl = hf.Timeline()
 snd = sfx.Sound()
 rig = lens.Rig(tl, F.macro(WAIT), RULES)
 rig.init_state()
-cur = stage.Cursor(tl, rig, size=S.theme.cursor_size)
-cur.init_state()
+cur = F.cursor(tl, rig)
 
 
 def layer(lid, rect, html):
@@ -74,9 +72,9 @@ WORLD = [
     layer('es-drag', SRC, ui.card('drag', HOT_CARD)
           + f'<div class="es-tags">{ui.badge("ran", "Automation ran")}{ui.badge("now", "Review asked just now", "ok")}</div>'),
 ]
-OVER = [light.nights_html(),
+OVER = [light.nights_html(T.rgb('night')),
         F.held('auto-at', ui.automation('au', 0, 0, RULE), 0, 0, SHOT['auto']),
-        stage.cursor_svg(S.theme).replace('id="es-cur"', 'id="es-cur" data-layout-allow-overflow=""')]
+        SE.CURSOR]
 for sel in ('#au', '#wait0', '#wait1', '#wait2', '#wrule', '#ran', '#now', '#w-n1b', '#w-n2b', '#ch', '#ch-m1', '#ch-m2', '#es-drag'):
     tl.init(sel, '{autoAlpha: 0}')
 
@@ -218,7 +216,7 @@ snd.at(t_out, 'whoosh', .45); snd.at(w('sec5', 'Orchard.') - .25, 'tick', .6)
 STYLE = '''
       .es-tags{position:absolute;right:-8px;top:-16px}
       .es-tags .or-badge{right:0;top:0}
-''' + stage.cursor_css(S.theme)
+'''
 w.write_timeline(S.out)                         # for df audit: the cues in SCRIPT.md against these events
 F.write('automations', rig, tl, ''.join(WORLD), ''.join(OVER), STYLE, w.clips(), KIT, snd)
 print(f'✓ generated: 01-story ({len(tl.T)} timeline lines) · index.html  total={F.total}')

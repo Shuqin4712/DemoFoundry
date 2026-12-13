@@ -19,9 +19,8 @@ All functions write to an ``hf.Timeline`` and return the time they end. Selector
 ``layer`` is the world layer that carries x / y / z (``#es-hot``); ``card`` is the
 component inside it that carries shadow and scale (``#hot``).
 """
+from .num import R3
 from .polish import EASE, soft_shadow
-
-R3 = lambda v: round(v, 3)
 
 # ── tuned values ──
 LIFT_Z = 90                 # px above the board while in flight
@@ -37,6 +36,7 @@ SEAM_D = 0.28               # seam opens from the centre
 SEAM_FADE = 0.45
 RESTING_ELEVATION = 2
 FLIGHT_ELEVATION = 48
+HAIRLINE = '0 0 0 1px rgba(23,23,28,.07), '        # a card's own edge, under its shadow
 
 
 def accelerating(n, start, first=0.14, last=0.03):
@@ -69,7 +69,7 @@ def lift(tl, layer, card, t, ring=None, z=LIFT_Z, tilt=LIFT_TILT, d=LIFT_D):
     """The card leaves the board: rises to ``z``, leans, its shadow grows into a flight shadow.
     ``ring``: a CSS colour for a 2 px outline that says it is held (the selection colour)."""
     tl.to(layer, f'{{z: {z}, rotation: {tilt}, duration: {d}, ease: "{EASE["snappy"]}"}}', R3(t))
-    outline = f'0 0 0 2px {ring}, ' if ring else '0 0 0 1px rgba(23,23,28,.07), '
+    outline = f'0 0 0 2px {ring}, ' if ring else HAIRLINE
     tl.to(card, f'{{boxShadow: "{outline}{soft_shadow(FLIGHT_ELEVATION)}", duration: {d}, ease: "{EASE["out"]}"}}', R3(t))
     return R3(t + d)
 
@@ -92,7 +92,7 @@ def land(tl, layer, card, t, d=LAND_D, seam=None):
     the shadow tightening to resting. ``seam``: the id of a ``seam_html`` element, lit once
     along the bottom edge as the card seats (the visual click)."""
     tl.to(layer, f'{{z: 0, rotation: 0, duration: {d}, ease: "{EASE["snappy"]}"}}', R3(t))
-    tl.to(card, f'{{boxShadow: "0 0 0 1px rgba(23,23,28,.07), {soft_shadow(RESTING_ELEVATION)}", duration: {d}, ease: "{EASE["out"]}"}}', R3(t))
+    tl.to(card, f'{{boxShadow: "{HAIRLINE}{soft_shadow(RESTING_ELEVATION)}", duration: {d}, ease: "{EASE["out"]}"}}', R3(t))
     seat = R3(t + d * 0.45)                                  # contact: most of the drop is done
     tl.to(card, f'{{scale: {PRESS}, duration: {PRESS_D}, ease: "power2.out"}}', seat)
     tl.to(card, f'{{scale: 1, duration: {R3(PRESS_D * 1.6)}, ease: "power2.out"}}', R3(seat + PRESS_D))
@@ -102,7 +102,7 @@ def land(tl, layer, card, t, d=LAND_D, seam=None):
     return R3(t + d)
 
 
-def seam_html(sid, width, colour='#5b5bd6', radius=10):
+def seam_html(sid, width, colour, radius=10):
     """A 2 px line along a card's bottom edge, feathered at both ends, hidden until ``land`` lights it.
     Inset by the corner radius so the light stays inside the card's rounded edge."""
     return (f'<div id="{sid}" data-layout-allow-overlap="" style="position:absolute;left:{radius}px;width:{width - 2 * radius}px;'

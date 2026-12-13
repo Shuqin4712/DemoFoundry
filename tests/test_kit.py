@@ -73,12 +73,15 @@ class Library(unittest.TestCase):
         self.assertIn('panels: not in the kit', r.stdout)
 
     def test_tokens_reach_the_episode(self):
-        self.assertIn('--acme-u', (self.m / 'theme/tokens.css').read_text(encoding='utf-8'))
+        (self.m / 'tokens.json').write_text(json.dumps({'prefix': 'acme', 'color': {'ink': '#111111'}, 'font': {'ui': 'Inter'}}), encoding='utf-8')
         from demofoundry.studio import Studio
         ep = self.repo / 'demofoundry/episodes/01-x'
         ep.mkdir(parents=True)
         Studio(str(ep)).sync_kit()
-        self.assertTrue((ep / 'assets/kit/theme/tokens.css').is_file())
+        self.assertTrue((ep / 'assets/kit/theme/base.css').is_file())
+        css = (ep / 'assets/kit/css/tokens.css').read_text(encoding='utf-8')
+        self.assertIn('--acme-ink: #111111;', css)
+        self.assertIn('--acme-font-ui: Inter;', css)
 
 
 class Scope(unittest.TestCase):

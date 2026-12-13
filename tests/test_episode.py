@@ -16,9 +16,9 @@ REPO = HERE.parent
 ENGINE = REPO / 'skills/demofoundry/engine'
 sys.path.insert(0, str(ENGINE))
 
-from demofoundry import audit, gate, hf, plan, interact, layout, rendercheck, stage, tts, voicepause  # noqa: E402
+from demofoundry import audit, gate, plan, rendercheck, tts, voicepause  # noqa: E402
 
-FIXTURE_EP = HERE / 'fixtures/jot/demofoundry/episodes/01-quick-note'
+ORCHARD_EP = REPO / 'skills/demofoundry/examples/orchard/demofoundry/episodes/01-command-palette'
 
 
 def run(*args, cwd):
@@ -79,9 +79,9 @@ class Checkpoints(Studio):
         self.assertEqual(run('episode', ep, 'stage', 'review', cwd=self.repo).returncode, 0)
         self.assertNotEqual(run('episode', ep, 'stage', 'publish', cwd=self.repo).returncode, 0)
 
-    def test_look_only_while_kit_has_no_intro(self):
+    def test_look_only_while_kit_has_no_series(self):
         self.assertEqual(self.state(self.open())['checkpoints']['look'], 'pending')
-        (self.root / 'kit/intro-outro/titles.py').write_text('')
+        (self.root / 'kit/series.py').write_text('')
         run('new-episode', 'second', cwd=self.repo)
         self.assertEqual(self.state(self.root / 'episodes/02-second')['checkpoints']['look'], 'not_needed')
 
@@ -126,7 +126,7 @@ class Publish(Studio):
         film = ep / 'renders/first.mp4'
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=320x180:r=30:d=4', '-f', 'lavfi', '-i', 'sine=f=220:d=4',
                         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', str(film)], check=True)
-        shutil.copytree(FIXTURE_EP / 'voice/final', ep / 'voice/final')
+        shutil.copytree(ORCHARD_EP / 'voice/final', ep / 'voice/final')
         return film
 
     def test_needs_acceptance(self):
@@ -272,37 +272,6 @@ class RenderCheck(unittest.TestCase):
         self.assertEqual([b.split(':')[0] for b in bad], ['cut', 'gone'])
         self.assertIn('cut short', bad[0])
         self.assertIn('silent', bad[1])
-
-
-class Layout(unittest.TestCase):
-    def test_grid_and_panel(self):
-        g = layout.Grid(100, 50, 20, 10)
-        self.assertEqual(g.node(1, 1), (120, 60, 100, 50))
-        self.assertEqual(layout.panel_position((0, 0, 100, 50), 60, 12), (20, 62))
-
-    def test_framing_includes_panels(self):
-        self.assertEqual(layout.camera_target([(0, 0, 100, 100), (0, 110, 100, 10)], 2), (50, 60, 2))
-
-
-class Interact(unittest.TestCase):
-    def setUp(self):
-        self.tl = hf.Timeline()
-        self.cam = stage.Camera(self.tl, {'a': (0, 0, 1.0), 'b': (10, 0, 1.0)}, [(2.0, 1.0, 'b')], start='a')
-        self.cur = stage.Cursor(self.tl, self.cam)
-
-    def test_typing_is_reversible_tl_sets(self):
-        interact.type_into(self.tl, 'p', 'ab', 1, 2)
-        self.assertTrue(all(line.startswith('tl.set') for line in self.tl.T))
-        self.assertIn('#p-k0', self.tl.T[-1])
-
-    def test_path_refuses_camera_move(self):
-        with self.assertRaises(ValueError):
-            interact.follow_points(self.tl, self.cam, self.cur, [(0, 0), (9, 9)], 1.8, 0.5)
-
-    def test_path_keyframes_end_on_target(self):
-        interact.follow_points(self.tl, self.cam, self.cur, [(0, 0), (100, 0)], 0.5, 0.5)
-        x = float(self.tl.T[-1].split('"x":')[-1].split(',')[0]) if '"x":' in self.tl.T[-1] else None
-        self.assertAlmostEqual(x, 960 + 100 - self.cur.tipx, places=3)
 
 
 if __name__ == '__main__':

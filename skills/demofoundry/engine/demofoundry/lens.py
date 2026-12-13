@@ -22,8 +22,7 @@ from dataclasses import dataclass, replace
 import math
 
 from . import glide as _glide
-
-R3 = _glide.num
+from .num import R3
 
 
 @dataclass(frozen=True)
@@ -321,7 +320,7 @@ class Rig:
             x, y, s = at(e) if i < n else (shot.fx, shot.fy, shot.s)
             rows.append((x, y, s, mix(a.rx, shot.rx, e), mix(a.ry, shot.ry, e), mix(a.ox, shot.ox, e), mix(a.oy, shot.oy, e)))
         self.moves.append((t, d, shot, 'glide'))
-        col = lambda f: '[' + ', '.join(str(_glide.num(f(r), 4)) for r in rows) + ']'
+        col = lambda f: '[' + ', '.join(str(R3(f(r), 4)) for r in rows) + ']'
         p = self.p
         for sel, props in ((f'#{p}-cam', f'x: {col(lambda r: self.cx + r[5])}, y: {col(lambda r: self.cy + r[6])}'),
                            (f'#{p}-orbit', f'rotationX: {col(lambda r: r[3])}, rotationY: {col(lambda r: r[4])}, scale: {col(lambda r: r[2])}'),

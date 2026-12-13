@@ -8,7 +8,7 @@ Use the first that applies. `df doctor` shows what is ready.
 
 1. The user's own recording, or audio files already provided: `engine: "import"`. A person reading the script is usually the best voice there is. Ask them to record each paragraph as one take (one file per paragraph, named after it, e.g. `p1.wav`), in a quiet room, at a steady pace. The pipeline transcribes, aligns every word to the script and cuts at real silences, so small slips are caught, not hidden. Use `tempo` (e.g. 1.04) to tighten a slow read without re-recording.
 2. A source the user configured (a key, or an MCP server): generate through it. For an MCP source, call it yourself, save one file per paragraph named after the paragraph id, then import. The engine does not know about MCP.
-3. Local Kokoro: `engine: "kokoro"`, the default. Free and on this machine. Run `df tts setup` once; say first that it downloads about 354 MB.
+3. Local Kokoro: `engine: "kokoro"`, the default; set `voice_id` (Orchard: `af_heart`). Free and on this machine. Run `df tts setup` once; say first that it downloads about 354 MB.
 
 HeyGen (`engine: "heygen"`) counts as a configured source only when the user has a paid HyperFrames plan or an API key: `npx hyperframes auth status` shows the plan, and a Free account is refused.
 
@@ -29,13 +29,15 @@ Read paragraphs whole, never stitched sentence by sentence. Add pauses only wher
 
 ## Make it
 
+`<ep>` is the episode's folder.
+
 ```bash
-df tts generate voice/voice.json --take t01                 # generated sources
-df voice import voice/voice.json --take t01 --src <folder>  # recordings
-df voice measure voice/voice.json --take t01                # report only
-df voice layout voice/voice.json --take t01                 # gaps changed, nothing regenerated
-df voice build voice/voice.json --take t01                  # dash pause or clip splits changed
-df voice promote voice/voice.json --take t01                # approved: take → final
+df tts generate <ep>/voice/voice.json --take t01                 # generated sources
+df voice import <ep>/voice/voice.json --take t01 --src <folder>  # recordings
+df voice measure <ep>/voice/voice.json --take t01                # report only
+df voice layout <ep>/voice/voice.json --take t01                 # gaps changed, nothing regenerated
+df voice build <ep>/voice/voice.json --take t01                  # dash pause or clip splits changed
+df voice promote <ep>/voice/voice.json --take t01                # approved: take → final
 ```
 
 HeyGen word times are estimates. The pipeline checks them against the script and cuts at real silence. If it reports no real silence at a cut, merge those clips or change the punctuation and regenerate that paragraph. A dash read with no pause needs a colon or full stop.

@@ -8,7 +8,7 @@ Read upstream `hyperframes/references/motion.md` for motion craft in general: ea
 - **Exit decides entry.** Same axis, same direction, matched speed, cut mid-motion on both sides. On Z, the sign of the scale change must match.
 - **Carry the eye.** A cursor mid-path, a node that docks, a frame that flies into its slot. Never crossfade between scenes.
 - **The click causes the next thing, on the same frame.** A menu opens, typing starts, a node appears.
-- **No idle motion.** No breathing, floating or pulsing loops. Every stretch is owned by one of five routes:
+- **No idle motion.** No breathing, floating or pulsing loops; only the place's own light may drift (`light.sway`). Every stretch is owned by one of five routes:
   - staged reveals
   - a camera with intent
   - the product UI acting
@@ -42,7 +42,7 @@ Four motions do what a recording cannot. They are the film's highlights, each wi
 | Motion | Job | Rules |
 | --- | --- | --- |
 | Exploded view | Explain structure | Lift layers apart on Z by `data-depth`, oblique from above, so no layer covers another. The layer being named is lit and labelled with a leader line, the others dim. Then close back into the flat UI. |
-| Change of world | An action takes over, and ends | `light.flood` from the key or click that caused it; `light.drain` into what changed. The object being acted on travels across both. |
+| Change of world | An action takes over, and ends | Starts at the key or click that caused it and ends in what changed, in this product's own manner ([visuals.md](visuals.md), Place); `light.flood` and `light.drain` are the plain version. The object being acted on travels across both. |
 | UI assembly | Open the film | Start on the film's one object, large. Pull back while the rest of the product pours in around it, the window last. |
 | State morph | Show a state change, or before and after a redesign | The same component morphs from one state to the other. Use the real final state, never an invented one. |
 
@@ -51,8 +51,6 @@ Rules for all four:
 - Build from the product's real components.
 - Map each spatial move to one narrated idea, and stop when still.
 - Move between space and flat UI by flattening or lifting, never a hard cut.
-- Keep the subject readable: large words lying on the plane can carry an empty centre.
-
-Learned on an earlier tutorial series: a tilted platform under cursor operations and side-rotating results were rejected, and tilted views read less clearly than flat ones when small controls had to be read. Hence the rule that cursor operations stay frontal.
+- Keep the subject readable. Cursor work happens on flat interface only.
 
 Set the parameters per product the first time, and keep them. Show the user a short sample before the first film uses them.

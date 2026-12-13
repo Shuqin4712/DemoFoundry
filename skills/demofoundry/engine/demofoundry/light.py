@@ -8,6 +8,7 @@ to read in, a focused one when an action takes over, light that moves when time 
     ground      its markup: stack several worlds, the first is visible
     flood       the next world opens as a circle from the thing that caused it (a key, a click)
     leaves      a shadow pattern: foliage out of focus, as if light came through a tree
+    svg_url     any other pattern: your own SVG as a CSS background
     nights      days go by: the light leaves and comes back, once per night
     sway        a pattern drifting a little over the whole film
 
@@ -19,7 +20,7 @@ import base64
 import math
 import random
 
-R3 = lambda v: round(v, 3)
+from .glide import num as R3
 
 
 @dataclass
@@ -28,9 +29,14 @@ class World:
     base: str                              # edges
     centre: tuple = (50, 42)               # where the light falls, % of the frame
     lights: list = field(default_factory=list)      # [(x%, y%, radius px, 'r,g,b', alpha)]
-    pattern: str = ''                      # CSS background-image (``leaves``), drawn with multiply
+    pattern: str = ''                      # CSS background-image (``leaves``, ``svg_url``), drawn with multiply
     pattern_alpha: float = 1.0
     ink: str = '#ffffff'                   # type set directly on this ground
+
+
+def svg_url(svg):
+    """An SVG document as a CSS ``url(...)``, for ``World.pattern``: draw whatever falls on this product's ground."""
+    return 'url(data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode() + ')'
 
 
 def leaves(colour='#1d3a2a', seed=5, size=(2400, 1500), branches=7, blur=13, spread=1.0):
@@ -56,7 +62,7 @@ def leaves(colour='#1d3a2a', seed=5, size=(2400, 1500), branches=7, blur=13, spr
         out.append(f'<path fill="none" stroke="{colour}" stroke-width="{7 * k:.0f}" d="M' + 'L'.join(f'{px:.0f} {py:.0f}' for px, py in pts) + '"/>')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><filter id="b" x="-10%" y="-10%" width="120%" height="120%">'
            f'<feGaussianBlur stdDeviation="{blur}"/></filter><g fill="{colour}" filter="url(#b)">{"".join(out)}</g></svg>')
-    return 'url(data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode() + ')'
+    return svg_url(svg)
 
 
 def css(p='es'):
@@ -73,7 +79,7 @@ def ground(worlds, p='es', waiting=False, z=None):
         lights = ''.join(f'<div class="{p}-light" style="left:{x}%;top:{y}%;width:{r * 2}px;height:{r * 2}px;margin:-{r}px 0 0 -{r}px;'
                          f'background:radial-gradient(closest-side,rgba({rgb},{a}),rgba({rgb},0))"></div>' for x, y, r, rgb, a in w.lights)
         pat = f'<div class="{p}-pattern" id="{wid}-pattern" style="background-image:{w.pattern};opacity:{w.pattern_alpha}"></div>' if w.pattern else ''
-        out += (f'<div class="{p}-world" id="{wid}" data-layout-allow-occlusion="" style="background:radial-gradient(110% 95% at {w.centre[0]}% {w.centre[1]}%,{w.lift} 0%,{w.base} 78%)'
+        out += (f'<div class="{p}-world" id="{wid}" data-layout-allow-occlusion="" data-layout-allow-overflow="" style="background:radial-gradient(110% 95% at {w.centre[0]}% {w.centre[1]}%,{w.lift} 0%,{w.base} 78%)'
                 f'{f";z-index:{z}" if z else ""}{";clip-path:circle(0px at 50% 50%)" if i or waiting else ""}">{lights}{pat}</div>')
     return out
 

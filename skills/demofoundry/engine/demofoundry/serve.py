@@ -6,6 +6,7 @@ A normal static server lets the browser keep old CSS (``@import``-ed sheets even
 memory across navigations), and a proof page then reports results for styles you already
 changed. This one sends no-store on every response.
 """
+import argparse
 import errno
 import functools
 import http.server
@@ -37,11 +38,11 @@ class Server(http.server.ThreadingHTTPServer):
 
 
 def main(argv=None):
-    args = list(sys.argv[1:] if argv is None else argv)
-    root = '.'
-    if '--root' in args:
-        i = args.index('--root'); root = args[i + 1]; args = args[:i] + args[i + 2:]
-    port = int(args[0]) if args else 8777
+    ap = argparse.ArgumentParser(prog='demofoundry serve', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('port', nargs='?', type=int, default=8777)
+    ap.add_argument('--root', default='.')
+    a = ap.parse_args(argv)
+    port, root = a.port, a.root
     handler = functools.partial(Handler, directory=os.path.abspath(root))
     try:
         server = Server(('127.0.0.1', port), handler)

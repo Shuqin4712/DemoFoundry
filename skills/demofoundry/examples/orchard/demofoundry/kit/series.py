@@ -19,7 +19,7 @@ _spec = importlib.util.spec_from_file_location('orchard_ui', os.path.join(os.pat
 ui = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(ui)
 T = ui.T
 
-# LOOK: every colour is a token; type DM Sans, headline 104 px / 750 / -0.045 em, name 190 px / 800
+# LOOK: every colour is a token; type DM Sans, headline 104 px / 750 / -0.045 em, name 236 px / 800 / -0.06 em, tagline 62 px / 550
 LOOK = look.Look(base=T.color('day_base'), lift=T.color('day_lift'), ink=T.color('stage_ink'), glows=[], grain=.045, vignette=0,
                  key=('#fffdf6', '#efe9d6', '#14231b'))
 DAY = light.World(lift=T.color('day_lift'), base=T.color('day_base'), centre=(40, 30), ink=T.color('stage_ink'),

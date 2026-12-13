@@ -187,6 +187,11 @@ class ServePortTaken(unittest.TestCase):
         self.assert_one_line(self.serve())
         self.assertIsNone(first.poll(), 'the first serve should keep running')
 
+    def test_help_is_help(self):
+        r = subprocess.run([sys.executable, '-m', 'demofoundry', 'serve', '--help'], cwd=self.cwd, env=self.env, capture_output=True, text=True, encoding='utf-8')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('--root', r.stdout)
+
     def test_port_held_by_another_program(self):
         with socket.socket() as other:
             other.bind(('127.0.0.1', self.port))

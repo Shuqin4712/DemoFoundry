@@ -1,12 +1,13 @@
 """Picture audits: what ``hyperframes check`` cannot see. Auto runs them before the preview.
 
-  demofoundry audit <episode> [--only still,gaps,overlap,framing,cues] [--step 0.5] [--max-hold 1.5] [--min-gap 1.0]
+  demofoundry audit <episode> [--only still,gaps,overlap,framing,flash,cues] [--step 0.5] [--max-hold 1.5] [--min-gap 1.0]
 
   still    the picture barely changes for longer than --max-hold, from real frames
   gaps     narration plays while no animation runs, from the real timelines
   overlap  elements cover each other on screen, from projected bounding boxes
   framing  a shot's subject is too small on screen to read, or sits off centre (needs ``subjects``)
-  cues     a cue listed in SCRIPT.md has no picture event on its word (gen.py's W.event)
+  flash    something shows, vanishes and then enters, from real frames around each entrance
+  cues     a cue listed in SCRIPT.md has no picture event on its word (gen.py's w.event)
 
 A full run records the result in ``episode.json`` against the generated files, so
 regenerating asks for a new audit. A failure stops the episode; ``--only`` records nothing.
@@ -47,7 +48,7 @@ import numpy as np
 from . import episode, gate, io, plan, serve, which
 from .render import hf_command
 
-KINDS = ('still', 'gaps', 'overlap', 'framing', 'cues')
+KINDS = ('still', 'gaps', 'overlap', 'framing', 'flash', 'cues')
 RULES = 'audit-rules.json'
 PX_DELTA = 10                # a pixel counts as changed above this
 STILL_PCT = 0.6              # % of pixels changed; a cursor moving alone is about 0.5
@@ -303,7 +304,7 @@ def run_cues(ep):
     p = Path(ep) / '_build/cues.json'
     events = json.loads(p.read_text(encoding='utf-8')) if p.is_file() else []
     if wanted and not events:
-        sys.exit('✗ no _build/cues.json: hang picture events on words with W.event(...) and call W.write_timeline(ROOT) in gen.py')
+        sys.exit('✗ no _build/cues.json: hang picture events on words with w.event(...) and call w.write_timeline(ROOT) in gen.py')
     found = missing_cues(wanted, events)
     print(f'cues: {len(wanted) - len(found)} of {len(wanted)} cues land on their word')
     for line in found:
@@ -316,6 +317,31 @@ def run_overlap(result, step):
     print(f'overlap: {len(found)} span(s)')
     for s in found:
         print(f'  {s["t0"]:7.2f}–{s["t1"]:7.2f}  {s["pair"]} ({s["max"]}px²)')
+    return found
+
+
+def blinks(before, after, box, canvas, share=0.2):
+    """Whether what sat in ``box`` (px on the canvas) is gone from one greyscale frame to the next: an element under
+    a cover has the same numbers in the DOM, but nothing on screen changes."""
+    h, w = before.shape
+    x0, y0, x1, y1 = (int(round(v * s)) for v, s in zip(box, (w / canvas[0], h / canvas[1]) * 2))
+    a, b = before[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1)], after[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1)]
+    return bool(a.size) and (np.abs(a.astype(np.int16) - b) > PX_DELTA).mean() >= share
+
+
+def run_flash(ep, info, result):
+    found = []
+    if result.get('entries'):
+        work = Path(ep) / '_build/runtime-state/audit/flash'
+        shutil.rmtree(work, ignore_errors=True)
+        work.mkdir(parents=True)
+        pairs = {e['t']: (round(e['t'] - .02, 3), round(e['t'] + .001, 3)) for e in result['entries']}
+        times = sorted({t for p in pairs.values() for t in p})
+        frames = dict(zip(times, frames_at(ep, times, work)))
+        found = [e for e in result['entries'] if blinks(*(frames[t] for t in pairs[e['t']]), e['box'], info['canvas'])]
+    print(f'flash: {len(found)} element(s) that show before they enter')
+    for e in found:
+        print(f'  {e["t"]:7.2f}  #{e["id"]} is on screen, vanishes, then fades in: hide it before its parent shows (Timeline.enter covers its first entrance only)')
     return found
 
 
@@ -349,7 +375,7 @@ def main(argv=None):
     found = {}
     if 'still' in kinds:
         found['still'] = run_still(ep, info, a, rules)
-    if {'gaps', 'overlap', 'framing'} & set(kinds):
+    if {'gaps', 'overlap', 'framing', 'flash'} & set(kinds):
         job = {**rules, 'subjects': rules.get('subjects', []) if 'framing' in kinds else []}
         result = probe(ep, info, job, a.step, categories if 'overlap' in kinds else {})
         if 'gaps' in kinds:
@@ -358,6 +384,8 @@ def main(argv=None):
             found['overlap'] = run_overlap(result, a.step)
         if 'framing' in kinds:
             found['framing'] = run_framing(result, rules, a.step)
+        if 'flash' in kinds:
+            found['flash'] = run_flash(ep, info, result)
     if 'cues' in kinds:
         found['cues'] = run_cues(ep)
     bad = {k: v for k, v in found.items() if v}

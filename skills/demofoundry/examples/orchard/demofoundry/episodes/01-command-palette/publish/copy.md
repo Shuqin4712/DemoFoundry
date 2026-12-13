@@ -14,7 +14,7 @@ Dragging a card across a full sprint board means finding it, grabbing it and aim
 
 ## Chapters
 
-Left out: the film is 33 seconds, too short for three chapters of 10 seconds each.
+Left out: the film is 32 seconds, too short for three chapters of 10 seconds each.
 
 ## Tags
 

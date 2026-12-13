@@ -4,7 +4,7 @@
 
 Everything the film shows is rebuilt as components, so it stays programmable: states the recording never reached, a product change regenerated instead of recaptured. Screenshots are evidence, never the picture.
 
-One kind of content is the exception in how it is rebuilt, not in being rebuilt: what a canvas product draws (shapes, strokes, diagrams, maps). Never imitate the product's renderer by hand; a redrawn hand-drawn stroke or a guessed arrowhead is where a film stops looking like the product. Take the product's own vector export for each state ("Copy as SVG", export to SVG) and put that SVG in the component; animate between states (reveal, crossfade, mask, moving whole elements) rather than drawing in its style. The SVG is still code: elements can be moved, recoloured and revealed.
+One kind of content is the exception in how it is rebuilt, not in being rebuilt: what a canvas product draws (shapes, strokes, diagrams, maps). Never imitate the product's renderer by hand; a redrawn hand-drawn stroke or a guessed arrowhead is where a film stops looking like the product. Take the product's own vector export for each state ("Copy as SVG", export to SVG) and put that SVG in the component; animate between states (reveal, crossfade, mask, moving whole elements) rather than drawing in its style. The SVG is still code: elements can be moved, recoloured and revealed. Give each element its own `<g id>`, and replace its colours with the tokens' variables, so a theme flip reaches the drawing too; take the dark values from a dark export, never by inverting.
 
 A rebuilt part is done only when `df compare` shows it beside the product in the same state and nobody can tell them apart at film size.
 
@@ -31,7 +31,7 @@ Keep the values. Put the CSS under one scope with `df kit scope <in.css> kit/css
 - Beside each constant give the value and source. Mark measurements from a recording "approximate", and deliberate changes "deliberate, not measured".
 - Colours live in `kit/tokens.json`; note their sample source in the library's evidence. Merge colours of one meaning within 3/255.
 - Strip `left`, `top`, `width`, `height` and `opacity: 0` when lifting styles from a scene.
-- Fonts: confirm the component really uses the product font. Redistributable fonts go in `theme/fonts/`; otherwise gitignore them and say how to get them.
+- Fonts: confirm the component really uses the product font. Put `@font-face` and the base type every library shares in `theme/tokens.css`, which each proof page loads first; link it in the series too. Redistributable fonts go in `theme/fonts/`; otherwise gitignore them and say how to get them.
 
 - Icons: use the product's own SVG when you have source or Figma. From a recording alone, crop each icon from a sharp frame into `kit/icons/` and say so in the evidence. Never draw a stand-in glyph and call it rebuilt.
 

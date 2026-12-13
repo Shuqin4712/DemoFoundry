@@ -11,6 +11,7 @@ All notable changes to DemoFoundry are listed here. The format follows [Keep a C
 - `light`: the place a product's films happen in, its light, and changes of world that open from the key or click that caused them.
 - `Rig.glide`: camera moves along a smooth zoom-and-pan route at constant perceived speed. `lens.frame(keep=...)` moves in on a shot's subject instead of failing when a redesign makes it too big. `lens.held`, `lens.fold`, `lens.place` and `lens.top_at` stage interface above a change of world.
 - `Timeline.enter`: an entrance that cannot flash before its turn.
+- `df audit` reports `flash`: something that shows, vanishes and then enters, found on real frames. `df compare` can `crop` a reference for a close shot.
 
 ### Changed
 
@@ -19,6 +20,10 @@ All notable changes to DemoFoundry are listed here. The format follows [Keep a C
 
 ### Fixed
 
+- Skill text brought in line with the engine: adding a second format keeps the main one as the default, Figma colours go into `kit/tokens.json`, and the camera example frames flat interface.
+- A `keep` shot shows the rest of its subject instead of the empty space beside it.
+- Generated files are the same on Windows and macOS: a coordinate that rounds to zero is never written `-0.0`.
+- The engine README lists every module and all three optional extras.
 - `df serve` on a taken port prints one line naming the port instead of a traceback. On Windows it now claims the port exclusively, so a second serve no longer shares a port with the first one.
 
 ## [0.1.0] - 2026-11-28

@@ -1,7 +1,8 @@
 /* Read an episode's compositions in headless Chrome for `demofoundry audit`.
  *
- * Takes a JSON job on stdin, prints {motion: [[t0, t1], …], hits: [{t, a, b, area}, …], subjects: [{t, ids, size, off}, …]}
- * in episode time.
+ * Takes a JSON job on stdin, prints {motion: [[t0, t1], …], hits: [{t, a, b, area}, …], subjects: [{t, ids, size, off}, …],
+ * entries: [{t, id, box}, …]} in episode time. ``entries`` are elements that fade in from nothing although they can
+ * already be seen just before: candidates for a flash, confirmed by the audit on real frames.
  * Needs PUPPETEER_MODULE and CHROME_BIN. Each composition mounts on its own page and is seeked by its
  * own timeline: bounding boxes are what is projected on screen, tween spans are what GSAP really runs.
  */
@@ -33,7 +34,7 @@ function collide(boxes, t) {
 }
 
 const browser = await puppeteer.launch({executablePath: process.env.CHROME_BIN, headless: true, args: ['--no-sandbox']});
-const motion = [], hits = [], subjects = [];
+const motion = [], hits = [], subjects = [], entries = [];
 for (const scene of job.scenes) {
   const page = await browser.newPage();
   await page.setViewport({width: W, height: H});
@@ -57,7 +58,15 @@ for (const scene of job.scenes) {
     console.error(`${scene.src}: stylesheet did not load: ${broken.join(', ')}`);
     process.exit(3);
   }
-  await page.addScriptTag({url: job.gsap});
+  for (let left = 3; ; left--) {                // GSAP comes from a CDN: ride out a dropped connection, then say so
+    const failed = await page.addScriptTag({url: job.gsap}).then(() => null, e => e);
+    if (!failed) break;
+    if (left === 1) {
+      console.error(`could not load ${job.gsap}: is this machine online?`);
+      process.exit(3);
+    }
+    await new Promise(done => setTimeout(done, 2000));
+  }
   const {duration, spans} = await page.evaluate(id => {
     window.__timelines = {};
     const frag = document.querySelector('template').content.cloneNode(true);
@@ -68,11 +77,14 @@ for (const scene of job.scenes) {
     for (const m of document.querySelectorAll('video,audio')) { m.removeAttribute('src'); m.load?.(); }
     scripts.forEach(s => new Function(s.textContent)());
     const tl = window.__timelines[id], spans = [];
+    window.__entries = [];
     const walk = (parent, base) => {
       for (const c of parent.getChildren(false, true, true)) {
         const start = base + c.startTime();
-        if (c.getChildren) walk(c, start);
-        else spans.push([start, start + c.totalDuration()]);
+        if (c.getChildren) { walk(c, start); continue; }
+        spans.push([start, start + c.totalDuration()]);
+        const from = c.vars.startAt;                              // gsap.fromTo
+        if (from && (from.autoAlpha === 0 || from.opacity === 0)) window.__entries.push([start, c.targets().filter(n => n.id)]);
       }
     };
     walk(tl, 0);
@@ -84,6 +96,29 @@ for (const scene of job.scenes) {
   }, scene.id);
   for (const [a, b] of spans) motion.push([scene.start + a, scene.start + Math.max(b, a + .3)]);
   await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map(i => i.complete || new Promise(r => { i.onload = i.onerror = r; }))]));
+  const flashes = await page.evaluate(({id, W, H}) => {
+    const tl = window.__timelines[id], out = [];
+    const shown = el => {
+      let o = 1;
+      for (let n = el; n instanceof Element; n = n.parentElement) {
+        const s = getComputedStyle(n);
+        if (s.display === 'none' || s.visibility === 'hidden') return 0;
+        o *= Number(s.opacity);
+      }
+      return o;
+    };
+    for (const [t, els] of window.__entries) {
+      if (t < .05) continue;
+      tl.seek(t - .02, false);
+      for (const el of els) {
+        const r = el.getBoundingClientRect();
+        const box = [Math.max(0, r.left), Math.max(0, r.top), Math.min(W, r.right), Math.min(H, r.bottom)];
+        if (shown(el) > .2 && box[2] - box[0] > 8 && box[3] - box[1] > 8) out.push({t, id: el.id, box});
+      }
+    }
+    return out;
+  }, {id: scene.id, W, H});
+  entries.push(...flashes.map(f => ({...f, t: Math.round((scene.start + f.t) * 1000) / 1000})));
   const measure = Object.keys(rules.categories).length || (rules.subjects || []).length;
   if (measure) for (let i = 0; i * step <= duration + 1e-6; i++) {
     const local = i * step, t = scene.start + local;
@@ -131,4 +166,4 @@ for (const scene of job.scenes) {
   await page.close();
 }
 await browser.close();
-console.log(JSON.stringify({motion, hits, subjects}));
+console.log(JSON.stringify({motion, hits, subjects, entries}));

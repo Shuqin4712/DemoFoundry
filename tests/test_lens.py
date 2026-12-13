@@ -11,7 +11,7 @@ ROOT = os.path.dirname(HERE)
 ENGINE = os.path.join(ROOT, 'skills', 'demofoundry', 'engine')
 sys.path.insert(0, ENGINE)
 
-from demofoundry import hf, lens  # noqa: E402
+from demofoundry import glide, hf, lens  # noqa: E402
 
 
 class Projection(unittest.TestCase):
@@ -77,6 +77,13 @@ class RigRules(unittest.TestCase):
         self.rig.move(1.0, 1.0, lens.Shot(100, 0, 2.0))
         with self.assertRaises(ValueError):
             self.rig.move(1.5, 1.0, lens.Shot(0, 0, 1.0))
+
+    def test_no_negative_zero_on_the_page(self):
+        # the sign of a rounding residue differs between platforms; the generated files must not
+        self.assertEqual([str(glide.num(v)) for v in (-0.0, -1e-9, 0.0, 0, -0.0015)], ['0.0', '0.0', '0.0', '0', '-0.002'])
+        self.rig.start = lens.Shot(0.0, 1e-9, 1.0)
+        self.rig.glide(0.0, lens.Shot(400.0, 300.0, 1.5))
+        self.assertNotRegex('\n'.join(self.tl.T), r'-0\.0\b')
 
     def test_drift_pushes_in_on_the_same_shot(self):
         self.rig.move(0.0, 1.0, lens.Shot(10, 20, 1.5))

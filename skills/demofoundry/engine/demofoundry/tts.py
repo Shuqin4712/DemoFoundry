@@ -1,4 +1,4 @@
-"""Narration providers. HeyGen uses the signed-in free allowance; Kokoro is free and local; ElevenLabs uses the caller's key.
+"""Narration providers. Kokoro is free and local; ElevenLabs uses the caller's key; HeyGen needs a paid HyperFrames plan or an API key.
 
 Models are downloaded explicitly with `tts setup`, never shipped with a skill.
 Whole paragraphs are synthesized continuously, then passed to the existing voice pipeline.

@@ -17,7 +17,7 @@ Also export each state as PNG @2x into `evidence/<lib>/figma/`. Overlay and diff
 | Figma | CSS | Note |
 | --- | --- | --- |
 | Frame size, 1x | Logical px | Keep the value |
-| Fill, colour style | `tokens.css` variable | Name the style as source |
+| Fill, colour style | A colour in `kit/tokens.json`, used as `var(--<prefix>-<name>)` | Name the style as source in the evidence |
 | Stroke inside | `outline: W solid C; outline-offset: -W` | |
 | Stroke centre | `outline-offset: -W/2` | |
 | Stroke outside | `outline-offset: 0` | Can cover adjacent elements |

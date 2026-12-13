@@ -1,0 +1,5 @@
+/* {{PRODUCT}}: what every library shares, loaded by each proof page before its own CSS: the product's
+   @font-face rules (files in fonts/) and base type. Colours, fonts, sizes and words are in kit/tokens.json. */
+:root {
+  --{{PREFIX}}-u: 1;
+}

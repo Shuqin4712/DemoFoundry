@@ -13,9 +13,9 @@ import math
 import os
 
 from demofoundry import tokens
+from demofoundry.num import R3
 
 T = tokens.load(os.path.dirname(os.path.abspath(__file__)))
-R3 = lambda v: round(v, 3)
 _s = T.size
 
 # ───────────────────────── geometry (window-relative) ─────────────────────────
@@ -94,6 +94,11 @@ def col_rect(cols, ci, extra=0):
     return (col_x(ci), BOARD_Y, COL_W, col_h(cols[ci].cards, extra))
 
 
+def cols_top(a, b, h=470):
+    """The top of columns ``a`` to ``b``: what a shot of the board frames, since columns run long."""
+    return (col_x(a), BOARD_Y, col_x(b) + COL_W - col_x(a), h)
+
+
 def colhead_rect(ci): return (col_x(ci), BOARD_Y, COL_W, COLHEAD_H)
 
 
@@ -140,7 +145,7 @@ def _checklist():
                    + f'<rect x="100" y="{y - 3.5}" width="{w}" height="7" rx="3.5" fill="{_c("art_deep")}" opacity="{.22 if on else .5}"/>'
                    for y, w, on in ((36, 62, 1), (58, 48, 1), (80, 56, 0)))
     return _cover(f'<circle cx="214" cy="18" r="46" fill="{_c("art_sun")}"/><path d="M-6 104C30 60 70 92 110 78S200 60 250 92V110H-6z" fill="{_c("art_fruit")}" opacity=".85"/>'
-                  f'<rect x="62" y="14" width="118" height="100" rx="12" fill="{_c("art_paper")}"/>{rows}', '#fbd9a4')
+                  f'<rect x="62" y="14" width="118" height="100" rx="12" fill="{_c("art_paper")}"/>{rows}', _c('art_peach'))
 
 
 def _report():
@@ -150,14 +155,14 @@ def _report():
 
 
 def _night():
-    return _cover(f'<circle cx="178" cy="40" r="25" fill="{_c("art_sun")}"/><circle cx="168" cy="33" r="22" fill="#24406e"/><rect x="36" y="30" width="96" height="62" rx="9" fill="#34568f"/>'
-                  f'<path d="M72 48v26l23-13z" fill="{_c("art_paper")}"/><path d="M0 104c40-22 80-18 120-8s90 2 122-14v30H0z" fill="#182c50"/>', '#24406e')
+    return _cover(f'<circle cx="178" cy="40" r="25" fill="{_c("art_sun")}"/><circle cx="168" cy="33" r="22" fill="{_c("art_sky")}"/><rect x="36" y="30" width="96" height="62" rx="9" fill="{_c("art_window")}"/>'
+                  f'<path d="M72 48v26l23-13z" fill="{_c("art_paper")}"/><path d="M0 104c40-22 80-18 120-8s90 2 122-14v30H0z" fill="{_c("art_hill")}"/>', _c('art_sky'))
 
 
 def _index():
     rings = ''.join(f'<circle cx="104" cy="50" r="{r}" fill="none" stroke="{_c("art_deep")}" stroke-width="3" opacity="{o}"/>' for r, o in ((84, .12), (62, .2), (42, .32)))
     return _cover(f'{rings}<circle cx="104" cy="50" r="23" fill="{_c("art_paper")}" stroke="{_c("art_deep")}" stroke-width="5"/><path d="M121 67l26 24" stroke="{_c("art_deep")}" stroke-width="8" stroke-linecap="round"/>'
-                  f'<circle cx="104" cy="50" r="8" fill="{_c("art_fruit")}"/><circle cx="198" cy="24" r="6" fill="{_c("art_leaf")}"/><circle cx="30" cy="80" r="8" fill="{_c("art_sun")}"/>', '#bfe0c2')
+                  f'<circle cx="104" cy="50" r="8" fill="{_c("art_fruit")}"/><circle cx="198" cy="24" r="6" fill="{_c("art_leaf")}"/><circle cx="30" cy="80" r="8" fill="{_c("art_sun")}"/>', _c('art_mint'))
 
 
 COVERS = {'checklist': _checklist, 'report': _report, 'night': _night, 'index': _index}

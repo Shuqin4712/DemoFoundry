@@ -10,8 +10,7 @@ Later sources (captions, music beats) can add cues without touching the
 generators that read them.
 """
 from . import io
-
-R3 = lambda v: round(v, 3)
+from .num import R3
 
 
 def word_time(words, word, offset=0.0, n=1):

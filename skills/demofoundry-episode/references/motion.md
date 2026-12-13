@@ -25,8 +25,8 @@ Read upstream `hyperframes/references/motion.md` for motion craft in general: ea
 When asked for a more premium feel, these were accepted:
 
 - the showcase output flies into its canvas node (FLIP), bridging the opening into the tutorial
-- light dots flow along wires into the target while it generates (`scene.pulses`)
-- a soft glow in the result's dominant colour behind the node as the result lands (`scene.halo`, `scene.dominant_rgb`)
+- light dots flow along wires into the target while it generates (a short dash travelling along each wire's path)
+- a soft glow in the result's dominant colour behind the node as the result lands
 - very slow background light and fixed-seed film grain, at low strength
 
 These were rejected: a tilted 2.5D platform under operation segments, side-rotating results, glass highlights on cards, and a WebGL denoise reveal. Big moves go to a few highlight moments only.

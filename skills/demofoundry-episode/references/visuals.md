@@ -43,7 +43,7 @@ Give that object something to look at. A board of grey text rows is dull at any 
 
 Because the interface is parts, it can be taken apart. `F.isolate(tl, t, (1, 2))` sends the window away and leaves two columns on the wall; `lens.held(...)` draws a palette above the dark world at the size a shot would give it. Prefer this to cropping into a full window: a crop cuts sentences in half at both edges. When the neighbours must stay, step them back with `F.spotlight`.
 
-Video facts the engine checks when it writes the look (`look.lint`, printed by `df gen`): a light that adds fewer than 8 brightness levels over the ground disappears or bands after compression (raise it to an atmosphere of 15–25 % or drop it); a gradient ground needs a little grain. The ground is always radial: a full-screen linear gradient on a dark ground bands in H.264.
+Video facts the engine checks when it draws the worlds (`light.lint`, printed by `df gen`): a light that adds fewer than 8 brightness levels over the ground disappears or bands after compression (raise it to an atmosphere of 15–25 % or drop it); a gradient ground needs a little grain. The ground is always radial: a full-screen linear gradient on a dark ground bands in H.264.
 
 | Competes with the product | Serves it |
 | --- | --- |
@@ -76,7 +76,7 @@ Choose eases by what the motion does: `polish.ROLE['enter']` for arrivals (long 
 - A thing the film moves on its own (a card that flies, a sheet that slides) is drawn outside the window as its own layer, at the same world position, and left out of the window (`skip=`).
 - Something that enters uses `tl.enter(sel, from, to, t)`, never a bare `fromto` from `autoAlpha: 0`: that leaves it visible until its turn, so it flashes in place, vanishes, then enters. That covers its first entrance. If it left because its parent was hidden, set it to `autoAlpha: 0` before the parent shows again. `df audit` finds both.
 - A panel that opens over a change of world is solid within 0.1 s. A half-clear panel over two worlds is mud.
-- Keys pressed on a keyboard show as key caps (`look.keys`); a pointer action uses the cursor (`stage.Cursor(tl, rig)`), which resolves world points through the rig. The cursor needs its element in the screen layer (`stage.cursor_svg(S.theme)` in `OVER`) and its style (`stage.cursor_css(S.theme)`): without them it moves invisibly.
+- Keys pressed on a keyboard show as key caps (`look.keys`); a pointer action uses the cursor (`stage.Cursor(tl, rig)`), which resolves world points through the rig. The cursor needs its element in the screen layer (`stage.cursor_svg(fill, stroke)` in `OVER`, two tokens that contrast) and its style (`stage.cursor_css()`): without them it moves invisibly. Keep both in the series, as Orchard does.
 - No `onUpdate`, timers or `Math.random`. A derived motion is a real tween, or seeking breaks.
 - HyperFrames layout checks read masked or deliberately covered elements as faults. Mark the layer that covers on purpose (`data-layout-allow-overlap`, `data-layout-allow-occlusion`); never hide a real overlap that way. Text deliberately shaded behind an overlay still fails contrast: say so in the report rather than brightening the backdrop.
 
@@ -88,7 +88,7 @@ HyperFrames can blur fast motion (`data-motion-blur="on"` on a composition's roo
 
 Make one format: the first in `demofoundry.json` (16:9 unless the user said otherwise). Another format is a deliverable of its own: make it only when the user asks for it.
 
-When they do, list both in `formats`, the main one first because the first is the default: `"formats": {"wide": [1920, 1080], "vertical": [1080, 1920]}` (it replaces `canvas`). Give the series a layout for it: headline position, toast, framing areas, and captions if it will be watched without sound. `df gen <ep> --format vertical` writes `<ep>/formats/vertical/`, its own HyperFrames project; `df render <ep> --format vertical` renders it. Never branch the story by format:
+When they do, list both in `formats`, the main one first because the first is the default: `"formats": {"wide": [1920, 1080], "vertical": [1080, 1920]}`. Give the series a layout for it: headline position, toast, framing areas, and captions if it will be watched without sound. `df gen <ep> --format vertical` writes `<ep>/formats/vertical/`, its own HyperFrames project; `df render <ep> --format vertical` renders it. Never branch the story by format:
 
 - Give shots several subjects with `lens.fit([...])`, most context first. A narrow frame then shows less UI, never smaller text.
 - Areas are fractions of the canvas (`lens.area`) or come from the series (`F.above_toast`), never pixel rects.

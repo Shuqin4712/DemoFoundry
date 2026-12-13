@@ -1,7 +1,6 @@
 """File helpers. Text is always UTF-8 with LF line endings, on every platform."""
 import json
 import os
-import wave
 
 
 def path(root, rel):
@@ -32,8 +31,3 @@ def load_json(root, rel):
 def load_words(root, rel):
     w = load_json(root, rel)
     return w['words'] if isinstance(w, dict) else w
-
-
-def wav_duration(root, rel):
-    with wave.open(path(root, rel)) as f:
-        return round(f.getnframes() / f.getframerate(), 3)

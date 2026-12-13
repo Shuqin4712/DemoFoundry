@@ -12,7 +12,7 @@ camera pulls back to find it on a full board, everything that happens, happens t
 THE CAMERA. Interface is seen flat and large, never tilted. Moves are `rig.glide`. What a beat is
 about is kept (`isolate`) and the rest of the window leaves, so no shot shows half a sentence.
 """
-from demofoundry import hf, io, lens, light, look, polish
+from demofoundry import hf, io, lens, light, look, polish, stage
 
 import importlib.util, os
 _spec = importlib.util.spec_from_file_location('orchard_ui', os.path.join(os.path.dirname(__file__), 'ui.py'))
@@ -20,8 +20,7 @@ ui = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(ui)
 T = ui.T
 
 # LOOK: every colour is a token; type DM Sans, headline 104 px / 750 / -0.045 em, name 236 px / 800 / -0.06 em, tagline 62 px / 550
-LOOK = look.Look(base=T.color('day_base'), lift=T.color('day_lift'), ink=T.color('stage_ink'), glows=[], grain=.045, vignette=0,
-                 key=('#fffdf6', '#efe9d6', '#14231b'))
+LOOK = look.Look(ink=T.color('stage_ink'), font=T.font('ui'), grain=.045, key=(T.color('key_top'), T.color('key_side'), T.color('stage_ink')))
 DAY = light.World(lift=T.color('day_lift'), base=T.color('day_base'), centre=(40, 30), ink=T.color('stage_ink'),
                   lights=[(20, 4, 980, T.rgb('day_sun'), .85)],
                   pattern=light.leaves(T.color('day_leaf'), seed=11, blur=12), pattern_alpha=.34)
@@ -29,6 +28,7 @@ FOCUS = light.World(lift=T.color('focus_lift'), base=T.color('focus_base'), cent
                     lights=[(50, 112, 900, T.rgb('focus_glow'), .34), (84, -6, 700, T.rgb('day_sun'), .16)],
                     pattern=light.leaves(T.color('focus_leaf'), seed=23, blur=16), pattern_alpha=.62)
 TAGLINE = 'Plan at the speed of thought.'
+CURSOR = stage.cursor_svg(T.color('inverse'), T.color('on_inverse'))          # dark with a pale edge, and the other way round when the product is dark
 NARRATION_GAIN_DB = 6.5          # Kokoro reads at about -25 LUFS; lifted (then limited at -1 dBTP) the film lands near -16
 END_HOLD = 1.9                   # after the last word
 
@@ -92,6 +92,12 @@ class Series:
         look.title_out(tl, 'open-t', n_words, out_at)
         rig.glide(pull_at, self.wide, d=1.3)                               # reason: the card is one of many
         return look.title('open-t', headline, 104, size=104, weight=750, track=-.045, accent=accent)
+
+    def cursor(self, tl, rig):
+        """The pointer; its element is ``CURSOR``, in the screen layer."""
+        cur = stage.Cursor(tl, rig, size=T.size('cursor'))
+        cur.init_state()
+        return cur
 
     # ── keeping only what a beat is about ──
     def isolate(self, tl, t, cols, d=.45):
@@ -163,7 +169,7 @@ class Series:
         close = light.ground([('close', FOCUS)], waiting=True, z=19)          # above the interface, under the name
         css = f'''
       #root{{position:absolute;inset:0;width:{studio.canvas[0]}px;height:{studio.canvas[1]}px;overflow:hidden;--acc:{T.color("stage_accent")}}}
-{rig.css()}{look.css(LOOK)}{light.css()}{style}'''
+{rig.css()}{look.css(LOOK)}{light.css()}{style}{stage.cursor_css(T.size("cursor"))}'''
         init_js, tl_js = tl.script()
         body = rig.html(world, back=back, front=focus + close + over + look.finish())
         script = f'''{init_js}
@@ -174,6 +180,6 @@ class Series:
                                      style=css, script=script, links=[f'{kit}/css/tokens.css', f'{kit}/css/orchard.css'], canvas=studio.canvas))
         io.write(root, 'index.html', hf.index_html(
             slug, total, [('scene-story', 'story', 'compositions/frames/01-story.html', 0, total)],
-            clips, 'voice/final/clips', studio.theme, vo_bus=studio.mix['vo_bus'], bgm=None, canvas=studio.canvas,
+            clips, 'voice/final/clips', T.color('day_base'), vo_bus=studio.mix['vo_bus'], bgm=None, canvas=studio.canvas,
             vo_chain=hf.gain_limiter(NARRATION_GAIN_DB),
             extra_audio=sound.write(root) if sound else ()))

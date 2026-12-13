@@ -63,7 +63,7 @@ jobs:
             echo "::endgroup::"
           done
 
-      - name: Unit tests, Jot and Orchard byte regression, Jot hyperframes check
+      - name: Unit tests, Orchard byte regression, browser audit
         env:
           DF_HF_CHECK: "1"
         run: uv run --locked --project ${{ env.ENGINE }} python -m unittest discover -s tests -v

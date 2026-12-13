@@ -10,11 +10,11 @@ A rebuilt part is done only when `df compare` shows it beside the product in the
 
 ## Tokens: one place a redesign changes
 
-`kit/tokens.json` holds the product's colours, sizes and words. Fill it first, from evidence: the product's own design tokens, Figma variables, or values measured for QC. Everything else reads it:
+`kit/tokens.json` holds the product's colours, fonts, sizes and words, and the colours of the place its films happen in. Fill it first, from evidence: the product's own design tokens, Figma variables, or values measured for QC. Everything else reads it:
 
-- CSS: `var(--<prefix>-accent)`, `var(--<prefix>-col-w)`. `df gen` writes `tokens.css` from the file. No literal colour or repeated size in the kit's CSS.
+- CSS: `var(--<prefix>-accent)`, `var(--<prefix>-font-ui)`, `var(--<prefix>-col-w)`. `df gen` writes `tokens.css` from the file. No literal colour or repeated size in the kit's CSS.
 - `ui.py` and geometry: `T = tokens.load(<kit folder>)`, `T.size('col_w')`, `T.text('review')`. Derive boxes from sizes; never type a number the CSS also has.
-- Episodes: `T.color('accent')`, `T.rgba('accent', .4)`, `T.text('review')`.
+- The series and the episodes: `T.color('accent')`, `T.rgba('accent', .4)`, `T.font('ui')`, `T.text('review')`. The cursor, key caps, worlds and cover read tokens too.
 
 Then a redesign is an edit to that file, and `df regen` redraws the series and says which shots and which narration need a look. To see a redesign before it ships, put only what changes in `kit/variants/<name>.json` and run `df regen --variant <name>`: the published films stay as they are. Test every kit this way once, with a dark or light flip and a 15 % wider main component. What breaks was written twice.
 
@@ -31,7 +31,7 @@ Keep the values. Put the CSS under one scope with `df kit scope <in.css> kit/css
 - Beside each constant give the value and source. Mark measurements from a recording "approximate", and deliberate changes "deliberate, not measured".
 - Colours live in `kit/tokens.json`; note their sample source in the library's evidence. Merge colours of one meaning within 3/255.
 - Strip `left`, `top`, `width`, `height` and `opacity: 0` when lifting styles from a scene.
-- Fonts: confirm the component really uses the product font. Put `@font-face` and the base type every library shares in `theme/tokens.css`, which each proof page loads first; link it in the series too. Redistributable fonts go in `theme/fonts/`; otherwise gitignore them and say how to get them.
+- Fonts: confirm the component really uses the product font. Put `@font-face` and the base type every library shares in `theme/base.css`, which each proof page loads first; link it in the series too. Redistributable fonts go in `theme/fonts/`; otherwise gitignore them and say how to get them.
 
 - Icons: use the product's own SVG when you have source or Figma. From a recording alone, crop each icon from a sharp frame into `kit/icons/` and say so in the evidence. Never draw a stand-in glyph and call it rebuilt.
 

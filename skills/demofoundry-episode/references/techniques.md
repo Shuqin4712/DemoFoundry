@@ -26,20 +26,20 @@ Then open `http://127.0.0.1:8777/motion.html`.
 | --- | --- | --- | --- |
 | ⑧ | Punch and sweep | from a detail, push in about 2.6× within 0.5 s, sweep across at peak speed, ease back wide, hold, pull back. Push with translateZ, not scale. The canvas stays still. | one shot that walks a whole workflow |
 | ⑨ | Canvas to surface | lock the camera, dim the canvas to 0.62 over 0.35 s, outputs fly with ⑦ (1.0 s each, 0.06 s apart), the surface fades in behind them 0.3 s later (scale 0.97 → 1), the first landing shows the main image | outputs flying into where they are used: a product page, a timeline |
-| ⑩ | Half-push close | the camera pulls the canvas into the left half while a layout pushes in from the right, on the same power3.inOut, 0.9 s (`scene.half_push`) | closing on "one input, several uses" |
-| ⑪ | Keyword spotlight | lit group at 1, others at 0.22, 0.35 s power2.out, 0.12 s before the word; light everything for 0.6 s at the end (`scene.spotlight`) | a static wide shot with nothing happening; no camera move |
+| ⑩ | Half-push close | the camera pulls the canvas into the left half while a layout pushes in from the right, on the same power3.inOut, 0.9 s | closing on "one input, several uses" |
+| ⑪ | Keyword spotlight | lit group at 1, others at 0.22, 0.35 s power2.out, 0.12 s before the word; light everything for 0.6 s at the end (a series method, like Orchard's `F.spotlight`) | a static wide shot with nothing happening; no camera move |
 
 ## Teaching marks
 
-These marks are already in the engine:
+Quiet marks that explain. They are ours, not product UI: thin, and never in the product's own colours.
 
-| Mark | Helper | Use for |
+| Mark | How | Use for |
 | --- | --- | --- |
-| Dashed outline drawn on, with a pulse | `scene.Marks.box`, `fx.ellipse_pts` + `fx.draw` | "this is the part": an error, a face, a detail |
-| Dim cover | `scene.dim`, or a cover layer at about 0.62 | "this one is wrong" or "not this one" |
-| Wipe reveal with a glowing edge | `fx.wipe`, `scene.reveal` | a result appearing; before → after on one frame |
+| Dashed outline drawn on, with a pulse | `fx.ellipse_pts` + `fx.draw`; about 2 px on screen at any zoom | "this is the part": an error, a face, a detail |
+| Dim cover | a cover layer at about 0.62 | "this one is wrong" or "not this one" |
+| Wipe reveal with a glowing edge | `fx.wipe` | a result appearing; before → after on one frame |
 | Light per word | opacity per part, 0.2 s | front / side / back, nine cells, prompt lines |
 | Keycap | screen-layer label | a key press the recording cannot show |
-| Step label | `scene.teach_labels` + `scene.teach_css` | sections of a long film, top left |
+| Step label | screen-layer text, words entering as ⑥ | sections of a long film, top left |
 | Same-crop comparison | two equal crops, played in sync | upscale and edit results; no sharpening or grading |
 | Output enlarged at the centre | the canvas dims, then the output returns to its node | real product video or sound that must be seen or heard |

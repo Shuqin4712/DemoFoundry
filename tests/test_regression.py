@@ -2,16 +2,10 @@
 
   uv run --locked --project skills/demofoundry/engine python -m unittest discover -s tests -v
 
-Regression: the fixture episode (tests/fixtures/jot) is regenerated in a temp copy and its output
-compared byte for byte with the committed files. An intended change shows up as a diff: regenerate
-the fixture, review the diff, commit it with the engine change.
-
-Set DF_HF_CHECK=1 to also run ``hyperframes check`` on the regenerated episode (needs Node and network).
+Regression: both Orchard episodes are regenerated in a temp copy and compared byte for byte with the
+committed files. An intended change shows up as a diff: regenerate, review the diff, commit it with the change.
 """
-import dataclasses
-import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -23,12 +17,10 @@ REPO = os.path.dirname(HERE)
 ENGINE = os.path.join(REPO, 'skills', 'demofoundry', 'engine')
 sys.path.insert(0, ENGINE)
 
-from demofoundry import cues, fx, hf, scene, stage, studio, theme, voice  # noqa: E402
+from demofoundry import cues, fx, hf, lens, stage, voice  # noqa: E402
 
-FIXTURE = os.path.join(HERE, 'fixtures', 'jot')
-EPISODE = os.path.join('demofoundry', 'episodes', '01-quick-note')
-GENERATED = ['index.html', 'compositions/frames/01-story.html', 'compositions/frames/02-end-card.html']
-HF_VERSION = 'latest'
+EPISODES = os.path.join(REPO, 'skills', 'demofoundry', 'examples', 'orchard', 'demofoundry', 'episodes')
+GENERATED = ('index.html', 'compositions/frames/01-story.html')
 
 
 def read_bytes(p):
@@ -36,71 +28,42 @@ def read_bytes(p):
         return f.read()
 
 
-class FixtureRegression(unittest.TestCase):
+class OrchardRegression(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.mkdtemp(prefix='df-regress-')
-        shutil.copytree(FIXTURE, os.path.join(cls.tmp, 'jot'))
-        cls.ep = os.path.join(cls.tmp, 'jot', EPISODE)
-        for rel in GENERATED:
-            os.remove(os.path.join(cls.ep, rel))
+        cls.tmp = tempfile.mkdtemp(prefix='df-orchard-')
+        root = os.path.join(cls.tmp, 'demofoundry')
+        shutil.copytree(os.path.dirname(EPISODES), root, ignore=shutil.ignore_patterns('renders', '_build', '.hyperframes', '_takes', 'assets', 'variants'))
+        cls.eps = os.path.join(root, 'episodes')
+        cls.names = sorted(os.listdir(cls.eps))
         env = {**os.environ, 'PYTHONPATH': ENGINE, 'PYTHONIOENCODING': 'utf-8'}
-        cls.gen = subprocess.run([sys.executable, '-m', 'demofoundry', 'gen', cls.ep], env=env, capture_output=True, text=True, encoding='utf-8')
+        cls.runs = {}
+        for ep in cls.names:
+            for rel in GENERATED:
+                os.remove(os.path.join(cls.eps, ep, rel))
+            cls.runs[ep] = subprocess.run([sys.executable, '-m', 'demofoundry', 'gen', os.path.join(cls.eps, ep)], env=env,
+                                          capture_output=True, text=True, encoding='utf-8')
 
     @classmethod
     def tearDownClass(cls):
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
-    def test_generator_runs(self):
-        self.assertEqual(self.gen.returncode, 0, self.gen.stderr)
+    def test_episodes_regenerate_unchanged(self):
+        for ep in self.names:
+            self.assertEqual(self.runs[ep].returncode, 0, self.runs[ep].stderr)
+            for rel in GENERATED:
+                with self.subTest(episode=ep, file=rel):
+                    got = read_bytes(os.path.join(self.eps, ep, rel))
+                    self.assertEqual(got, read_bytes(os.path.join(EPISODES, ep, rel)), f'{ep}/{rel} changed: regenerate and review it')
+                    self.assertNotIn(b'\r\n', got)
 
-    def test_output_matches_committed(self):
-        for rel in GENERATED:
-            with self.subTest(file=rel):
-                got = read_bytes(os.path.join(self.ep, rel))
-                want = read_bytes(os.path.join(FIXTURE, EPISODE, rel))
-                self.assertEqual(got, want, f'{rel} changed; if intended, regenerate the fixture and commit the diff')
-
-    def test_output_is_lf_utf8(self):
-        for rel in GENERATED:
-            b = read_bytes(os.path.join(self.ep, rel))
-            self.assertNotIn(b'\r\n', b, rel)
-            b.decode('utf-8')
+    def test_no_light_or_grain_warning(self):
+        self.assertEqual([r.stderr for r in self.runs.values()], ['', ''])
 
     def test_kit_assets_synced(self):
-        self.assertTrue(os.path.isfile(os.path.join(self.ep, 'assets', 'kit', 'css', 'jot.css')))
-
-    @unittest.skipUnless(os.environ.get('DF_HF_CHECK') == '1', 'set DF_HF_CHECK=1 to run hyperframes check')
-    def test_hyperframes_check(self):
-        subprocess.run([sys.executable, os.path.join(HERE, 'make_fixture_voice.py'), '--wav-only'], check=True)
-        src = os.path.join(FIXTURE, EPISODE, 'voice', 'final', 'clips')
-        dst = os.path.join(self.ep, 'voice', 'final', 'clips')
-        for f in os.listdir(src):
-            if f.endswith('.wav'):
-                shutil.copy(os.path.join(src, f), dst)
-        # Cache the script for this browser integration test only. Byte regression above
-        # still compares the authored CDN reference; a CDN stall must not masquerade as a GPU failure.
-        from urllib.request import urlopen
-        vendor = os.path.join(self.ep, 'assets', 'vendor')
-        os.makedirs(vendor, exist_ok=True)
-        with urlopen(hf.GSAP_CDN, timeout=45) as response:
-            with open(os.path.join(vendor, 'gsap.min.js'), 'wb') as out:
-                out.write(response.read())
-        index = os.path.join(self.ep, 'index.html')
-        with open(index, encoding='utf-8') as f:
-            original = f.read()
-            html = original.replace(hf.GSAP_CDN, 'assets/vendor/gsap.min.js')
-        with open(index, 'w', encoding='utf-8', newline='\n') as f:
-            f.write(html)
-        npx = shutil.which('npx')
-        try:
-            r = subprocess.run([npx, '--yes', f'hyperframes@{HF_VERSION}', 'check', '--no-browser-gpu', '--timeout', '10000'],
-                               cwd=self.ep, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=180)
-        finally:
-            with open(index, 'w', encoding='utf-8', newline='\n') as f:
-                f.write(original)
-        report = "\n".join(line for line in (r.stdout + r.stderr).splitlines() if not re.search(r"\] check: \w+( \d+\/\d+)?$", line))
-        self.assertEqual(r.returncode, 0, report[-8000:])
+        for ep in self.names:
+            for rel in ('css/orchard.css', 'css/tokens.css', 'theme/fonts/DMSans.woff2'):
+                self.assertTrue(os.path.isfile(os.path.join(self.eps, ep, 'assets', 'kit', rel)), f'{ep}: {rel}')
 
 
 class Cues(unittest.TestCase):
@@ -116,79 +79,31 @@ class Cues(unittest.TestCase):
         with self.assertRaises(KeyError):
             cues.word_time(self.words, 'nope')
 
-    def test_fixture_layout(self):
-        W = cues.Cues(os.path.join(FIXTURE, EPISODE), 'voice/final')
-        self.assertEqual([c['clip'] for c in W.clips()], ['sec0', 'sec1', 'sec2', 'sec3', 'sec4'])
-        self.assertGreater(W('sec1', 'Click'), W.start['sec1'])
+    def test_layout(self):
+        W = cues.Cues(os.path.join(EPISODES, '01-command-palette'), 'voice/final')
+        self.assertEqual([c['clip'] for c in W.clips()], [f'sec{i}' for i in range(6)])
+        self.assertGreater(W('sec0', 'grabbing'), W.start['sec0'])
 
 
-class Stage(unittest.TestCase):
-    def setUp(self):
-        self.tl = hf.Timeline()
-        self.cam = stage.Camera(self.tl, {'a': (100, 100, 1.0), 'b': (500, 300, 2.0)}, [(2.0, 1.0, 'b')], start='a')
+class Cursor(unittest.TestCase):
+    def test_tip_lands_on_the_world_point(self):
+        tl = hf.Timeline()
+        cur = stage.Cursor(tl, lens.Rig(tl, lens.Shot(100, 100, 2.0)))
+        sx, sy = cur.to(0.0, 110, 100, 0.5)
+        self.assertEqual((sx, sy), (980, 540))
+        self.assertIn(f'x: {980 - cur.tipx}', tl.T[-1])
 
-    def test_screen_position(self):
-        self.assertEqual(self.cam.scr(100, 100, 0), (960, 540))
-        self.assertEqual(self.cam.scr(510, 300, 3.5), (980, 540))
-
-    def test_cursor_while_camera_moves_raises(self):
-        with self.assertRaises(ValueError):
-            self.cam.scr(0, 0, 2.5)
-
-    def test_canvas_parameter(self):
-        cam = stage.Camera(self.tl, {'a': (0, 0, 1.0)}, [], start='a', canvas=(1080, 1920))
-        self.assertEqual(cam.scr(0, 0, 0), (540, 960))
-        cur = stage.Cursor(self.tl, cam)
+    def test_parks_below_any_canvas(self):
+        tl = hf.Timeline()
+        cur = stage.Cursor(tl, lens.Rig(tl, lens.Shot(0, 0, 1.0), lens.Frame(canvas=(1080, 1920))))
+        cur.init_state()
         self.assertEqual((cur.park_x, cur.below, cur.off), (480, 2020, (1240, 2040)))
-
-    def test_integral_numbers_print_without_decimals(self):
-        stage.Cursor(self.tl, self.cam).init_state()
-        self.assertIn('{x: 900, y: 1180, autoAlpha: 0}', self.tl.INIT[-1])
+        self.assertIn('{x: 480, y: 2020, autoAlpha: 0}', tl.INIT[-1])       # whole numbers print without decimals
 
 
 class Effects(unittest.TestCase):
     def test_typing_markup(self):
         self.assertEqual(fx.typing_html('a b', 'p').count('class="p-ch"'), 3)
-
-    def test_swap_is_simultaneous(self):
-        tl = hf.Timeline()
-        scene.swap(tl, '#old', '#new', 1.5)
-        self.assertEqual(tl.T, ['tl.set("#old", {autoAlpha: 0}, 1.5);', 'tl.set("#new", {autoAlpha: 1}, 1.5);'])
-
-    def test_marks_colour(self):
-        tl = hf.Timeline()
-        self.assertIn('rgba(29,34,40,0.75)', scene.Marks(tl, rgb='29,34,40').box('h', (0, 0, 10, 10)))
-
-
-class JotEndCard(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.intro = studio.Studio(os.path.join(FIXTURE, EPISODE)).kit_module('intro-outro/intro_outro.py')
-
-    @staticmethod
-    def script(html):
-        return html.split('<script>', 1)[1]
-
-    def test_no_logo_means_no_logo_animation(self):
-        html = self.intro.end_card(4.0, 'Go', theme.Theme())
-        self.assertNotIn('id="ec-logo"', html)
-        self.assertNotIn('#ec-logo', self.script(html))     # a missing target makes GSAP warn in check
-
-    def test_logo_animated_when_set(self):
-        html = self.intro.end_card(4.0, 'Go', theme.Theme(extra={'logo': 'assets/logo.png'}))
-        self.assertIn('id="ec-logo"', html)
-        self.assertEqual(self.script(html).count('#ec-logo'), 2)
-
-
-class Engine(unittest.TestCase):
-    def test_engine_ships_no_intro_or_end_card(self):
-        names = {f.name for f in dataclasses.fields(theme.Theme)}
-        self.assertFalse(names & {'corner_ink', 'logo', 'site', 'powered_by'})
-        self.assertFalse(os.path.exists(os.path.join(ENGINE, 'demofoundry', 'intro.py')))
-
-    def test_theme_from_dict_keeps_unknown_keys(self):
-        t = theme.Theme.from_dict({'accent': '#123456', 'tagline': 'x'})
-        self.assertEqual((t.accent, t.extra), ('#123456', {'tagline': 'x'}))
 
 
 class Voice(unittest.TestCase):

@@ -19,8 +19,12 @@ from dataclasses import dataclass, field
 import base64
 import math
 import random
+import sys
 
-from .glide import num as R3
+from .num import R3
+from .tokens import hex_rgb
+
+MIN_LIFT = 8          # brightness levels (of 255) a light must change the ground by to survive H.264
 
 
 @dataclass
@@ -34,12 +38,29 @@ class World:
     ink: str = '#ffffff'                   # type set directly on this ground
 
 
+def _lum(rgb):
+    r, g, b = (int(v) for v in rgb.split(','))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def lint(world):
+    """Lights too weak for video, as warnings: one that changes the ground by fewer than ``MIN_LIFT``
+    levels vanishes after compression, or bands. Pale grounds are tinted darker, dark ones lighter."""
+    out, base = [], _lum(hex_rgb(world.base))
+    for x, y, r, rgb, a in world.lights:
+        change = abs(a * (_lum(rgb) - base))
+        if change < MIN_LIFT:
+            out.append(f'light at {x}%,{y}% (rgb {rgb}, alpha {a}) changes the ground by {change:.1f} levels (< {MIN_LIFT}): '
+                       'it will vanish or band after compression; raise its alpha or drop it')
+    return out
+
+
 def svg_url(svg):
     """An SVG document as a CSS ``url(...)``, for ``World.pattern``: draw whatever falls on this product's ground."""
     return 'url(data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode() + ')'
 
 
-def leaves(colour='#1d3a2a', seed=5, size=(2400, 1500), branches=7, blur=13, spread=1.0):
+def leaves(colour, seed=5, size=(2400, 1500), branches=7, blur=13, spread=1.0):
     """Foliage shadow as a CSS ``url(...)``. Same seed, same tree. ``blur`` is how far the branch
     is from the wall: 8 crisp, 14 late-morning light, 26 only a mood."""
     rnd = random.Random(seed)
@@ -76,6 +97,8 @@ def ground(worlds, p='es', waiting=False, z=None):
     ``waiting``: none of them shows yet; ``z``: a z-index, for a world that covers the interface (an end card)."""
     out = ''
     for i, (wid, w) in enumerate(worlds):
+        for warning in lint(w):
+            print(f'! {wid}: {warning}', file=sys.stderr)
         lights = ''.join(f'<div class="{p}-light" style="left:{x}%;top:{y}%;width:{r * 2}px;height:{r * 2}px;margin:-{r}px 0 0 -{r}px;'
                          f'background:radial-gradient(closest-side,rgba({rgb},{a}),rgba({rgb},0))"></div>' for x, y, r, rgb, a in w.lights)
         pat = f'<div class="{p}-pattern" id="{wid}-pattern" style="background-image:{w.pattern};opacity:{w.pattern_alpha}"></div>' if w.pattern else ''
@@ -109,7 +132,7 @@ def sway(tl, wid, t0, t1, dx=70, dy=-26, turn=1.6):
     tl.fromto(f'#{wid}-pattern', f'{{x: 0, y: 0, rotation: {-turn / 2}}}', f'{{x: {dx}, y: {dy}, rotation: {turn / 2}, duration: {R3(t1 - t0)}, ease: "sine.inOut"}}', t0)
 
 
-def nights_html(rgb='20,38,66', z=15):
+def nights_html(rgb, z=15):
     """The dark ``nights`` brings down, over the interface: it has to be late for the product too."""
     return f'<div id="es-night" data-layout-ignore="" style="position:absolute;inset:0;z-index:{z};background:rgb({rgb});mix-blend-mode:multiply;pointer-events:none"></div>'
 

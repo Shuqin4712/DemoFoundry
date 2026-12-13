@@ -1,7 +1,7 @@
 """Small picture effects that write timeline lines: strokes, wipe reveal, typing, fly-in."""
 import math
 
-R3 = lambda v: round(v, 3)
+from .num import R3
 
 
 # ───────────────────────── strokes ─────────────────────────

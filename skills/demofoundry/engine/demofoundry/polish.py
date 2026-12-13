@@ -24,6 +24,7 @@ ease or shadow per beat; a film that mixes ten hand-picked eases reads as unstea
                            and a wide ambient one that grows. 0 flat, 4 a resting card,
                            16 hovering, 48+ in flight. Tween between two values to lift or land.
 """
+from .tokens import hex_rgb
 
 EASE = {
     'snappy': 'expo.out',
@@ -34,7 +35,6 @@ EASE = {
     'anticip': 'back.in(1.4)',
     'overshoot': 'back.out(1.6)',
 }
-
 
 ROLE = {'enter': 'expo.out', 'move': 'power2.inOut', 'exit': 'power3.in'}
 EXIT_SHARE = 0.55
@@ -56,17 +56,10 @@ def stagger(n, start, gap=0.06):
     return [round(start + k * gap, 3) for k in range(n)]
 
 
-def _rgb(hex_colour):
-    h = hex_colour.lstrip('#')
-    h = ''.join(c * 2 for c in h) if len(h) == 3 else h[:6]
-    n = int(h, 16)
-    return f'{(n >> 16) & 255},{(n >> 8) & 255},{n & 255}'
-
-
 def soft_shadow(elevation, colour='#10121a', strength=1.0):
     """CSS ``box-shadow`` for something ``elevation`` px above its surface."""
     e = max(0.0, float(elevation))
-    c = _rgb(colour)
+    c = hex_rgb(colour)
     r1 = lambda x: round(x, 1)
     contact = 0.12 * strength / (1 + e / 24)
     ambient = (0.08 + min(e, 64) / 64 * 0.22) * strength

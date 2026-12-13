@@ -68,7 +68,7 @@ def main(argv=None):
     init.copy_template(init.TEMPLATES / 'episode', dest,
                        {'{{SLUG}}': a.slug, '{{NAME}}': f'{prefix}-{name}', '{{MODE}}': a.mode})
     kit = Path(root) / 'kit'
-    if (kit / 'series.py').is_file() or any((kit / 'intro-outro').glob('*.py')):     # the look is already set for the product
+    if (kit / 'series.py').is_file():     # the look is already set for the product
         state = load_state(dest)
         state['checkpoints']['look'] = 'not_needed'
         io.write_json(str(dest), 'episode.json', state)

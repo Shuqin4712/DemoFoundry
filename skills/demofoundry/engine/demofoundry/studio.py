@@ -1,10 +1,9 @@
 """The ``demofoundry/`` folder in a product repo: config, kit, episodes.
 
     demofoundry/
-      demofoundry.json        theme, canvas, mix
+      demofoundry.json        settings: formats, fps, language, mix. No colour or font: those are kit/tokens.json
       kit/ui.py              the product's markup functions and anchors
       kit/series.py          what every film shares: look, framing rules, opening, closing
-      kit/intro-outro/       (older kits) intro and end-card code
       kit/css/, kit/icons/, kit/fonts/
       episodes/<NN>-<slug>/   one HyperFrames project per episode (gen.py writes it)
 
@@ -12,7 +11,7 @@ HyperFrames serves only the episode folder, so ``sync_kit`` copies the kit's the
 css, icons and fonts into ``<episode>/assets/kit/`` on every generate (no
 symlinks: they need developer mode on Windows).
 
-Formats: ``demofoundry.json`` may list ``"formats": {"wide": [1920, 1080], "vertical": [1080, 1920]}``;
+Formats: ``demofoundry.json`` lists ``"formats": {"wide": [1920, 1080], "vertical": [1080, 1920]}``;
 the first is the default. ``demofoundry gen <ep> --format vertical`` sets ``DEMOFOUNDRY_FORMAT``.
 The default format is written into the episode folder; any other into its own HyperFrames
 project at ``<episode>/formats/<name>/`` (``out``), with the narration and project files copied
@@ -28,7 +27,6 @@ import os
 import shutil
 
 from . import tokens
-from .theme import Theme
 
 KIT_ASSETS = ('theme', 'css', 'icons', 'fonts')
 
@@ -40,9 +38,7 @@ class Studio:
         with open(os.path.join(self.root, 'demofoundry.json'), encoding='utf-8') as f:
             self.config = json.load(f)
         self.kit_dir = os.path.join(self.root, 'kit')
-        self.theme = Theme.from_dict(self.config.get('theme', {}))
-        self.formats = {k: tuple(v) for k, v in self.config.get('formats', {}).items()} or \
-            {'wide': tuple(self.config.get('canvas', (1920, 1080)))}
+        self.formats = {k: tuple(v) for k, v in self.config['formats'].items()}
         self.default_format = next(iter(self.formats))
         self.format = os.environ.get('DEMOFOUNDRY_FORMAT') or self.default_format
         if self.format not in self.formats:

@@ -15,7 +15,7 @@ regenerating asks for a new audit. A failure stops the episode; ``--only`` recor
 Rules are in ``<episode>/audit-rules.json``, in episode time:
   holds:       [[t0, t1, "reason"], …]      stillness that is meant (a result to read, the end card)
   categories:  {name: [css selectors]}      elements to measure; at least one is required
-  static:      {name: [[x, y, w, h], …]}    screen elements outside the compositions (series badge)
+  static:      {name: [[x, y, w, h], …]}    screen elements outside the compositions
   static_hide: [[t0, t1], …]                windows where those are faded out
   allow:       [[a, b], …]                  categories that may overlap ("*" = any)
   skip:        [[t0, t1], …]                not audited (3D poses: tilted boxes overlap by nature)
@@ -31,7 +31,6 @@ does not replace looking at the film.
 """
 import argparse
 import functools
-import glob
 import hashlib
 import http.server
 import json
@@ -45,7 +44,7 @@ import threading
 
 import numpy as np
 
-from . import episode, gate, io, plan, serve, which
+from . import episode, io, plan, serve, which
 from .render import hf_command
 
 KINDS = ('still', 'gaps', 'overlap', 'framing', 'flash', 'cues')

@@ -1,4 +1,4 @@
-"""One place for what a redesign changes: colours, sizes and words.
+"""One place for what a redesign changes: colours, fonts, sizes and words.
 
 ``kit/tokens.json`` holds the product's design values. The kit's Python reads sizes and
 words from it, the kit's CSS reads the same values as custom properties, and an episode
@@ -7,6 +7,7 @@ or a button label a second time, so one edit reaches every film::
 
     {"prefix": "or",
      "color": {"accent": "#d9480f", "ink": "#14231b"},      → var(--or-accent)
+     "font":  {"ui": "Inter, sans-serif"},                 → var(--or-font-ui)
      "size":  {"col_w": 288},                               → var(--or-col-w) = 288px
      "text":  {"review": "In review"}}                      → T.text('review')
 
@@ -19,7 +20,7 @@ import json
 import os
 import re
 
-GROUPS = ('color', 'size', 'text')
+GROUPS = ('color', 'font', 'size', 'text')
 
 
 class Tokens:
@@ -34,6 +35,7 @@ class Tokens:
             raise KeyError(f'no {group} token {name!r} in kit/tokens.json; it has {", ".join(sorted(self.data[group]))}') from None
 
     def color(self, name): return self._get('color', name)
+    def font(self, name): return self._get('font', name)
     def size(self, name): return self._get('size', name)
     def text(self, name): return self._get('text', name)
 
@@ -47,11 +49,12 @@ class Tokens:
     def var(self, name, group='color'):
         """The custom property carrying a token, for CSS and inline styles."""
         self._get(group, name)
-        return f'var(--{self.prefix}-{name.replace("_", "-")})'
+        return f'var(--{self.prefix}-{"font-" if group == "font" else ""}{name.replace("_", "-")})'
 
     def css(self):
         """The tokens as custom properties, for every page that shows the kit."""
         out = [f'--{self.prefix}-{k.replace("_", "-")}: {v};' for k, v in self.data['color'].items()]
+        out += [f'--{self.prefix}-font-{k.replace("_", "-")}: {v};' for k, v in self.data['font'].items()]
         out += [f'--{self.prefix}-{k.replace("_", "-")}: {v}px;' for k, v in self.data['size'].items()]
         return '/* generated from kit/tokens.json; edit that */\n:root {\n  ' + '\n  '.join(out) + '\n}\n'
 

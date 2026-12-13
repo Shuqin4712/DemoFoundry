@@ -1,10 +1,7 @@
 {
   "product": "{{PRODUCT}}",
-  "series": "{{PRODUCT}} Tutorials",
   "language": "en",
-  "canvas": [1920, 1080],
+  "formats": { "wide": [1920, 1080] },
   "fps": 60,
-  "hyperframes": "latest",
-  "theme": {},
   "mix": { "vo_bus": 0.75, "bgm_vol": 0.32 }
 }

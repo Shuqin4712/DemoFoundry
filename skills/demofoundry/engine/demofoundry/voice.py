@@ -30,7 +30,8 @@ crowded; feedback changes voice.json and the script reruns, nobody hand-cuts wav
 import argparse, datetime, difflib, glob, json, os, re, shutil, subprocess, sys, tempfile, wave
 import numpy as np
 
-from . import which
+from . import io, which
+from .av import die
 
 SIL_DB = -40.0      # silence = below the paragraph's peak −40 dB
 SIL_MIN = 0.060     # only runs ≥ 60 ms count (stop-consonant closures are shorter)
@@ -40,10 +41,6 @@ DASHES = {'—', '–', '--'}
 
 
 # ───────────────────────── io ─────────────────────────
-def die(msg):
-    sys.exit(f'✗ {msg}')
-
-
 def read_wav(p):
     with wave.open(p) as f:
         if f.getsampwidth() != 2 or f.getnchannels() != 1:
@@ -58,21 +55,9 @@ def write_wav(p, x, sr):
         f.writeframes((np.clip(x, -1, 32767 / 32768) * 32768).round().astype(np.int16).tobytes())
 
 
-def read_words(p):
-    with open(p, encoding='utf-8') as f:
-        w = json.load(f)
-    return w['words'] if isinstance(w, dict) else w
-
-
-def write_json(p, obj, indent=1):
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    with open(p, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(obj, f, ensure_ascii=False, indent=indent)
-
-
 def write_words(p, words):
     out = [{'id': f'w{i}', 'text': w['text'], 'start': round(w['start'], 3), 'end': round(w['end'], 3)} for i, w in enumerate(words)]
-    write_json(p, {'words': out})
+    io.write_json('', p, {'words': out}, indent=1)
 
 
 def load_spec(path):
@@ -338,7 +323,7 @@ def transcribe_parakeet(wav):
         info = json.loads(out[-1]) if out and out[-1].startswith('{') else {}
         if not info.get('ok'):
             die(f'parakeet transcription failed (Apple silicon only): {info or r.stderr[-400:]}')
-        return read_words(info['transcriptPath'])
+        return io.load_words('', info['transcriptPath'])
 
 
 def align(name, text, heard, aliases=None):
@@ -472,7 +457,7 @@ def cmd_measure(spec, src):
     ok = True
     for name, text in spec['paragraphs'].items():
         x, sr = read_wav(os.path.join(src, f'para-{name}.wav'))
-        w = read_words(os.path.join(src, f'para-{name}.words.json'))
+        w = io.load_words('', os.path.join(src, f'para-{name}.words.json'))
         ok &= verify(name, text, w)
         pause_report(name, x, sr, w)
     return ok
@@ -488,7 +473,7 @@ def cmd_build(spec, src, out):
         shutil.rmtree(clip_dir)
     for name in spec['paragraphs']:
         x, sr = read_wav(os.path.join(src, f'para-{name}.wav'))
-        w = read_words(os.path.join(src, f'para-{name}.words.json'))
+        w = io.load_words('', os.path.join(src, f'para-{name}.words.json'))
         x, w, ins = pad_dashes(name, x, sr, w, spec['dash_pause_ms'])
         if ins:
             print(f'  paragraph {name}: padded ' + ', '.join(f'{t}s +{ms}ms' for t, ms in ins))
@@ -499,7 +484,7 @@ def cmd_build(spec, src, out):
             write_words(os.path.join(clip_dir, c['clip'] + '.words.json'), cw)
     print('  after padding:')
     for name in spec['paragraphs']:
-        pause_report(name, *read_wav(os.path.join(out, f'para-{name}.wav')), read_words(os.path.join(out, f'para-{name}.words.json')))
+        pause_report(name, *read_wav(os.path.join(out, f'para-{name}.wav')), io.load_words('', os.path.join(out, f'para-{name}.words.json')))
     cmd_layout(spec, out)
 
 
@@ -511,7 +496,7 @@ def cmd_layout(spec, out):
     if names - have:
         die(f'missing clips: {sorted(names - have)} (run build first)')
     lay = make_layout(spec, clip_dir)
-    write_json(os.path.join(out, 'layout.json'), lay)
+    io.write_json(out, 'layout.json', lay, indent=1)
     lufs, peak = preview(lay, clip_dir, os.path.join(out, 'preview-final.mp3'))
     print(f'  {len(lay["clips"])} clips · total {lay["total"]}s · loudness {lufs} LUFS · true peak {peak} dBFS')
     print(f'  → {out}/layout.json · preview-final.mp3 (for the listener)')

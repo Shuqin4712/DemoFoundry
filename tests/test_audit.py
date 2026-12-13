@@ -1,4 +1,4 @@
-"""Picture audits: the measures, the auto gate and, with DF_HF_CHECK=1, a real run on Jot."""
+"""Picture audits: the measures, the auto gate and, with DF_HF_CHECK=1, a real run on Orchard."""
 import json
 import os
 from pathlib import Path
@@ -16,8 +16,8 @@ sys.path.insert(0, str(ENGINE))
 
 from demofoundry import audit, cues, gate  # noqa: E402
 
-FIXTURE = HERE / 'fixtures/jot'
-EPISODE = 'demofoundry/episodes/01-quick-note'
+ORCHARD = HERE.parent / 'skills/demofoundry/examples/orchard/demofoundry'
+EPISODE = 'episodes/01-command-palette'
 
 
 def run(*args):
@@ -93,12 +93,12 @@ class Timeline(unittest.TestCase):
     def test_events_write_cues(self):
         tmp = Path(tempfile.mkdtemp(prefix='df-cues-'))
         self.addCleanup(shutil.rmtree, tmp, True)
-        shutil.copytree(FIXTURE / EPISODE / 'voice', tmp / 'voice')
+        shutil.copytree(ORCHARD / EPISODE / 'voice', tmp / 'voice')
         W = cues.Cues(str(tmp), 'voice/final')
-        t = W.event('sec1', 'Click', 'cursor clicks New note', lead=-0.05)
-        self.assertAlmostEqual(t, W('sec1', 'Click') - 0.05, places=3)
+        t = W.event('sec0', 'grabbing', 'the cursor grabs the card', lead=-0.05)
+        self.assertAlmostEqual(t, W('sec0', 'grabbing') - 0.05, places=3)
         W.write_timeline(str(tmp))
-        self.assertEqual(json.loads((tmp / '_build/cues.json').read_text())[0]['word'], 'Click')
+        self.assertEqual(json.loads((tmp / '_build/cues.json').read_text())[0]['word'], 'grabbing')
 
 
 class Gate(unittest.TestCase):
@@ -143,62 +143,57 @@ class RealRun(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix='df-audit-'))
         self.addCleanup(shutil.rmtree, self.tmp, True)
-        subprocess.run([sys.executable, HERE / 'make_fixture_voice.py', '--wav-only'], check=True)
-        shutil.copytree(FIXTURE, self.tmp / 'jot')
-        self.ep = self.tmp / 'jot' / EPISODE
+        shutil.copytree(ORCHARD, self.tmp / 'demofoundry', ignore=shutil.ignore_patterns('renders', 'variants', '.hyperframes', '02-automations'))
+        self.ep = self.tmp / 'demofoundry' / EPISODE
         (self.ep / 'episode.json').write_text(json.dumps({'mode': 'auto', 'stage': 'visuals', 'failure': None, 'checkpoints': {
             'script': 'pending', 'voice': 'pending', 'look': 'pending', 'acceptance': 'pending'}}))
+        self.committed = json.loads((self.ep / 'audit-rules.json').read_text(encoding='utf-8'))
         self.assertEqual(run('gen', self.ep).returncode, 0)
 
     def rules(self, **kw):
-        base = {'categories': {'panel': ['.jot-editor'], 'node': ['.jot-window']}}
-        (self.ep / 'audit-rules.json').write_text(json.dumps({**base, **kw}))
+        (self.ep / 'audit-rules.json').write_text(json.dumps({**self.committed, **kw}))
+
+    def break_story(self, old, new):
+        story = self.ep / 'compositions/frames/01-story.html'
+        text = story.read_text(encoding='utf-8')
+        self.assertIn(old, text)
+        story.write_text(text.replace(old, new, 1), encoding='utf-8')
 
     def test_overlap_finds_a_collision_and_allow_clears_it(self):
-        self.rules()
+        self.rules(allow=[])
         r = run('audit', self.ep, '--only', 'overlap')
         self.assertEqual(r.returncode, 1, r.stderr)
-        self.assertIn('panel:', r.stdout)
-        self.rules(allow=[['panel', 'node']])
+        self.assertIn('node:', r.stdout)
+        self.rules()
         self.assertEqual(run('audit', self.ep, '--only', 'overlap').returncode, 0)
 
     def test_missing_stylesheet_stops_the_probe(self):
-        self.rules()
-        story = self.ep / 'compositions/frames/01-story.html'
-        story.write_text(story.read_text().replace('css/jot.css', 'css/missing.css'))
+        self.break_story('css/orchard.css', 'css/missing.css')
         r = run('audit', self.ep, '--only', 'overlap')
         self.assertNotEqual(r.returncode, 0)
         self.assertIn('missing.css', r.stderr)
 
     def test_framing_flags_a_subject_below_the_minimum(self):
-        # Jot's hand-set camera predates the centring check; this test is about size only.
-        centred = {'off_centre': [[0, 19, 'fixture camera set by hand before the centring check']]}
-        self.rules(subjects=[[0, 19, ['es-win']]], **centred)
         self.assertEqual(run('audit', self.ep, '--only', 'framing').returncode, 0)
-        self.rules(subjects=[[0, 19, ['es-win']]], min_subject=0.95, **centred)
-        r = run('audit', self.ep, '--only', 'framing')
-        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-        self.assertIn('es-win', r.stdout)
+        self.rules(min_subject=0.99)
+        self.assertEqual(run('audit', self.ep, '--only', 'framing').returncode, 1)
 
     def test_flash_finds_an_entrance_that_already_shows(self):
-        self.rules()
         self.assertEqual(run('audit', self.ep, '--only', 'flash').returncode, 0)
-        story = self.ep / 'compositions/frames/01-story.html'
-        add = 'tl.fromTo("#es-win", {autoAlpha: 0}, {autoAlpha: 1, duration: .5, immediateRender: false}, 8);\n      window.__timelines['
-        story.write_text(story.read_text(encoding='utf-8').replace('window.__timelines[', add, 1), encoding='utf-8')
+        self.break_story('window.__timelines[', 'tl.fromTo("#w-col0", {autoAlpha: 0}, {autoAlpha: 1, duration: .5, immediateRender: false}, 4);\n      window.__timelines[')
         r = run('audit', self.ep, '--only', 'flash')
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-        self.assertIn('#es-win', r.stdout)
+        self.assertIn('#w-col0', r.stdout)
 
-    def test_failed_audit_blocks_review_until_holds_explain_it(self):
-        self.rules(allow=[['panel', 'node']])
+    def test_failed_audit_blocks_review_until_the_rules_explain_it(self):
+        self.rules(allow=[])
         self.assertEqual(run('audit', self.ep).returncode, 1)
         self.assertNotEqual(run('episode', self.ep, 'stage', 'review').returncode, 0)
-        self.rules(allow=[['panel', 'node']], holds=[[0, 24, 'fixture: too short to fill']])
+        self.rules()
         r = run('audit', self.ep)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertEqual(run('episode', self.ep, 'stage', 'review').returncode, 0)
-        (self.ep / 'index.html').write_text((self.ep / 'index.html').read_text() + ' ')
+        (self.ep / 'index.html').write_text((self.ep / 'index.html').read_text(encoding='utf-8') + ' ', encoding='utf-8')
         self.assertEqual(run('episode', self.ep, 'stage', 'visuals').returncode, 0)
         self.assertNotEqual(run('episode', self.ep, 'stage', 'review').returncode, 0)
 

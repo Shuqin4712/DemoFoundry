@@ -20,7 +20,7 @@ import base64
 import math
 import random
 
-R3 = lambda v: round(v, 3)
+from .glide import num as R3
 
 
 @dataclass

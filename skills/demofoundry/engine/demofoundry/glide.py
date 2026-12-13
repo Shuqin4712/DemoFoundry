@@ -13,6 +13,13 @@ RHO = 1.15          # how much a trip pulls back to travel: 1 hugs the surface, 
 EASE = (0.52, 0.0, 0.10, 1.0)     # gathers speed, then a long settle: the move lands rather than stops
 
 
+def num(v, digits=3):
+    """``v`` rounded for the page, never ``-0.0``: the sign of a rounding residue differs between platforms,
+    and the generated files must not."""
+    r = round(v, digits)
+    return r if r else abs(r)
+
+
 def bezier(p, x1, y1, x2, y2):
     """CSS cubic-bezier at progress ``p``."""
     if p <= 0 or p >= 1:

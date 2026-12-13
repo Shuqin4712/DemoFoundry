@@ -72,6 +72,23 @@ class Measures(unittest.TestCase):
         self.assertIn('too far', missing[0])
 
 
+class Flash(unittest.TestCase):
+    def frames(self, gone):
+        before = np.zeros((270, 480), np.uint8)
+        before[50:100, 100:200] = 200
+        after = before.copy()
+        if gone:
+            after[50:100, 100:200] = 0
+        return before, after
+
+    def test_an_element_that_leaves_the_screen_is_a_flash(self):
+        box = [400, 200, 800, 400]                   # the same place on a 1920 x 1080 canvas
+        self.assertTrue(audit.blinks(*self.frames(True), box, (1920, 1080)))
+
+    def test_nothing_changes_under_a_cover(self):
+        self.assertFalse(audit.blinks(*self.frames(False), [400, 200, 800, 400], (1920, 1080)))
+
+
 class Timeline(unittest.TestCase):
     def test_events_write_cues(self):
         tmp = Path(tempfile.mkdtemp(prefix='df-cues-'))
@@ -162,6 +179,16 @@ class RealRun(unittest.TestCase):
         r = run('audit', self.ep, '--only', 'framing')
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn('es-win', r.stdout)
+
+    def test_flash_finds_an_entrance_that_already_shows(self):
+        self.rules()
+        self.assertEqual(run('audit', self.ep, '--only', 'flash').returncode, 0)
+        story = self.ep / 'compositions/frames/01-story.html'
+        add = 'tl.fromTo("#es-win", {autoAlpha: 0}, {autoAlpha: 1, duration: .5, immediateRender: false}, 8);\n      window.__timelines['
+        story.write_text(story.read_text(encoding='utf-8').replace('window.__timelines[', add, 1), encoding='utf-8')
+        r = run('audit', self.ep, '--only', 'flash')
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('#es-win', r.stdout)
 
     def test_failed_audit_blocks_review_until_holds_explain_it(self):
         self.rules(allow=[['panel', 'node']])

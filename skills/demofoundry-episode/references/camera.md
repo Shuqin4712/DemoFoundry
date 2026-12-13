@@ -30,6 +30,10 @@ The neighbours of a framed subject often show at the edges. Send them away (`F.i
 - While the subject performs (a card flies, a reveal plays), the camera does not move.
 - Let a change of world hide a move: the camera can travel under the dark and already be where the result lands.
 
+## Two cameras
+
+A dialog over a covered world often needs its own move: the whole of it first, then the one switch. Give it a second rig above the cover, `dg = lens.Rig(tl, SHOT['dialog'], RULES, p='dg')`: put `dg.css()` in the style and `dg.html(...)` in the screen layer, and point the cursor at it while it works there (`cur.cam = dg`). What never needs a move is simpler as `lens.held`.
+
 ## Depth
 
 The rig is real 3D: `#es-cam` → `#es-orbit` (tilt, turn, zoom) → `#es-world` → layers with `translateZ`. `lens.project` gives where any world point lands on screen, matching Chrome to 0.1 px. Use it for labels, pins and cursor targets in any shot.

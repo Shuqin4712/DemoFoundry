@@ -26,6 +26,7 @@ List the kit's elements in `categories`. Put the main content in a category name
 | `gaps`: narration over a still timeline | The same, or tighten the narration | `holds`, if the viewer must read a result |
 | `overlap`: elements collide | Move the element or change the shot in `gen.py` | `allow` or `skip`, if the product does this or the shot is 3D |
 | `framing`: the subject is too small | Frame closer ([camera.md](camera.md)) | a lower `min_subject` only for a deliberate wide shot, with a reason |
+| `flash`: something shows, vanishes, then enters | Hide it before its parent shows ([visuals.md](visuals.md), Beats) | never |
 | `cues`: a cue in SCRIPT.md has no event on its word | Hang the event on the word with `w.event` | never: change the cues only with the user |
 
 Every `holds` entry needs a true reason, and the report lists them. The end card normally needs one. Never widen rules to pass a problem you can see: that is tuning a known mismatch.

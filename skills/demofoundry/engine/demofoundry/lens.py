@@ -115,6 +115,19 @@ class Frame:
 NOTES = []          # shots ``keep`` had to tighten in this run, for ``demofoundry regen``
 
 
+def _toward(shot, subject, rules, within=None):
+    """Slide ``shot`` at its zoom so the frame holds no empty space beside a subject that runs off its other
+    side; an axis the subject fits on is centred. What was inside the frame and the subject stays inside."""
+    sx, sy, sw, sh = within or rules.safe_rect
+    x, y, w, h = bounds([project_box(b, shot, rules.canvas, rules.persp) for b in (subject if isinstance(subject, list) else [subject])])
+
+    def slide(a, size, lo, room):
+        if size <= room:
+            return lo + (room - size) / 2 - a
+        return min(0.0, lo - a) if a > lo else max(0.0, lo + room - a - size)
+    return shot.but(ox=shot.ox + slide(x, w, sx, sw), oy=shot.oy + slide(y, h, sy, sh))
+
+
 def frame(subject, rules=Frame(), anchor='optical', rx=0.0, ry=0.0, text=None, layers=None, fill=None, within=None, keep=None, name=None):
     """The shot that shows ``subject`` (a world box, or a list of boxes) whole, centred
     on ``anchor``, as large as ``fill`` allows.
@@ -127,7 +140,8 @@ def frame(subject, rules=Frame(), anchor='optical', rx=0.0, ry=0.0, text=None, l
     the space left under a title.
     ``keep``: the part of the subject the shot is really about (a box or a list). When the
     whole subject no longer fits at a readable size, which is what a redesign does to a shot,
-    the camera moves in on ``keep`` and lets the rest run off the frame instead of failing.
+    the camera moves in on ``keep`` and lets the rest run off the frame instead of failing,
+    showing as much of the subject beside ``keep`` as the frame holds.
     The change is noted under ``name`` so ``demofoundry regen`` can say which shots to look at.
     """
     if keep is not None:
@@ -137,6 +151,7 @@ def frame(subject, rules=Frame(), anchor='optical', rx=0.0, ry=0.0, text=None, l
             shot = frame(keep, rules, anchor, rx, ry, text, None, fill, within)
             if text:                                        # no closer than reading needs: keep as much around it as fits
                 shot = frame(keep, replace(rules, max_zoom=max(rules.min_text / text, 0.05)), anchor, rx, ry, None, None, fill, within)
+            shot = _toward(shot, subject, rules, within)
             NOTES.append({'shot': name or 'shot', 'why': str(e).split(':')[0], 'zoom': R3(shot.s)})
             return shot
     boxes = subject if isinstance(subject, list) else [subject]

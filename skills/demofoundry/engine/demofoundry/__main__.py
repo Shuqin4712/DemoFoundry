@@ -8,7 +8,7 @@
   episode      move an episode through stages and checkpoints
   check        run hyperframes check on an episode
   render       render an episode with its temp files kept inside it
-  audit        picture audits: stillness, narration gaps, overlaps, framing, cues
+  audit        picture audits: stillness, narration gaps, overlaps, framing, flashes, cues
   render-check check narration and loudness in a rendered film
   cover        render a cover from the product's template
   publish      assemble the publish folder

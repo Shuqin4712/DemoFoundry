@@ -290,8 +290,8 @@ SPECS.filter(function(sp){ return !ONLY || sp.id===ONLY; }).forEach(function(sp)
       '<div class="pane"><span>Component</span>'+
         '<div class="solo" style="width:'+(sp.rw/2)+'px;height:'+(sp.rh/2)+'px"></div></div>'+
     '</div>'+
-    '<div class="tune">Align X <input type="range" class="tx" min="-80" max="200" value="'+sp.x+'">'+
-      ' Y <input type="range" class="ty" min="-80" max="200" value="'+sp.y+'">'+
+    '<div class="tune">Align X <input type="range" class="tx" min="-80" max="'+Math.max(200,sp.rw/2)+'" value="'+sp.x+'">'+
+      ' Y <input type="range" class="ty" min="-80" max="'+Math.max(200,sp.rh/2)+'" value="'+sp.y+'">'+
       ' Scale <input type="range" class="ts" min="0.6" max="1.6" step="0.005" value="'+sp.s+'">'+
       ' <code class="rd"></code></div>'+
     '<div class="metrics"></div>'+
@@ -301,6 +301,7 @@ SPECS.filter(function(sp){ return !ONLY || sp.id===ONLY; }).forEach(function(sp)
   var live=el.querySelector('.live'), solo=el.querySelector('.solo');
   live.innerHTML=sp.html(); solo.innerHTML=sp.html();
   solo.firstChild.style.left=sp.x+'px'; solo.firstChild.style.top=sp.y+'px';
+  live.firstChild.style.left='0px'; live.firstChild.style.top='0px';   /* the sliders place it, also when the component carries its own position */
   var tx=el.querySelector('.tx'),ty=el.querySelector('.ty'),ts=el.querySelector('.ts'),rd=el.querySelector('.rd');
   function apply(){
     live.style.transform='translate('+tx.value+'px,'+ty.value+'px) scale('+ts.value+')';

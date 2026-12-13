@@ -42,7 +42,7 @@ Four motions do what a recording cannot. They are the film's highlights, each wi
 | Motion | Job | Rules |
 | --- | --- | --- |
 | Exploded view | Explain structure | Lift layers apart on Z by `data-depth`, oblique from above, so no layer covers another. The layer being named is lit and labelled with a leader line, the others dim. Then close back into the flat UI. |
-| Change of world | An action takes over, and ends | `light.flood` from the key or click that caused it; `light.drain` into what changed. The object being acted on travels across both. |
+| Change of world | An action takes over, and ends | Starts at the key or click that caused it and ends in what changed, in this product's own manner ([visuals.md](visuals.md), Place); `light.flood` and `light.drain` are the plain version. The object being acted on travels across both. |
 | UI assembly | Open the film | Start on the film's one object, large. Pull back while the rest of the product pours in around it, the window last. |
 | State morph | Show a state change, or before and after a redesign | The same component morphs from one state to the other. Use the real final state, never an invented one. |
 

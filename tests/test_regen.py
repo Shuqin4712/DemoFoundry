@@ -66,6 +66,18 @@ class Keep(unittest.TestCase):
         self.assertEqual([n['shot'] for n in lens.NOTES], ['board'])
         lens.NOTES.clear()
 
+    def test_shows_the_subject_beside_the_part_not_empty_space(self):
+        dialog, settings = (0, 0, 1178, 442), (797, 80, 340, 320)          # the part sits at the right edge
+        shot = lens.frame(dialog, text=16, fill=1.0, keep=settings, name='dialog')
+        sx, sy, sw, sh = lens.Frame().safe_rect
+        x, y, w, h = lens.project_box(dialog, shot)
+        self.assertAlmostEqual(x + w, sx + sw, delta=.1)                    # the dialog's edge is the frame's edge
+        self.assertLess(x, sx)
+        self.assertAlmostEqual(y + h / 2, sy + sh / 2, delta=.1)            # it fits on this axis: centred
+        kx, _, kw, _ = lens.project_box(settings, shot)
+        self.assertTrue(sx <= kx and kx + kw <= sx + sw)
+        lens.NOTES.clear()
+
 
 class Light(unittest.TestCase):
     def test_leaves_are_the_same_every_time(self):

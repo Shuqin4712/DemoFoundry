@@ -23,9 +23,11 @@ Look at the contact sheet after every change. A picture is judged by looking at 
 A product in a black room looks like every other generated film. Give it a place: somewhere only this product would be, with its own light. Design it once, with the first episode, in `series.py` (`light.World`).
 
 - **Find it in the product**: its name, its material, where and when people use it. Orchard is named after an orchard, so its films happen against a wall with leaf shadow moving over it. A finance tool might live on ledger paper, a night-shift tool in a room with one lamp on. Write the reason in the comment at the top of `series.py`; a place with no reason is a wallpaper.
-- **Two worlds, with a job each.** One to look in, one to act in. Orchard's day world holds the board; pressing ⌘K or a button opens the dark one (`light.flood`) from that exact point, and finishing closes it into the thing that changed (`light.drain`). The viewer always knows which they are in.
+- **Two worlds, with a job each.** One to look in, one to act in. How one takes over the other should be something this product does: a whiteboard that fills shapes with pencil hatching can hatch the whole frame dark and rub it out again. A circle opening (`light.flood`) is Orchard's answer, not the default. Orchard's day world holds the board; pressing ⌘K or a button opens the dark one (`light.flood`) from that exact point, and finishing closes it into the thing that changed (`light.drain`). The viewer always knows which they are in.
 - **Light can tell the story.** Episode 2 shows three days of waiting by letting the light leave and come back twice (`light.nights`). Ask what the world could do before adding a label.
 - **Contrast with the interface.** A light interface reads best on a mid-tone ground, a dark one on a pale or warm ground. Look at a frame at thumbnail size: the interface must be the first thing seen.
+- **Draw what falls on it.** A `World` is a ground, lights and one `pattern` laid over them. `light.leaves` is Orchard's; make yours as an SVG and pass `light.svg_url(svg)`: the panes of a window, a blind, ruled lines.
+- **Its ink is its own.** Words lying on the place (a headline, a file name, a label beside a card) take the place's ink from the tokens, never the interface's: when the product flips to dark, its light ink vanishes on a light table.
 - **It stays behind.** Shadows and vignettes live in the ground, never over the interface. The only thing in it that moves during a hold is the light (`light.sway`).
 - **No defaults**: no black stage with a glow, no blue-purple gradient, no tilted floor. If another product could use it unchanged, it is not designed yet.
 
@@ -72,7 +74,7 @@ Choose eases by what the motion does: `polish.ROLE['enter']` for arrivals (long 
 - One block per narration line; the comment names the word it hangs on.
 - Product states change by class (`tl.set(sel, {className: ...})`) or by swapping two drawn states at one instant. Never two fades a few hundredths apart: that flickers.
 - A thing the film moves on its own (a card that flies, a sheet that slides) is drawn outside the window as its own layer, at the same world position, and left out of the window (`skip=`).
-- Something that enters uses `tl.enter(sel, from, to, t)`, never a bare `fromto` from `autoAlpha: 0`: that leaves it visible until its turn, so it flashes in place, vanishes, then enters.
+- Something that enters uses `tl.enter(sel, from, to, t)`, never a bare `fromto` from `autoAlpha: 0`: that leaves it visible until its turn, so it flashes in place, vanishes, then enters. That covers its first entrance. If it left because its parent was hidden, set it to `autoAlpha: 0` before the parent shows again. `df audit` finds both.
 - A panel that opens over a change of world is solid within 0.1 s. A half-clear panel over two worlds is mud.
 - Keys pressed on a keyboard show as key caps (`look.keys`); a pointer action uses the cursor (`stage.Cursor(tl, rig)`), which resolves world points through the rig. The cursor needs its element in the screen layer (`stage.cursor_svg(S.theme)` in `OVER`) and its style (`stage.cursor_css(S.theme)`): without them it moves invisibly.
 - No `onUpdate`, timers or `Math.random`. A derived motion is a real tween, or seeking breaks.

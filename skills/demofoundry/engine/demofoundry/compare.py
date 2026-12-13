@@ -7,7 +7,8 @@
 
   [{"t": 16.75, "state": "palette open, 'move to review' typed", "ref": "../../kit/evidence/palette/screenshots/typed.png"}, ...]
 
-``ref`` is a screenshot of the product in that state (relative to the episode). Each pair is written
+``ref`` is a screenshot of the product in that state (relative to the episode). For a close shot add
+``"crop": [x, y, w, h]``, the same part of the screenshot in its own pixels, or the detail is lost. Each pair is written
 to ``_build/compare/NN.png`` (film left, product right, same height) and all of them to
 ``_build/compare/sheet.jpg``. A moment with no ``ref`` is listed: say why there is none.
 
@@ -35,7 +36,7 @@ def init(ep):
     rows = []
     for e in json.loads(cues.read_text(encoding='utf-8')):
         t = round(e['t'] + 0.5, 2)                      # half a second in: the state has landed
-        rows.append({'t': t, 'state': e['what'], 'ref': old.get(t, {}).get('ref', '')})
+        rows.append({**old.get(t, {}), 't': t, 'state': e['what'], 'ref': old.get(t, {}).get('ref', '')})
     out.write_text(json.dumps(rows, indent=1, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
     print(f'✓ {out}: {len(rows)} moments. Fill "ref" with a screenshot of the product in each state, drop moments that show nothing of the product')
 
@@ -63,7 +64,8 @@ def render(ep):
         out = work / f'{i:02d}.png'
         ref = (ep / row['ref']).resolve() if row.get('ref') else None
         if ref and ref.is_file():
-            graph = f'[0:v]scale=-2:{H}[a];[1:v]scale=-2:{H}[b];[a][b]hstack=inputs=2'
+            crop = 'crop={2}:{3}:{0}:{1},'.format(*row['crop']) if row.get('crop') else ''
+            graph = f'[0:v]scale=-2:{H}[a];[1:v]{crop}scale=-2:{H}[b];[a][b]hstack=inputs=2'
             subprocess.run([which.ffmpeg(), '-v', 'error', '-y', '-i', str(film), '-i', str(ref), '-filter_complex', graph, str(out)], check=True)
         else:
             missing.append(f'{row["t"]:g}s {row["state"]}' + (f' (ref not found: {row["ref"]})' if row.get('ref') else ''))

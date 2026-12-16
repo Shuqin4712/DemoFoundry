@@ -3,7 +3,7 @@
   demofoundry kit new <lib> [--root-sel .x-card]    start a library: css, evidence notes, proof pages
   demofoundry kit proof <lib>                       regenerate its proof page from ui.py
   demofoundry kit record <lib> --evidence figma recording --qc pass --precision exact
-  demofoundry kit check [lib ...]                   what is not ready for an episode
+  demofoundry kit check [lib ...]                   what is not ready for an episode, and colours typed in the kit's CSS
   demofoundry kit scope <in.css> <out.css> --scope .acme-x
 
 Run from the product repo or give ``--root``. ``--precision`` is ``exact`` when sizes were
@@ -206,6 +206,9 @@ def record(root, a):
 
 def check(root, names):
     blocking, inexact = not_ready(io.load_json(root, 'kit/kit.json'), names)
+    kit_dir = os.path.join(str(root), 'kit')
+    if os.path.isfile(os.path.join(kit_dir, 'tokens.json')):
+        blocking += [f'colour typed instead of a token (a redesign misses it): {c}' for c in tokens.lint_kit(kit_dir)]
     for line in blocking:
         print(f'  ✗ {line}')
     if inexact:

@@ -67,6 +67,44 @@ def hex_rgb(h):
     return ','.join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
 
 
+TYPED = re.compile(r'#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(')
+
+
+def typed_colours(css):
+    """[(line, declaration)] for colours written straight into CSS instead of read from a token.
+
+    A typed colour is what a redesign misses: the theme flips and that line keeps its old value
+    (white text on a page that turned white). Write a token and use ``var(--<prefix>-<name>)``;
+    for a colour with alpha, ``color-mix(in srgb, var(--<prefix>-<name>) 30%, transparent)``.
+    A fallback inside ``var(--x, #fff)`` counts too: it is the value a missing token gets."""
+    css = re.sub(r'/\*.*?\*/', lambda m: re.sub(r'[^\n]', ' ', m.group(0)), css, flags=re.S)     # keep line numbers
+    out = []
+    for block in re.finditer(r'\{([^{}]*)\}', css):                       # declarations, never selectors such as #id
+        for d in re.finditer(r'[-\w]+\s*:[^;]*', block.group(1)):
+            if TYPED.search(d.group(0)):
+                at = block.start(1) + d.start()
+                out.append((css.count('\n', 0, at) + 1, ' '.join(d.group(0).split())))
+    return out
+
+
+def lint_kit(kit_dir):
+    """Colours typed in the kit's own CSS (``css/``, ``theme/``; not the generated ``tokens.css``):
+    ['css/app.css:64  color: #e5e5e5', ...]."""
+    out = []
+    for sub in ('css', 'theme'):
+        root = os.path.join(kit_dir, sub)
+        for here, _, files in sorted(os.walk(root)):
+            for name in sorted(files):
+                if not name.endswith('.css') or name == 'tokens.css':
+                    continue
+                path = os.path.join(here, name)
+                with open(path, encoding='utf-8') as f:
+                    found = typed_colours(f.read())
+                rel = os.path.relpath(path, kit_dir).replace(os.sep, '/')
+                out += [f'{rel}:{line}  {decl}' for line, decl in found]
+    return out
+
+
 def merge(base, over):
     """``over`` laid on ``base``. A value the base does not have is a typo, not a new token."""
     out = {**base, **{g: dict(base.get(g, {})) for g in GROUPS}}

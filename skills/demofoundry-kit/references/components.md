@@ -12,7 +12,7 @@ A rebuilt part is done only when `df compare` shows it beside the product in the
 
 `kit/tokens.json` holds the product's colours, fonts, sizes and words, and the colours of the place its films happen in. Fill it first, from evidence: the product's own design tokens, Figma variables, or values measured for QC. Everything else reads it:
 
-- CSS: `var(--<prefix>-accent)`, `var(--<prefix>-font-ui)`, `var(--<prefix>-col-w)`. `df gen` writes `tokens.css` from the file. No literal colour or repeated size in the kit's CSS.
+- CSS: `var(--<prefix>-accent)`, `var(--<prefix>-font-ui)`, `var(--<prefix>-col-w)`. `df gen` writes `tokens.css` from the file. No literal colour or repeated size in the kit's CSS: `df kit check` names every typed hex, `rgb()` or `hsl()`, a `var(--x, #fff)` fallback too. A colour with alpha is `color-mix(in srgb, var(--<prefix>-shadow) 30%, transparent)`.
 - `ui.py` and geometry: `T = tokens.load(<kit folder>)`, `T.size('col_w')`, `T.text('review')`. Derive boxes from sizes; never type a number the CSS also has.
 - The series and the episodes: `T.color('accent')`, `T.rgba('accent', .4)`, `T.font('ui')`, `T.text('review')`. The cursor, key caps, worlds and cover read tokens too.
 

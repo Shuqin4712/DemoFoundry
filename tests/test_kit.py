@@ -11,7 +11,7 @@ import unittest
 ENGINE = Path(__file__).resolve().parents[1] / 'skills/demofoundry/engine'
 sys.path.insert(0, str(ENGINE))
 
-from demofoundry import kit  # noqa: E402
+from demofoundry import kit, tokens  # noqa: E402
 
 
 def run(*args, cwd):
@@ -142,6 +142,31 @@ class RecordReadsTheProof(Kit):
         self.assertEqual(self.data()['libs']['editor']['qc'], 'unchecked')
         self.assertEqual(self.record('--note', 'the product changed it last week').returncode, 0)
         self.assertEqual(self.data()['libs']['editor']['passed_over'], ['1 of 1 measurements fail: card width'])
+
+
+class TypedColours(unittest.TestCase):
+    """A colour typed in the kit's CSS is what a theme flip misses."""
+
+    def test_finds_hex_rgb_and_fallbacks_not_ids_or_comments(self):
+        css = ('/* was #fff */\n#a1b2c3 .x { gap: 4px; }\n.card { color: #e5e5e5;\n  background: var(--ob-tint, rgba(255,255,255,.067)); }\n'
+               '.ok { color: var(--or-ink); box-shadow: 0 1px 2px color-mix(in srgb, var(--or-shadow) 6%, transparent); }\n'
+               '.h { fill: hsl(20 50% 50%); }\n')
+        self.assertEqual([line for line, _ in tokens.typed_colours(css)], [3, 4, 6])
+        self.assertIn('#e5e5e5', tokens.typed_colours(css)[0][1])
+
+    def test_orchard_has_none(self):
+        orchard = Path(__file__).resolve().parents[1] / 'skills/demofoundry/examples/orchard/demofoundry/kit'
+        self.assertEqual(tokens.lint_kit(str(orchard)), [])
+
+    def test_kit_check_names_the_line(self):
+        repo = Path(tempfile.mkdtemp(prefix='df-lint-'))
+        self.addCleanup(shutil.rmtree, repo, True)
+        run('init', '--product', 'Acme', '--no-upstream', cwd=repo)
+        css = repo / 'demofoundry/kit/css/editor.css'
+        css.write_text('.ac-x { color: #fff; }\n', encoding='utf-8')
+        r = run('kit', 'check', cwd=repo)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn('css/editor.css:1  color: #fff', r.stdout)
 
 
 class Scope(unittest.TestCase):

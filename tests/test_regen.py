@@ -12,7 +12,7 @@ ROOT = os.path.dirname(HERE)
 ENGINE = os.path.join(ROOT, 'skills', 'demofoundry', 'engine')
 sys.path.insert(0, ENGINE)
 
-from demofoundry import glide, hf, lens, light, regen, tokens  # noqa: E402
+from demofoundry import glide, hf, lens, light, regen, studio, tokens  # noqa: E402
 
 ORCHARD = os.path.join(ROOT, 'skills', 'demofoundry', 'examples', 'orchard')
 
@@ -111,24 +111,44 @@ class Redesign(unittest.TestCase):
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
     def regen(self, *args):
+        """{(episode number, variant): result}."""
         env = {**os.environ, 'PYTHONPATH': ENGINE, 'PYTHONIOENCODING': 'utf-8'}
         r = subprocess.run([sys.executable, '-m', 'demofoundry', 'regen', '--root', self.root, '--json', *args], env=env, capture_output=True, text=True, encoding='utf-8')
         self.assertTrue(r.stdout, r.stderr)
-        return r.returncode, {e['name'][:2]: e for e in json.loads(r.stdout)}
+        return r.returncode, {(e['name'][:2], e['variant']): e for e in json.loads(r.stdout)}
 
-    def test_redesign_reaches_every_film(self):
+    def test_redesign_reaches_every_film_in_one_run(self):
         self.regen()
-        code, same = self.regen()
-        self.assertEqual((code, {e['verdict'] for e in same.values()}), (0, {'same'}))
-        code, eps = self.regen('--variant', 'evergreen')
-        self.assertEqual(code, 0, eps)
-        for ep in eps.values():
-            self.assertEqual(ep['verdict'], 're-voice')
-            self.assertTrue(any('"In review"' in n and '"Review"' in n for n in ep['notes']), ep)
-            with open(os.path.join(ep['out'], 'assets/kit/css/tokens.css'), encoding='utf-8') as f:
+        code, films = self.regen()
+        self.assertEqual(code, 0, films)
+        self.assertEqual(sorted(films), [('01', ''), ('01', 'evergreen'), ('02', ''), ('02', 'evergreen')])
+        for (_, variant), film in films.items():
+            if not variant:                                             # nothing changed: the published film is as it was
+                self.assertEqual(film['verdict'], 'same')
+                continue
+            self.assertEqual(film['verdict'], 're-voice')               # the redesign renames a column the narration says
+            self.assertTrue(any('"In review"' in n and '"Review"' in n for n in film['notes']), film)
+            with open(os.path.join(film['out'], 'assets/kit/css/tokens.css'), encoding='utf-8') as f:
                 self.assertIn('--or-col-w: 322px', f.read())
-        code, after = self.regen()                                      # a preview leaves the published films alone
-        self.assertEqual({e['verdict'] for e in after.values()}, {'same'})
+        code, one = self.regen('--variant', 'evergreen')                # one redesign: still beside the published films
+        self.assertEqual(sorted(one), sorted(films))
+        self.assertEqual({e['verdict'] for k, e in one.items() if not k[1]}, {'same'})
+
+    def test_a_variant_plays_the_films_music(self):
+        ep = os.path.join(self.root, 'episodes', '01-command-palette')
+        for rel, data in (('assets/bgm/track.wav', b'RIFF'), ('_build/bgm-carve.json', b'{}')):
+            os.makedirs(os.path.dirname(os.path.join(ep, rel)), exist_ok=True)
+            with open(os.path.join(ep, rel), 'wb') as f:
+                f.write(data)
+        try:
+            os.environ['DEMOFOUNDRY_VARIANT'] = 'evergreen'
+            out = studio.Studio(ep).out
+        finally:
+            del os.environ['DEMOFOUNDRY_VARIANT']
+            shutil.rmtree(os.path.join(ep, 'assets', 'bgm'))
+            os.remove(os.path.join(ep, '_build', 'bgm-carve.json'))
+        for rel in ('assets/bgm/track.wav', '_build/bgm-carve.json'):
+            self.assertTrue(os.path.isfile(os.path.join(out, rel)), rel)
 
     def test_a_broken_generator_is_reported(self):
         bad = os.path.join(self.root, 'episodes', '03-broken')
@@ -139,8 +159,8 @@ class Redesign(unittest.TestCase):
             code, eps = self.regen()
         finally:
             shutil.rmtree(bad)
-        self.assertEqual((code, eps['03']['verdict']), (1, 'failed'))
-        self.assertIn('no such card', eps['03']['notes'][0])
+        self.assertEqual((code, eps['03', '']['verdict']), (1, 'failed'))
+        self.assertIn('no such card', eps['03', '']['notes'][0])
 
     def test_says_matches_whole_labels(self):
         self.assertTrue(regen.says('lands in In review, and', 'In review'))

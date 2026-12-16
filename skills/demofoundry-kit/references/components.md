@@ -16,7 +16,7 @@ A rebuilt part is done only when `df compare` shows it beside the product in the
 - `ui.py` and geometry: `T = tokens.load(<kit folder>)`, `T.size('col_w')`, `T.text('review')`. Derive boxes from sizes; never type a number the CSS also has.
 - The series and the episodes: `T.color('accent')`, `T.rgba('accent', .4)`, `T.font('ui')`, `T.text('review')`. The cursor, key caps, worlds and cover read tokens too.
 
-Then a redesign is an edit to that file, and `df regen` redraws the series and says which shots and which narration need a look. To see a redesign before it ships, put only what changes in `kit/variants/<name>.json` and run `df regen --variant <name>`: the published films stay as they are. Test every kit this way once, with a dark or light flip and a 15 % wider main component. What breaks was written twice.
+Then a redesign is an edit to that file, and `df regen` redraws the series and says which shots and which narration need a look. To see a redesign before it ships, put only what changes in `kit/variants/<name>.json` and run `df regen`: it redraws the published films and draws the redesign beside each one in the same run, frame for frame on the same clock, with the same narration and music (`--variant <name>` for that redesign alone). Test every kit this way once, with a dark or light flip and a 15 % wider main component. What breaks was written twice.
 
 ## From Figma recreation or product source
 

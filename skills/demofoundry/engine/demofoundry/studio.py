@@ -79,7 +79,8 @@ class Studio:
         return self.kit_module('ui.py')
 
     def _prepare_out(self):
-        """A non-default format's own project: project files and the final narration, copied fresh."""
+        """A format's or variant's own project: project files, the final narration and the film's music, copied fresh.
+        A variant is the same film in another design: same words, same clock, so the same music and its ducking."""
         os.makedirs(self.out, exist_ok=True)
         for f in ('hyperframes.json', 'package.json', 'meta.json'):
             src = os.path.join(self.episode, f)
@@ -89,12 +90,18 @@ class Studio:
                 name = os.path.basename(self.episode)
                 with open(os.path.join(self.out, f), 'w', encoding='utf-8', newline='\n') as fh:
                     fh.write(text.replace(f'-{name}"', f'-{name}-{self.variant or self.format}"'))
-        for rel in (('voice', 'final'), ('assets', 'media')):          # narration and the episode's own media
+        for rel in (('voice', 'final'), ('assets', 'media'), ('assets', 'bgm')):          # narration, the episode's own media, its music
             src, dst = os.path.join(self.episode, *rel), os.path.join(self.out, *rel)
             if os.path.isdir(dst):
                 shutil.rmtree(dst)
             if os.path.isdir(src):
                 shutil.copytree(src, dst)
+        src, dst = os.path.join(self.episode, '_build', 'bgm-carve.json'), os.path.join(self.out, '_build', 'bgm-carve.json')
+        if os.path.isfile(dst):
+            os.remove(dst)
+        if os.path.isfile(src):                                          # the music's ducking under the voice (hf.carve)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copyfile(src, dst)
 
     def sync_kit(self):
         """Copy kit theme, css, icons and fonts into ``<out>/assets/kit/`` (replaced each time)."""

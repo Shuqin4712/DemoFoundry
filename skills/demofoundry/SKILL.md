@@ -47,7 +47,7 @@ Below, `df` stands for that prefix. Never run the engine with system `python3`.
 | To continue, fix or give feedback on an episode | `demofoundry-episode` |
 | To publish a finished episode | `demofoundry-episode`, `publish` stage. Needs their acceptance first |
 | UI that looks wrong, or a Figma link, recording or screenshot to rebuild | `demofoundry-kit` |
-| The product was redesigned, or a label changed | Update the kit from the new evidence (`demofoundry-kit`), then `df regen` from the product repo: it redraws every episode and names the shots and narration that need a look. To preview first: `kit/variants/<name>.json` and `df regen --variant <name>` |
+| The product was redesigned, or a label changed | Update the kit from the new evidence (`demofoundry-kit`), then `df regen` from the product repo: it redraws every episode and names the shots and narration that need a look. To preview a redesign first, put it in `kit/variants/<name>.json`: `df regen` draws it beside every published film, in step with it |
 | The first episode of a product, or a change to the look, opening or closing of every film | `demofoundry-kit`, its series part |
 | A component the episode needs but the kit lacks | `demofoundry-kit`, then back to the episode |
 | The voice, its speed or a pronunciation; their own recording; music, its level or licence | `demofoundry-audio` |

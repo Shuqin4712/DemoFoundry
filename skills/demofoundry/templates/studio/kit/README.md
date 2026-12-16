@@ -7,7 +7,7 @@ The product's UI, rebuilt as code. Only components that really passed QC get a â
 
 ## Tokens
 
-`tokens.json` holds the product's colours, fonts, sizes and words; everything else reads them. To preview a redesign, put only what changes in `variants/<name>.json` and run `demofoundry regen --variant <name>`.
+`tokens.json` holds the product's colours, fonts, sizes and words; everything else reads them. To preview a redesign, put only what changes in `variants/<name>.json` and run `demofoundry regen`: every film is drawn again with each redesign beside it.
 
 ## Known differences
 

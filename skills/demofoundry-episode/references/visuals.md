@@ -33,6 +33,17 @@ A product in a black room looks like every other generated film. Give it a place
 
 Write it as numbers in one LOOK comment (colour tokens, type sizes and weights, reading floor).
 
+## Type
+
+The film's own words (its headline, the product's name at the end, a label lying on the place) are designed for this product and this episode, the way a poster is laid out for what it says. The engine has no headline function to fill in. Two films of one product share typefaces and ink; their layouts differ when what they say differs.
+
+- **Start from the product.** Its own typeface, or one that belongs beside it; its name, its material, its users. A tool for type designers can set the headline as a specimen; a terminal tool can type it; a tool about weight and stock can stamp it. Write the reason in the LOOK comment, as for the place.
+- **Lay it out for this episode.** Where the words sit follows from the shot under them: beside the object when it fills one side, above it when it is wide, across the frame when nothing else is there yet. Break lines on the meaning, not the width. Give the area the type takes back to the framing (`within=`), so the product is framed in what is left.
+- **Choose how it enters for what it says.** Words can rise, be stamped, typed, wiped in, cast, or simply cut on: the entrance is part of the sentence. Hang it on the narration word that says the same thing.
+- **Anything is allowed above the floors.** Masks, clip paths, SVG text on a path, a canvas or WebGL layer: write it in `series.py` or `gen.py`.
+
+The floors are the same for every design. Mark each piece of type with `data-df-type="headline"` (or `name`, `label`, `caption`) on the element that holds its words, and `df audit` measures it while it holds still: letters at least 28 px on a 1080p screen (`min_type`), a contrast of 3:1 between the type and what is under it (`min_contrast`), held long enough to read (1 s plus 0.2 s a word), inside the frame, and never lying on the interface. Masked words need `data-layout-ignore` for HyperFrames' own layout check, as Orchard's do. Type drawn into a canvas or a video has no DOM: the audit cannot see it, so check it on frames yourself and say so in the report.
+
 ## One thing carries the film
 
 Pick one real object of the product (a card, a file, a message) and let everything happen to it. It fills the first frame, large, with the headline. The camera pulls back and finds it in the product. It folds into the control that acts on it (`lens.fold`), comes out changed, and is what other people see at the end. The viewer follows a thing, not a tour of screens, and every transition has something to travel with.

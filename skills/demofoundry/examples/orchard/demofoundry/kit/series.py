@@ -11,16 +11,21 @@ camera pulls back to find it on a full board, everything that happens, happens t
 
 THE CAMERA. Interface is seen flat and large, never tilted. Moves are `rig.glide`. What a beat is
 about is kept (`isolate`) and the rest of the window leaves, so no shot shows half a sentence.
+
+THE TYPE. Orchard's own, written here (the engine draws no headline): DM Sans, heavy and tight,
+centred above the card; each word rises out of its own mask, the way a plant comes up out of soil,
+and leaves upward when the camera pulls back. The name at the end is the same type, very large.
 """
 from demofoundry import hf, io, lens, light, look, polish, stage
+from demofoundry.num import R3
 
 import importlib.util, os
 _spec = importlib.util.spec_from_file_location('orchard_ui', os.path.join(os.path.dirname(__file__), 'ui.py'))
 ui = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(ui)
 T = ui.T
 
-# LOOK: every colour is a token; type DM Sans, headline 104 px / 750 / -0.045 em, name 236 px / 800 / -0.06 em, tagline 62 px / 550
-LOOK = look.Look(ink=T.color('stage_ink'), font=T.font('ui'), grain=.045, key=(T.color('key_top'), T.color('key_side'), T.color('stage_ink')))
+# LOOK: every colour is a token; headline 104 px / 750 / -0.045 em, name 236 px / 800 / -0.06 em, tagline 62 px / 550
+LOOK = look.Look(font=T.font('ui'), grain=.045, key=(T.color('key_top'), T.color('key_side'), T.color('stage_ink')))
 DAY = light.World(lift=T.color('day_lift'), base=T.color('day_base'), centre=(40, 30), ink=T.color('stage_ink'),
                   lights=[(20, 4, 980, T.rgb('day_sun'), .85)],
                   pattern=light.leaves(T.color('day_leaf'), seed=11, blur=12), pattern_alpha=.34)
@@ -31,6 +36,44 @@ TAGLINE = 'Plan at the speed of thought.'
 CURSOR = stage.cursor_svg(T.color('inverse'), T.color('on_inverse'))          # dark with a pale edge, and the other way round when the product is dark
 NARRATION_GAIN_DB = 6.5          # Kokoro reads at about -25 LUFS; lifted (then limited at -1 dBTP) the film lands near -16
 END_HOLD = 1.9                   # after the last word
+
+
+
+# ───────────────────────── type ─────────────────────────
+TYPE_CSS = (f'      .es-title{{position:absolute;left:0;right:0;text-align:center;font-family:{T.font("ui")};color:{T.color("stage_ink")};z-index:20;pointer-events:none}}\n'
+            '      .es-title .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .12em .08em;margin:0 -.06em}\n'
+            '      .es-title .w>span{display:inline-block}\n')
+
+
+def title(tid, text, y, size=96, weight=700, track=-0.035, accent=None, ink=None, kind='headline'):
+    """A line of Orchard type centred at screen ``y`` (top), each word in its own mask. ``accent``: words in
+    the accent colour; ``ink``: the line's colour on another world than the day's; ``kind``: what ``df audit`` reads it as."""
+    accent = set(accent or ())
+    words = ''.join(f'<span class="w"><span id="{tid}-w{i}"{" style=color:var(--acc)" if w.strip(".,!?") in accent else ""}>{w}</span></span> '
+                    for i, w in enumerate(text.split()))
+    # masked words: hidden ones sit under their mask, which HyperFrames' layout check reads as overlap
+    return (f'<div class="es-title" id="{tid}" data-layout-ignore="" data-df-type="{kind}" style="top:{y}px;font-size:{size}px;font-weight:{weight};letter-spacing:{track}em;line-height:1.08{f";color:{ink}" if ink else ""}">'
+            f'{words.strip()}</div>')
+
+
+def title_in(tl, tid, n, t, stagger=0.06, d=0.7):
+    """Words rise out of their masks, one after another."""
+    for i in range(n):
+        ti = R3(t + i * stagger)
+        tl.set(f'#{tid}-w{i}', '{autoAlpha: 1}', ti)            # hidden until its turn: a mask alone leaks tall glyphs
+        tl.fromto(f'#{tid}-w{i}', '{yPercent: 110}', f'{{yPercent: 0, duration: {d}, ease: "expo.out"}}', ti)
+
+
+def title_out(tl, tid, n, t, stagger=0.035, d=0.4):
+    for i in range(n):
+        tl.to(f'#{tid}-w{i}', f'{{yPercent: -110, duration: {d}, ease: "power3.in"}}', R3(t + i * stagger))
+        tl.set(f'#{tid}-w{i}', '{autoAlpha: 0}', R3(t + i * stagger + d))
+
+
+def title_init(tl, tid, n):
+    for i in range(n):
+        tl.init(f'#{tid}-w{i}', '{yPercent: 110, autoAlpha: 0}')
+
 
 C = ui.Card
 BOARD = [
@@ -73,8 +116,8 @@ class Series:
         ``apart``: (column, card) pairs the episode draws itself; ``extra``: layers of its own that pour in with the board."""
         tl.js('// opening: the card, then the board it lives on')
         tl.fromto('#es-hot', '{y: 70, rotation: 5, scale: 1.1, transformOrigin: "50% 50%"}', '{y: 0, rotation: 0, scale: 1, duration: .95, ease: "expo.out"}', 0.0)
-        look.title_init(tl, 'open-t', n_words)
-        look.title_in(tl, 'open-t', n_words, 0.0, stagger=.05, d=.7)
+        title_init(tl, 'open-t', n_words)
+        title_in(tl, 'open-t', n_words, 0.0, stagger=.05, d=.7)
         for sel in ('w-frame', 'w-sidebg', 'w-side', 'w-top', 'w-head'):
             tl.init(f'#{sel}', '{autoAlpha: 0}')
             tl.to(f'#{sel}', '{autoAlpha: 1, duration: .24, ease: "power1.out"}', pull_at + (.72 if sel in ('w-frame', 'w-sidebg') else .82))   # once it has sunk below the headline
@@ -89,9 +132,9 @@ class Series:
                 k += 1
         for sel in extra:
             tl.enter(f'#{sel}', '{y: 210, autoAlpha: 0}', '{y: 0, autoAlpha: 1, duration: .8, ease: "expo.out"}', pull_at + .3)
-        look.title_out(tl, 'open-t', n_words, out_at)
+        title_out(tl, 'open-t', n_words, out_at)
         rig.glide(pull_at, self.wide, d=1.3)                               # reason: the card is one of many
-        return look.title('open-t', headline, 104, size=104, weight=750, track=-.045, accent=accent)
+        return title('open-t', headline, 104, size=104, weight=750, track=-.045, accent=accent)
 
     def cursor(self, tl, rig):
         """The pointer; its element is ``CURSOR``, in the screen layer."""
@@ -144,13 +187,13 @@ class Series:
         tl.set('#es-end', '{autoAlpha: 1}', t_mark)
         tl.fromto('#end-m', '{y: -620, rotation: -28}', '{y: 0, rotation: 0, duration: .62, ease: "bounce.out"}', t_mark)   # a fruit falls: the one thing in the film allowed to bounce
         tl.fromto('#end-m-leaf', '{scale: 0, rotation: -60, svgOrigin: "33 17"}', '{scale: 1, rotation: 0, duration: .5, ease: "back.out(2.2)"}', t_mark + .42)
-        look.title_init(tl, 'close-n', 1); look.title_init(tl, 'close-t', len(TAGLINE.split()))
-        look.title_in(tl, 'close-n', 1, name_at - .04, d=.8)
-        look.title_in(tl, 'close-t', len(TAGLINE.split()), tag_at - .06, stagger=.06)
+        title_init(tl, 'close-n', 1); title_init(tl, 'close-t', len(TAGLINE.split()))
+        title_in(tl, 'close-n', 1, name_at - .04, d=.8)
+        title_in(tl, 'close-t', len(TAGLINE.split()), tag_at - .06, stagger=.06)
         ink = FOCUS.ink
         return (f'<div id="es-end" class="or-ui" data-layout-ignore="" style="position:absolute;left:{W / 2 - 105}px;top:{H * .155}px;z-index:21">{ui.mark(210, "end-m")}</div>'
-                + look.title('close-n', 'Orchard', H * .37, size=236, weight=800, track=-.06, ink=ink)
-                + look.title('close-t', TAGLINE, H * .645, size=62, weight=550, track=-.022, ink=ink))
+                + title('close-n', 'Orchard', H * .37, size=236, weight=800, track=-.06, ink=ink, kind='name')
+                + title('close-t', TAGLINE, H * .645, size=62, weight=550, track=-.022, ink=ink))
 
     def toast_at(self, tl, sel, t, t_out, y=None):
         """A toast in screen space, centred in the bottom band. Its 15 px text reads at 31 px."""
@@ -169,7 +212,7 @@ class Series:
         close = light.ground([('close', FOCUS)], waiting=True, z=19)          # above the interface, under the name
         css = f'''
       #root{{position:absolute;inset:0;width:{studio.canvas[0]}px;height:{studio.canvas[1]}px;overflow:hidden;--acc:{T.color("stage_accent")}}}
-{rig.css()}{look.css(LOOK)}{light.css()}{style}{stage.cursor_css(T.size("cursor"))}'''
+{rig.css()}{look.css(LOOK)}{TYPE_CSS}{light.css()}{style}{stage.cursor_css(T.size("cursor"))}'''
         init_js, tl_js = tl.script()
         body = rig.html(world, back=back, front=focus + close + over + look.finish())
         script = f'''{init_js}

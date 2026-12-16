@@ -8,7 +8,7 @@ Shared by the four DemoFoundry skills, which run it as `demofoundry <command>`. 
 | `hf` | Everything HyperFrames-specific: GSAP timeline lines, sub-composition shell, `index.html`, audio attributes |
 | `cues`, `plan` | Cue timeline: word times scoped by narration clip; the placeholders and cues in `SCRIPT.md` |
 | `lens`, `glide` | Shots computed from component boxes, the 3D rig, smooth camera routes, interface held on the screen |
-| `light`, `look` | The place a film happens in, its light, changes of world; type, keys and grain |
+| `light`, `look` | The place a film happens in, its light, changes of world; key caps and grain. Type is the kit's own, held to floors by `audit` |
 | `tokens`, `regen` | The product's colours, fonts, sizes and words in one file; regenerate the series after a change and say what needs a look |
 | `stage` | The oversized cursor |
 | `fx` | Strokes, wipe reveal, typing, fly-in |
@@ -22,7 +22,7 @@ Shared by the four DemoFoundry skills, which run it as `demofoundry <command>`. 
 | `kit` | Start a library, regenerate proof pages from `ui.py`, record QC, scope product CSS |
 | `init`, `doctor`, `episode`, `status` | Create a studio, check the machine, open episodes (`new-episode`), report progress |
 | `gate` | Stages and checkpoints (`episode`) |
-| `check`, `audit`, `compare` | `hyperframes check`; picture audits; film frames beside screenshots of the real product in the same state |
+| `check`, `audit`, `compare` | `hyperframes check`; picture audits, the film's type among them; film frames beside screenshots of the real product in the same state |
 | `render`, `rendercheck`, `master` | Render with temp files and frame cache inside the episode; narration and loudness of the film; final loudness |
 | `cover`, `srt`, `publish` | Cover from the product's template, captions, the publish folder |
 | `av`, `fingerprint`, `serve`, `which`, `io`, `num` | ffmpeg helpers, probe pages, no-cache server, cross-platform program lookup, UTF-8 / LF files, number rounding |

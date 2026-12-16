@@ -89,7 +89,7 @@ class LookFacts(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertIn('levels', found[0])
         with contextlib.redirect_stderr(io.StringIO()) as err:
-            look.css(look.Look(ink='#fff', font='Inter', key=('#fff', '#eee', '#111'), grain=0))
+            look.css(look.Look(font='Inter', key=('#fff', '#eee', '#111'), grain=0))
         self.assertIn('bands', err.getvalue())
 
 

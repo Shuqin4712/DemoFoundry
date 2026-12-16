@@ -28,6 +28,7 @@ List the kit's elements in `categories`. Put the main content in a category name
 | `framing`: the subject is too small | Frame closer ([camera.md](camera.md)) | a lower `min_subject` only for a deliberate wide shot, with a reason |
 | `flash`: something shows, vanishes, then enters | Hide it before its parent shows ([visuals.md](visuals.md), Beats) | never |
 | `cues`: a cue in SCRIPT.md has no event on its word | Hang the event on the word with `w.event` | never: change the cues only with the user |
+| `type`: the film's own type is too small, too faint, too brief to read, cut off, or lies on the interface | Change its design in `gen.py` or `series.py`: larger, elsewhere, another ink, a longer hold | `covered` while a world or sheet hides the interface; `bleed` for type that runs off the edge by design; `allow` with `"type"` only when the design lays type on the product |
 
 Every `holds` entry needs a true reason, and the report lists them. The end card normally needs one. Never widen rules to pass a problem you can see: that is tuning a known mismatch.
 

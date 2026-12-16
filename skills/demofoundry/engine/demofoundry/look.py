@@ -1,13 +1,17 @@
-"""The finish of a film, kept apart from the product's UI: type, keys, vignette, grain.
+"""The finish of a film, kept apart from the product's UI: keys, vignette, grain.
 Where it happens, and in what light, is a ``light.World``.
 
-The same kit can read as a calm tutorial or a launch film depending on this
-layer. Everything is plain markup and timeline lines, deterministic (no random,
+Everything is plain markup and timeline lines, deterministic (no random,
 no onUpdate), so a seek always shows the same frame.
 
-    title    big kinetic type in screen space (words rise out of a mask)
     keys     key caps on screen while a shortcut is pressed
     finish   vignette and grain above everything
+
+The engine draws no headline. A film's type (its headline, the product's name, a label on the
+place) is designed for that product and that episode, in the kit's ``series.py`` or the episode's
+``gen.py``: its font, where it sits, how it enters. Mark each piece ``data-df-type="headline"``
+(or ``name``, ``label``, ``caption``): ``df audit`` then holds it to the floors every film keeps,
+large enough, enough contrast, on screen long enough to read, inside the frame, off the interface.
 """
 from dataclasses import dataclass
 import sys
@@ -23,8 +27,7 @@ GRAIN = ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width=
 @dataclass
 class Look:
     """Colours and font come from the kit's tokens; there is no house style to fall back on."""
-    ink: str                               # titles
-    font: str
+    font: str                              # key legends
     key: tuple                             # key caps: face top, face bottom, legend
     grain: float = .05
     vignette: float = 0
@@ -35,9 +38,6 @@ def css(look, p='es'):
         print('! look: a gradient ground with no grain bands in H.264: set grain to 0.03-0.08', file=sys.stderr)
     return (f'      #{p}-vig{{position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 100% at 50% 50%,transparent 55%,rgba(0,0,0,{look.vignette}) 100%);z-index:30}}\n'
             f'      #{p}-grain{{position:absolute;inset:0;pointer-events:none;opacity:{look.grain};background-image:url("{GRAIN}");mix-blend-mode:overlay;z-index:31}}\n'
-            f'      .{p}-title{{position:absolute;left:0;right:0;text-align:center;font-family:{look.font};color:{look.ink};z-index:20;pointer-events:none}}\n'
-            f'      .{p}-title .w{{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .12em .08em;margin:0 -.06em}}\n'
-            f'      .{p}-title .w>span{{display:inline-block}}\n'
             f'      .{p}-keys{{position:absolute;display:flex;gap:18px;z-index:22;pointer-events:none}}\n'
             f'      .{p}-key{{display:flex;align-items:center;justify-content:center;min-width:112px;height:112px;padding:0 26px;border-radius:24px;'
             f'background:linear-gradient(180deg,{look.key[0]},{look.key[1]});color:{look.key[2]};font:600 54px/1 {look.font};'
@@ -47,37 +47,6 @@ def css(look, p='es'):
 def finish(p='es'):
     """Vignette and grain above everything. Put it in ``Rig.html(front=...)`` after the overlays."""
     return f'<div id="{p}-vig"></div><div id="{p}-grain"></div>'
-
-
-# ───────────────────────── type ─────────────────────────
-def title(tid, text, y, size=96, weight=700, track=-0.035, accent=None, p='es', ink=None):
-    """Big centred headline at screen ``y`` (top). Words wrapped for the rise; ``accent``: words drawn in the
-    accent colour; ``ink``: this line's colour when it sits on another world than the look's."""
-    accent = set(accent or ())
-    words = ''.join(f'<span class="w"><span id="{tid}-w{i}"{" style=color:var(--acc)" if w.strip(".,!?") in accent else ""}>{w}</span></span> '
-                    for i, w in enumerate(text.split()))
-    # masked kinetic type: hidden words sit under their mask, which layout checks read as overlap
-    return (f'<div class="{p}-title" id="{tid}" data-layout-ignore="" style="top:{y}px;font-size:{size}px;font-weight:{weight};letter-spacing:{track}em;line-height:1.08{f";color:{ink}" if ink else ""}">'
-            f'{words.strip()}</div>')
-
-
-def title_in(tl, tid, n, t, stagger=0.06, d=0.7):
-    """Words rise out of their mask, one after another."""
-    for i in range(n):
-        ti = R3(t + i * stagger)
-        tl.set(f'#{tid}-w{i}', '{autoAlpha: 1}', ti)            # hidden until its turn: a mask alone leaks tall glyphs
-        tl.fromto(f'#{tid}-w{i}', '{yPercent: 110}', f'{{yPercent: 0, duration: {d}, ease: "expo.out"}}', ti)
-
-
-def title_out(tl, tid, n, t, stagger=0.035, d=0.4):
-    for i in range(n):
-        tl.to(f'#{tid}-w{i}', f'{{yPercent: -110, duration: {d}, ease: "power3.in"}}', R3(t + i * stagger))
-        tl.set(f'#{tid}-w{i}', '{autoAlpha: 0}', R3(t + i * stagger + d))
-
-
-def title_init(tl, tid, n):
-    for i in range(n):
-        tl.init(f'#{tid}-w{i}', '{yPercent: 110, autoAlpha: 0}')
 
 
 # ───────────────────────── keys ─────────────────────────

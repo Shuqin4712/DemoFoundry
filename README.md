@@ -1,6 +1,8 @@
 # DemoFoundry
 
-**Product videos, maintained like code. Redesigns and new features regenerate in one step.**
+**Your product changes. Your film keeps up.**
+
+DemoFoundry makes product explainer films: 30 to 60 seconds that make a product, or one feature of it, understood, shown in the product's real interface. Tutorials, feature explainers, product intros. When the product changes, the films follow.
 
 [中文](README_CN.md) · Agent skills for Claude Code and Codex · Built on [HyperFrames](https://github.com/heygen-com/hyperframes) · Apache-2.0
 
@@ -12,9 +14,9 @@
 
 ## A video is done when it renders. Your product isn't.
 
-Agents can already make a good-looking product video. The trouble starts afterwards: the UI is redesigned, a feature ships, and every film you made is out of date. Re-recording a screen, or prompting a one-shot generator again, starts from zero each time.
+Agents can already make a good-looking film about a product. The trouble starts afterwards: the UI is redesigned, a feature ships, and every film you made is out of date. Re-recording a screen, or prompting a one-shot generator again, starts from zero each time.
 
-DemoFoundry treats your product videos as a codebase. Your UI is rebuilt once as a **product kit** of components. Each selling point is an **episode**: a short program that composes the kit and hangs every click and caption on the word of the narration that names it. When the product changes, you change the kit and regenerate.
+DemoFoundry treats your explainer films as a codebase. Your UI is rebuilt once as a **product kit** of components. Each selling point is an **episode**: a short program that composes the kit and hangs every click and caption on the word of the narration that names it. When the product changes, you change the kit and regenerate.
 
 | After the first film… | Screen recording + voiceover | One-shot agent video | **DemoFoundry** |
 | --- | --- | --- | --- |
@@ -40,6 +42,23 @@ The product's colours, fonts, sizes and words live in one file, `kit/tokens.json
 Point the agent at a pull request or a changelog. It finds the changed feature and drafts an episode, which then goes through the same review checkpoints as any other.
 
 HyperFrames renders and checks the pictures. DemoFoundry directs them: one real object of your product carries each film, in a place designed for that product, with a camera computed from the interface's own geometry.
+
+## Why this exists
+
+DemoFoundry grew out of making tutorial videos for a company's product. Each episode took days: record the screen, edit, voice it, and start again whenever the interface changed. A product film made for another tool showed how good a film about software could look, and the question became how to get there without days of work per episode.
+
+An episode came down to an afternoon, and then, as agent skills, a first episode for a product the agent had never seen took about 26 minutes from one paragraph and a URL.
+
+What has been tested, and what has not:
+
+| Claim | Where it stands |
+| --- | --- |
+| The interface is rebuilt precisely | With screenshots, Figma or the product's own CSS, measured to ±0.3 px where the evidence allows. A screen recording alone proves behaviour, not sizes: those components are marked "not exactly measured" |
+| A new voice keeps the film in sync | Tested on Orchard episode 1: another voice, 15 of 15 cues still on their word, `gen.py` untouched. A changed line of narration is not tested yet |
+| You can bring your own narration | Yes, as one audio file per paragraph today. It is cut at its real pauses and aligned word by word |
+| A redesign redraws every film | Tested on Orchard and on two test films of another product: one file of design values changed, one `df regen` |
+
+The engine guards a floor: the interface looks like the product, pictures land on their words, everything that must be read can be read, the checks pass. Above that floor the agent designs each product's films its own way: the place, the type, the motion. Two products should not look like one template.
 
 ## Install
 
@@ -127,7 +146,7 @@ Generate and render them yourself with `df gen` and `df render`; the [v0.1.0 rel
 
 - **Pillar 3 is not built yet.** Release-to-draft is the next work.
 - **A redesign that moves things still takes work.** Colours, sizes and words follow by themselves. A control that moves to another place, or a step that no longer exists, is a change to the component or the episode.
-- **Narrated tutorials only, for now.** Silent operation demos, simulated UI screenshots and music-driven promo films are planned.
+- **Narrated explainer films only, for now.** Silent operation demos and simulated UI screenshots are planned. Adverts are not what it is for.
 - **English narration.** Chinese works but is experimental.
 - **Rebuilding takes agent time.** The first episode of a product is the slow one: the kit is built while making it. Later episodes reuse it.
 - **Fidelity follows evidence.** With only a recording, sizes are marked "not exactly measured" and the agent tells you which components those are.

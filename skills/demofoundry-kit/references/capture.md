@@ -69,4 +69,4 @@ Never import the product's JS into the kit. The kit rebuilds how the UI looks; t
 
 ## What to write down
 
-For every source, in `kit/evidence/<lib>/README.md`: what it is, where it came from (file and commit, URL and date, recording and second), and which states it shows. `PRODUCT.md`'s Evidence lines point here.
+For every source, in `kit/evidence/<lib>/README.md`: what it is, where it came from (file and commit, URL and date, recording and second), and which states it shows. The `evidence` of each state in `map.json` points here.

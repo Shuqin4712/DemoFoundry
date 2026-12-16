@@ -29,7 +29,7 @@ Which source governs what, and how to store it: [evidence.md](evidence.md).
 
 ## Write `kit/PRODUCT.md`
 
-Sections, in this order, as in Orchard: one line, who uses it, what they use it for, words, sources, selling points, not understood yet. Write it in the product's own language for the films (English unless the user says otherwise).
+Sections, in this order, as in Orchard: one line, who uses it, what they use it for, words, sources, selling points. Write it in the product's own language for the films (English unless the user says otherwise). What the interface shows (each feature's path and output, the evidence, what is not understood yet) goes in `map.json` beside it, once ([map.md](map.md)).
 
 **A selling point is one problem a user has, solved by the product.** It is the unit of an episode. A feature that solves two problems is two selling points; three features that together solve one problem are one. Each one has:
 
@@ -37,11 +37,8 @@ Sections, in this order, as in Orchard: one line, who uses it, what they use it 
 | --- | --- |
 | Problem | What goes wrong or is slow without it, concretely enough to show on screen |
 | Why this feature | Why this way of solving it, against how people do it now |
-| Path | Every step, with UI text copied exactly, in the order a user takes them |
-| Output | What exists afterwards, with its exact UI text. If no source shows the output itself (a file saved, a clipboard, a message sent), read the code that produces it before claiming what it contains |
+| Feature | Its id in `map.json`, where its path (every step, UI text exact), its output and its evidence are. If no source shows the output itself (a file saved, a clipboard, a message sent), read the code that produces it before claiming what it contains |
 | Then | What the user does with the result. This is where a film ends |
-| Evidence | Where each step and state was seen |
-| Missing | What no source shows yet |
 
 The difference between a useful entry and a useless one:
 
@@ -49,24 +46,24 @@ The difference between a useful entry and a useless one:
 | --- | --- | --- |
 | Problem | "Users want to be more productive." | "A card reaches `In review` and sits there until someone remembers to ask a reviewer." |
 | Why this feature | "It is powerful and flexible." | "The rule runs on every move, so nobody has to remember." |
-| Path | "Open the palette and run the command." | "Select the card → `⌘K` → type `move to review` → `Move to In review` → `↵`." |
-| Output | "The task is done." | "The card is in `In review`; a toast reads 'ORC-142 moved to In review · synced to 6 people'." |
+| Path (map) | "Open the palette and run the command." | `card.selected` → `⌘K` → `palette.open` → type `move to review` → `palette.filtered` → `↵` → `card.in-review` |
+| Output (map) | "The task is done." | "The card is in `In review`; a toast reads 'ORC-142 moved to In review · synced to 6 people'." |
 | Then | "Saves time." | "Teammates see the move live, so nobody posts 'moved it' in chat and the reviewer can start." |
 
 The useless versions could describe any product. If an entry could, it is not understood yet.
 
 **Order the selling points** by what a viewer needs first: a later episode may assume an earlier one's gesture, never the other way round.
 
-**Not understood yet** lists what you saw but cannot explain: a sidebar item with no source, a button whose result nothing shows. Keeping it visible is how gaps get asked about instead of guessed.
+**`unknown`** in the map lists what you saw but cannot explain: a sidebar item with no source, a button whose result nothing shows. Keeping it visible is how gaps get asked about instead of guessed.
 
 ## Modes
 
 - **Review.** Ask for what is missing. Show the selling points and their order to the user, and change them until the user agrees. Read their corrections closely: they are the product's owner.
-- **Auto.** Take everything from the sources. What cannot be read stays under Missing or Not understood yet and goes in the report. Never fill a gap with a plausible guess. If the selling point the user asked for has no path you can show, stop and say what is needed.
+- **Auto.** Take everything from the sources. What cannot be read stays a state with no evidence or an `unknown` in the map, and goes in the report. Never fill a gap with a plausible guess. If the selling point the user asked for has no path you can show, stop and say what is needed.
 
 In both modes, collecting more sources yourself (a URL, the product running locally) is better than guessing. A paid action, a real account's data, or anything that sends messages needs the user's go-ahead first.
 
 ## Keep it current
 
-- An episode's script starts from its selling point here. If the episode finds something new (a step, an exact label, a better "then"), update this file in the same change.
-- A product change that alters a path changes this file first, then the kit, then the films that show that path.
+- An episode's script starts from its selling point here and its feature in the map. If the episode finds something new (a step, an exact label, a better "then"), update the file it belongs in, in the same change.
+- A product change that alters a path changes the map first, then the kit, then the films that show that path (`df kit map` lists them under the feature).

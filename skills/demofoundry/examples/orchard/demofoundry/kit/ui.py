@@ -1,6 +1,7 @@
 """Orchard: a made-up project tracker, the showcase product.
 
-Components return markup; geometry functions return world boxes (x, y, w, h) in
+Components return markup and are marked ``@component``: ``df kit map`` lists them, with the
+states of ``map.json`` that show them. Geometry functions return world boxes (x, y, w, h) in
 1x px, so a generator can frame, point at and fly any part without measuring a
 screenshot. Child ids are ``<instance id>-<part>``.
 
@@ -14,6 +15,7 @@ import os
 
 from demofoundry import tokens
 from demofoundry.num import R3
+from demofoundry.productmap import component
 
 T = tokens.load(os.path.dirname(os.path.abspath(__file__)))
 _s = T.size
@@ -121,13 +123,16 @@ ICONS = {
 }
 
 
+@component
 def icon(name):
+    """One of the interface's line icons by name (``ICONS``)."""
     return f'<svg class="or-ic" viewBox="0 0 24 24">{ICONS[name]}</svg>'
 
 
 def _c(name): return T.var(name)
 
 
+@component
 def mark(size, mid='or-mark'):
     """Orchard's mark: a fruit and its leaf. ``<mid>-fruit``, ``<mid>-leaf`` for a film that draws it."""
     return (f'<svg class="or-mark" id="{mid}" width="{size}" height="{size}" viewBox="0 0 64 64"><circle id="{mid}-fruit" cx="32" cy="37" r="22" fill="{_c("art_fruit")}"/>'
@@ -168,11 +173,14 @@ def _index():
 COVERS = {'checklist': _checklist, 'report': _report, 'night': _night, 'index': _index}
 
 
+@component
 def avatar(who, extra=''):
+    """A person's initials on their colour. ``who``: MK, JS, AL, RT or NV."""
     return f'<span class="or-av" style="background:{person(who)}"{extra}>{who}</span>'
 
 
 # ───────────────────────── components ─────────────────────────
+@component
 def card(cid, c, x=0, y=0):
     """A card. ``<cid>-who`` is its assignee."""
     lab = c.label.lower()
@@ -183,6 +191,7 @@ def card(cid, c, x=0, y=0):
             f'<span class="or-pri">{bars}</span><span class="or-due">{c.due}</span><span class="or-who" id="{cid}-who">{avatar(c.who)}</span></div></div>')
 
 
+@component
 def column(wid, i, c, x, y, skip=(), count2=None, count=None):
     """One column as its own layer (``<wid>-col<i>``): header, background (``-colbg<i>``), cards (``<wid>-c<i>-<k>``).
     ``count``: what the header says first (default: the cards listed); ``count2``: what it says after a move (``-n<i>b``)."""
@@ -195,7 +204,9 @@ def column(wid, i, c, x, y, skip=(), count2=None, count=None):
             f'{cards}</div>')
 
 
+@component
 def sidebar(wid, active='Projects'):
+    """The left navigation (``<wid>-side``): Inbox, My issues, Projects, Cycles, Views, and the teams."""
     nav = [('inbox', 'Inbox', '3'), ('me', 'My issues', ''), ('projects', 'Projects', ''), ('cycles', 'Cycles', ''), ('views', 'Views', '')]
     rows = ''.join(f'<div class="or-nav{" is-on" if n == active else ""}">{icon(k)}{n}'
                    f'{f"<span class=or-count>{c}</span>" if c else ""}</div>' for k, n, c in nav)
@@ -205,7 +216,9 @@ def sidebar(wid, active='Projects'):
             f'{rows}<div class="or-sec">Teams</div>{teams}</div>')
 
 
+@component
 def top(wid):
+    """The top bar (``<wid>-top``): breadcrumb, Automations (``-autobtn``), Search ⌘K, people, Share."""
     return (f'<div class="or-part or-top" id="{wid}-top"><div class="or-crumb">Product <i>/</i> Projects <i>/</i> <b>Sprint 14</b></div>'
             f'<span class="or-sp"></span><button class="or-btn or-autobtn" id="{wid}-autobtn"><span class="or-bolt"></span>{T.text("automations")}</button>'
             f'<div class="or-search" id="{wid}-search">{icon("search")}{T.text("search")}<span class="or-kbd">⌘K</span></div>'
@@ -213,7 +226,9 @@ def top(wid):
             f'<button class="or-btn is-pri or-share">{T.text("share")}</button></div>')
 
 
+@component
 def head(wid, title='Sprint 14', dates='Nov 10 – Nov 24', progress=62):
+    """The board's header (``<wid>-head``): sprint name, dates, progress, Board / List / Timeline."""
     return (f'<div class="or-part or-head" id="{wid}-head"><div class="or-title"><h1>{title}</h1><span>{dates}</span>'
             f'<div class="or-prog"><div class="or-bar"><i style="width:{progress}%"></i></div>{progress}%</div></div>'
             f'<div class="or-tabs"><span class="or-tab is-on">Board</span><span class="or-tab">List</span><span class="or-tab">Timeline</span>'
@@ -223,6 +238,7 @@ def head(wid, title='Sprint 14', dates='Nov 10 – Nov 24', progress=62):
 PARTS = ('frame', 'sidebg', 'side', 'top', 'head')          # then col0..colN
 
 
+@component
 def window(wid, cols, skip=(), counts2=None):
     """The whole app window at the world's origin. ``skip``: (column, card) pairs left out
     (a card the film animates on its own). ``counts2``: {column: n} the count after a move."""
@@ -242,6 +258,7 @@ SCREEN_W = COL_W + 2 * SCREEN_PAD
 def screen_rect(x, y, h): return (x, y, SCREEN_W, h)
 
 
+@component
 def screen(sid, who, col, x, y, h, skip=(), count=None, count2=None):
     """The same board on someone else's screen, cropped to one column: ``<sid>-col0``, cards ``<sid>-c0-<k>``."""
     return (f'<div class="or-screen or-ui" id="{sid}" style="left:{R3(x)}px;top:{R3(y)}px;width:{SCREEN_W}px;height:{h}px">'
@@ -262,6 +279,7 @@ def _rows(pid, rows, tag, hidden=False):
             + '</div>')
 
 
+@component
 def palette(pid, x, y, rows, typed_html='', placeholder='Type a command or search…', ctx=None, alt=None):
     """Command palette. ``rows``: [(icon, label_html, kbd)], ids ``<pid>-r<i>`` in block ``<pid>-r``;
     ``alt``: a second, hidden set (``<pid>-a<i>`` in ``<pid>-a``) for the filtered results.
@@ -278,11 +296,14 @@ def palette(pid, x, y, rows, typed_html='', placeholder='Type a command or searc
             f'<span><span class="or-kbd">↵</span> to run</span></div></div>')
 
 
+@component
 def toast(tid, html):
+    """A confirmation that floats over the board: a green check and one line of ``html``."""
     return f'<div class="or-toast or-ui" id="{tid}" data-layout-allow-overlap=""><i></i><span>{html}</span></div>'
 
 
 # ───────────────────────── automation rule (sheet) ─────────────────────────
+@component
 def automation(aid, x, y, rows):
     """An automation rule being written. ``rows``: [(keyword, [(chip id, empty text, filled html), …])].
     Every chip is drawn twice in the same place: ``<aid>-<chip>-e`` (dashed, empty) and
@@ -302,6 +323,7 @@ def automation_h(n_rows):
     return 72 + n_rows * AUTO_ROW_H + 80
 
 
+@component
 def badge(bid, text, kind='ran'):
     """A small badge that sits on a card's top edge. ``kind``: ran (the rule ran), wait, ok, rule."""
     bolt = '<span class="or-bolt"></span>' if kind in ('ran', 'rule') else ''
@@ -312,6 +334,7 @@ def badge(bid, text, kind='ran'):
 CHAN_W = 430
 
 
+@component
 def channel(cid, x, y, h, messages):
     """The team's channel inside Orchard. ``messages``: [(message id, who or None for Orchard itself, time, html)]."""
     rows = ''.join(f'<div class="or-msg" id="{cid}-{m}">{avatar(who) if who else mark(30, f"{cid}-{m}-mk")}'

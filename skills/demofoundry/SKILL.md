@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # DemoFoundry
 
-Makes **product explainer films**: 30 to 60 seconds that make a product, or one feature of it, understood, shown in the product's real interface. A tutorial, a feature explainer, a product intro; not an advert. When the product changes, the films follow. One product becomes a series you keep producing from. The **product kit** (`demofoundry/kit/`) is built once: what the product is for and its selling points (`kit/PRODUCT.md`), the UI as code components, and the product's **series** (`kit/series.py`): look, framing rules, opening, closing. After that, **each selling point is one episode** that only writes what is new. A changed product means changing code, not recording again.
+Makes **product explainer films**: 30 to 60 seconds that make a product, or one feature of it, understood, shown in the product's real interface. A tutorial, a feature explainer, a product intro; not an advert. When the product changes, the films follow. One product becomes a series you keep producing from. The **product kit** (`demofoundry/kit/`) is built once: what the product is for and its selling points (`kit/PRODUCT.md`), what it can do drawn as its interface (`kit/map.json`), the UI as code components, and the product's **series** (`kit/series.py`): look, framing rules, opening, closing. After that, **each selling point is one episode** that only writes what is new. A changed product means changing code, not recording again.
 
 Pictures are computed, not tuned: every component's box is known, so shots are framed to be centred, readable and uncropped, and every event hangs on a word of the narration.
 
@@ -50,7 +50,7 @@ Below, `df` stands for that prefix. Never run the engine with system `python3`.
 2. `df init --product "<name>"`. This creates `demofoundry/` and installs the upstream HyperFrames skills. The prefix it picks never changes, so say what it picked. The installer prints third-party risk ratings for those skills (some read High or Critical): they are HyperFrames' own skills, rated so because they run commands and use the network. Tell the user, so the table does not come as a surprise.
 3. `df doctor`. Required items that fail: fix them or tell the user the exact step. Optional items only limit which routes are open.
 4. Narration defaults to local Kokoro, which needs the engine's `local` extra (`uv run --locked --project <engine> --extra local demofoundry …`; see `demofoundry-audio`). Run `doctor` with that extra too; if it shows the models not downloaded, run `df tts setup` with the extra after saying it downloads about 820 MB. Users with their own audio, a voice API key or a paid HyperFrames plan (for HeyGen) can use that instead.
-5. **Understand the product before making anything.** Go to `demofoundry-kit`, Understand: ask for sources and capabilities, and write `kit/PRODUCT.md` with the selling points. The user assumes you already know their product. You do not, and a film made without knowing it shows the wrong steps in the wrong order.
+5. **Understand the product before making anything.** Go to `demofoundry-kit`, Understand: ask for sources and capabilities, and write `kit/PRODUCT.md` with the selling points and `kit/map.json` with their paths. The user assumes you already know their product. You do not, and a film made without knowing it shows the wrong steps in the wrong order.
 
 ## Route
 

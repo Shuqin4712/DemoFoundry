@@ -1,12 +1,12 @@
 ---
 name: demofoundry-episode
-description: Make, continue or fix one narrated product tutorial with DemoFoundry, from recording or script to reviewed film and publish folder. Use when the user says "make a tutorial", "turn this recording into a video", "next episode", "continue this episode", "where is this episode", or gives feedback on narration, pictures or timing in a demofoundry/episodes/ folder, even if they mention only one stage. Not for rebuilding UI components (demofoundry-kit) or changing the engine itself.
+description: Make, continue or fix one narrated product explainer film (a tutorial, feature explainer or product intro) with DemoFoundry, from recording or script to reviewed film and publish folder. Use when the user says "make a tutorial", "turn this recording into a video", "next episode", "continue this episode", "where is this episode", or gives feedback on narration, pictures or timing in a demofoundry/episodes/ folder, even if they mention only one stage. Not for rebuilding UI components (demofoundry-kit) or changing the engine itself.
 license: Apache-2.0
 ---
 
 # DemoFoundry · Episode
 
-One episode is one HyperFrames project in `demofoundry/episodes/<NN>-<slug>/`. It sells or teaches one feature of the product. One recording makes one episode. What every film of the product shares (look, framing rules, opening, closing) is in the kit's `kit/series.py`; the episode writes only its selling point.
+One episode is one HyperFrames project in `demofoundry/episodes/<NN>-<slug>/`. It explains one feature of the product, in 30 to 60 seconds. One recording makes one episode. What every film of the product shares (look, framing rules, opening, closing) is in the kit's `kit/series.py`; the episode writes only its selling point.
 
 Run the engine as `uv run --locked --project <skills>/demofoundry/engine demofoundry <command>`, where `<skills>` is `.claude/skills` or `.agents/skills`. Below, `df` stands for that prefix.
 
@@ -35,6 +35,8 @@ Run the engine as `uv run --locked --project <skills>/demofoundry/engine demofou
 | `publish` | Render, verify, assemble the folder | [publish.md](references/publish.md) | |
 
 ## Hard rules
+
+These and the floors in the `demofoundry` skill ("What must hold") are the rules. The references are reference: worked examples and tuned defaults. Depart from them when this product or this episode is better served, write what you need in `gen.py` or `series.py`, and list it in the report.
 
 - Change `gen.py` and regenerate. Never edit generated HTML.
 - Change `voice.json` and rerun. Never cut wav files by hand.

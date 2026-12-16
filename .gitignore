@@ -21,6 +21,8 @@ renders/
 **/formats/*/voice/
 **/assets/sfx/
 **/formats/*/assets/media/
+**/formats/*/assets/bgm/
+**/formats/*/_build/bgm-carve.json
 
 # Published media is rebuilt from the film; keep only the agent-written files
 **/publish/*.mp4
@@ -28,7 +30,7 @@ renders/
 **/publish/*.srt
 **/publish/manifest.json
 
-# Redesign previews (demofoundry regen --variant)
+# Redesign previews (kit/variants/, drawn by demofoundry regen)
 **/episodes/*/variants/
 
 # Generated from kit/tokens.json

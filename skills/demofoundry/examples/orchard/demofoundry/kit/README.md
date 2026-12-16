@@ -8,7 +8,7 @@ Orchard is made up for the worked example, so its components are its only source
 
 ## A redesign, to try
 
-`variants/evergreen.json` redesigns Orchard: dark interface, wider columns, taller cards, `In review` renamed `Review`. `demofoundry regen --variant evergreen` redraws both films with it and lists the narration to voice again.
+`variants/evergreen.json` redesigns Orchard: dark interface, wider columns, taller cards, `In review` renamed `Review`. `demofoundry regen` redraws both films and, beside each, its evergreen version, and lists the narration to voice again.
 
 ## Known differences
 

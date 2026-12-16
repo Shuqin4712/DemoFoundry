@@ -1,8 +1,11 @@
 /* Read an episode's compositions in headless Chrome for `demofoundry audit`.
  *
  * Takes a JSON job on stdin, prints {motion: [[t0, t1], …], hits: [{t, a, b, area}, …], subjects: [{t, ids, size, off}, …],
- * entries: [{t, id, box}, …]} in episode time. ``entries`` are elements that fade in from nothing although they can
- * already be seen just before: candidates for a flash, confirmed by the audit on real frames.
+ * entries: [{t, id, box}, …], type: [{t, pieces: [{id, kind, box, size, words}], boxes: [{cat, id, box}]}, …]} in episode time.
+ * ``entries`` are elements that fade in from nothing although they can already be seen just before: candidates for a
+ * flash, confirmed by the audit on real frames. ``type`` samples every element marked ``data-df-type`` every
+ * ``job.type.step`` seconds: the box its visible letters cover on screen (masks and clips applied), their smallest
+ * size on screen, and the boxes of ``job.type.categories`` (the interface) at the same moment.
  * Needs PUPPETEER_MODULE and CHROME_BIN. Each composition mounts on its own page and is seeked by its
  * own timeline: bounding boxes are what is projected on screen, tween spans are what GSAP really runs.
  */
@@ -34,7 +37,7 @@ function collide(boxes, t) {
 }
 
 const browser = await puppeteer.launch({executablePath: process.env.CHROME_BIN, headless: true, args: ['--no-sandbox']});
-const motion = [], hits = [], subjects = [], entries = [];
+const motion = [], hits = [], subjects = [], entries = [], type = [];
 for (const scene of job.scenes) {
   const page = await browser.newPage();
   await page.setViewport({width: W, height: H});
@@ -119,6 +122,63 @@ for (const scene of job.scenes) {
     return out;
   }, {id: scene.id, W, H});
   entries.push(...flashes.map(f => ({...f, t: Math.round((scene.start + f.t) * 1000) / 1000})));
+  if (job.type) for (let i = 0; i * job.type.step <= duration + 1e-6; i++) {
+    const local = i * job.type.step;
+    const got = await page.evaluate(({local, id, cats}) => {
+      window.__timelines[id].seek(local, false);
+      const seen = el => {
+        let o = 1;
+        for (let n = el; n instanceof Element; n = n.parentElement) {
+          const s = getComputedStyle(n);
+          if (s.display === 'none' || s.visibility === 'hidden') return 0;
+          o *= Number(s.opacity);
+        }
+        return o;
+      };
+      const clipped = (el, r) => {            // what a mask (overflow) leaves of a rect; the frame's own edge is not a clip
+        let [x0, y0, x1, y1] = [r.left, r.top, r.right, r.bottom];
+        for (let n = el.parentElement; n instanceof Element && n !== document.body; n = n.parentElement) {
+          const s = getComputedStyle(n);
+          if (s.overflowX === 'visible' && s.overflowY === 'visible') continue;
+          const c = n.getBoundingClientRect();
+          x0 = Math.max(x0, c.left); y0 = Math.max(y0, c.top); x1 = Math.min(x1, c.right); y1 = Math.min(y1, c.bottom);
+        }
+        return x1 - x0 >= 1 && y1 - y0 >= 1 ? [x0, y0, x1, y1] : null;
+      };
+      const pieces = [];
+      for (const el of document.querySelectorAll('[data-df-type]')) {
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, size = Infinity, text = '';
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+          const p = n.parentElement;
+          if (!n.data.trim() || seen(p) < .5) continue;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          let shown = false;
+          for (const r of range.getClientRects()) {
+            const c = r.width >= 1 && r.height >= 1 && clipped(p, r);
+            if (!c) continue;
+            x0 = Math.min(x0, c[0]); y0 = Math.min(y0, c[1]); x1 = Math.max(x1, c[2]); y1 = Math.max(y1, c[3]);
+            shown = true;
+          }
+          if (!shown) continue;
+          const scale = p.offsetHeight ? p.getBoundingClientRect().height / p.offsetHeight : 1;   // its transforms and the camera's
+          size = Math.min(size, parseFloat(getComputedStyle(p).fontSize) * scale);
+          text += n.data + ' ';
+        }
+        if (x0 !== Infinity) pieces.push({id: el.id || el.dataset.dfType, kind: el.dataset.dfType, box: [x0, y0, x1, y1].map(v => Math.round(v)),
+                                          size: Math.round(size * 10) / 10, words: text.trim().split(/\s+/).length});
+      }
+      const boxes = [];
+      if (pieces.length) for (const [cat, sels] of Object.entries(cats)) for (const sel of sels) for (const el of document.querySelectorAll(sel)) {
+        if (seen(el) < .2) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width >= 4 && r.height >= 4) boxes.push({cat, id: el.id || el.closest('[id]')?.id || sel, box: [r.left, r.top, r.right, r.bottom]});
+      }
+      return {pieces, boxes};
+    }, {local, id: scene.id, cats: job.type.categories});
+    if (got.pieces.length) type.push({t: Math.round((scene.start + local) * 1000) / 1000, ...got});
+  }
   const measure = Object.keys(rules.categories).length || (rules.subjects || []).length;
   if (measure) for (let i = 0; i * step <= duration + 1e-6; i++) {
     const local = i * step, t = scene.start + local;
@@ -174,4 +234,4 @@ for (const scene of job.scenes) {
   await page.close();
 }
 await browser.close();
-console.log(JSON.stringify({motion, hits, subjects, entries}));
+console.log(JSON.stringify({motion, hits, subjects, entries, type}));

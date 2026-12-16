@@ -1,6 +1,6 @@
 """Picture audits: what ``hyperframes check`` cannot see. Auto runs them before the preview.
 
-  demofoundry audit <episode> [--only still,gaps,overlap,framing,flash,cues] [--step 0.5] [--max-hold 1.5] [--min-gap 1.0]
+  demofoundry audit <episode> [--only still,gaps,overlap,framing,flash,cues,type] [--step 0.5] [--max-hold 1.5] [--min-gap 1.0]
 
   still    the picture barely changes for longer than --max-hold, from real frames
   gaps     narration plays while no animation runs, from the real timelines
@@ -8,6 +8,12 @@
   framing  a shot's subject is too small on screen to read, or sits off centre (needs ``subjects``)
   flash    something shows, vanishes and then enters, from real frames around each entrance
   cues     a cue listed in SCRIPT.md has no picture event on its word (gen.py's w.event)
+  type     the film's own type (anything marked data-df-type) is too small, too faint, too brief to read,
+           cut off by the frame, or covers the interface, from the DOM and real frames
+
+The type floors are the same for every film, however its type is designed: they are measured
+on each piece while it holds still (entrances and exits move through anything), and every piece
+must hold still somewhere, long enough to be read.
 
 A full run records the result in ``episode.json`` against the generated files, so
 regenerating asks for a new audit. A failure stops the episode; ``--only`` records nothing.
@@ -25,6 +31,12 @@ Rules are in ``<episode>/audit-rules.json``, in episode time:
   min_subject: smallest share of the frame the subjects' box may fill, on its larger side (default 0.3)
   max_offset:  px (at 1080p) the subjects' box centre may sit from the optical centre (default 48)
   off_centre:  [[t0, t1, "reason"], …]       subjects placed off centre on purpose (room for a toast, a label)
+  min_type:    px (at 1080p) the smallest letters of the film's type may be on screen (default 28)
+  min_contrast: lightest to darkest luminance across a piece of type, as a contrast ratio (default 3)
+  min_read:    seconds a piece of type holds still, plus 0.2 s a word (default 1.0)
+  bleed:       [ids]                         type that runs off the frame's edge on purpose
+  covered:     [[t0, t1, "reason"], …]      a world or a sheet hides the interface: type may lie where it was
+  The interface type may not lie on is the categories; ``allow`` with "type" lets it lie on one.
 
 It sees that nothing moved or that boxes collide, not whether a shot is good. Passing
 does not replace looking at the film.
@@ -47,7 +59,7 @@ import numpy as np
 from . import episode, io, plan, serve, which
 from .render import hf_command
 
-KINDS = ('still', 'gaps', 'overlap', 'framing', 'flash', 'cues')
+KINDS = ('still', 'gaps', 'overlap', 'framing', 'flash', 'cues', 'type')
 RULES = 'audit-rules.json'
 PX_DELTA = 10                # a pixel counts as changed above this
 STILL_PCT = 0.6              # % of pixels changed; a cursor moving alone is about 0.5
@@ -56,6 +68,11 @@ FAILED = 'audit failed'
 MIN_SUBJECT = 0.3            # subjects fill at least this much of the frame's larger side
 MAX_OFFSET = 48              # px at 1080p a subject group's centre may sit from the optical centre (talkcraft layout P1)
 CUE_TOL = 1.0                # an event this close to its word counts as landing on it
+TYPE_STEP = 0.1              # s between type samples
+MIN_TYPE = 28                # px at 1080p: the film's smallest type, the size lens.Frame asks of interface text
+MIN_CONTRAST = 3.0           # WCAG's floor for large text
+MIN_READ, READ_WORD = 1.0, 0.2
+SETTLED_PX = 3               # a piece moving less than this between samples holds still
 
 
 # ───────────────────────── measures ─────────────────────────
@@ -156,8 +173,8 @@ def clip_layout(ep):
 
 
 # ───────────────────────── runs ─────────────────────────
-def frames_at(ep, times, work):
-    """Greyscale frames at ``times``, one array per time."""
+def frames_at(ep, times, work, size=(480, 270)):
+    """Greyscale frames at ``times``, one array per time, ``size`` pixels."""
     r = subprocess.run([*hf_command(), 'snapshot', str(ep), '--at', ','.join(map(str, times)), '--no-end', '--keep',
                         '--describe', 'false', '-o', str(work)], capture_output=True, text=True, encoding='utf-8', errors='replace')
     if r.returncode:
@@ -165,9 +182,9 @@ def frames_at(ep, times, work):
     grey = []
     for t in times:
         name = f'at-{t:g}s.png'
-        raw = subprocess.run([which.ffmpeg(), '-v', 'error', '-i', str(Path(work) / name), '-vf', 'scale=480:270',
+        raw = subprocess.run([which.ffmpeg(), '-v', 'error', '-i', str(Path(work) / name), '-vf', f'scale={size[0]}:{size[1]}',
                               '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True, check=True).stdout
-        grey.append(np.frombuffer(raw, np.uint8).reshape(270, 480))
+        grey.append(np.frombuffer(raw, np.uint8).reshape(size[1], size[0]))
     return np.stack(grey)
 
 
@@ -208,13 +225,13 @@ def run_still(ep, info, a, rules):
     return bad
 
 
-def probe(ep, info, rules, step, categories):
+def probe(ep, info, rules, step, categories, type_job=None):
     """Load every composition in headless Chrome: tween intervals and raw collisions."""
     handler = functools.partial(serve.Handler, directory=str(ep))
     with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         job = {'base': f'http://127.0.0.1:{server.server_address[1]}/', 'gsap': info['gsap'], 'scenes': info['scenes'],
-               'canvas': info['canvas'], 'step': step, 'rules': {**rules, 'categories': categories}}
+               'canvas': info['canvas'], 'step': step, 'rules': {**rules, 'categories': categories}, 'type': type_job}
         script = Path(__file__).with_name('probe.mjs')
         env = {**os.environ, 'PUPPETEER_MODULE': which.puppeteer(), 'CHROME_BIN': which.headless_chrome()}
         r = subprocess.run([which.node(), str(script)], input=json.dumps(job), capture_output=True, text=True,
@@ -344,6 +361,106 @@ def run_flash(ep, info, result):
     return found
 
 
+def settled(samples, step=TYPE_STEP):
+    """[(t0, t1, [samples])] for the stretches in which one piece of type holds still: its box moves at most
+    SETTLED_PX and its size at most 2 % from one sample to the next."""
+    still = lambda a, b: (abs(b['t'] - a['t']) <= step + 1e-6 and max(abs(x - y) for x, y in zip(a['box'], b['box'])) <= SETTLED_PX
+                          and abs(a['size'] - b['size']) <= .02 * a['size'])
+    out, cur = [], []
+    for i, s in enumerate(samples):
+        ok = (i and still(samples[i - 1], s)) or (i + 1 < len(samples) and still(s, samples[i + 1]))
+        if ok and cur and s['t'] - cur[-1]['t'] <= step + 1e-6:
+            cur.append(s)
+        else:
+            if cur:
+                out.append(cur)
+            cur = [s] if ok else []
+    if cur:
+        out.append(cur)
+    return [(c[0]['t'], round(c[-1]['t'] + step, 3), c) for c in out]
+
+
+def contrast(grey, box, canvas):
+    """Contrast ratio between the light and the dark of the pixels a piece of type covers (5th and 95th percentile)."""
+    h, w = grey.shape
+    x0, y0, x1, y1 = (int(round(v * s)) for v, s in zip(box, (w / canvas[0], h / canvas[1]) * 2))
+    crop = grey[max(0, y0):max(y1, y0 + 1), max(0, x0):max(x1, x0 + 1)].astype(float) / 255
+    if not crop.size:
+        return 0.0
+    lo, hi = np.percentile(crop ** 2.2, [5, 95])
+    return round((hi + .05) / (lo + .05), 2)
+
+
+def type_problems(samples, rules, canvas):
+    """What keeps each piece of type from being read, and the moment to check its contrast at.
+    ``samples``: the probe's ``type``. Returns ({id: {kind, problems, at, box}}, …)."""
+    unit = canvas[1] / 1080
+    min_type = rules.get('min_type', MIN_TYPE) * unit
+    min_area, bleed, out = rules.get('min_area', 300), set(rules.get('bleed', [])), {}
+    covered = lambda t: any(a <= t <= b for a, b, *_ in rules.get('covered', []))
+    allowed = lambda cat: any({'type', cat} == set(p) or ('type' in p and '*' in p) for p in rules.get('allow', []))
+    per = {}
+    for s in samples:
+        for p in s['pieces']:
+            per.setdefault(p['id'], []).append({**p, 't': s['t'], 'boxes': s['boxes']})
+    for pid, seq in per.items():
+        spans = settled(seq)
+        piece = {'kind': seq[0]['kind'], 'problems': [], 'at': None, 'box': None}
+        out[pid] = piece
+        if not spans:
+            piece['problems'].append('never holds still, so it cannot be read')
+            continue
+        t0, t1, longest = max(spans, key=lambda s: s[1] - s[0])
+        need = rules.get('min_read', MIN_READ) + READ_WORD * longest[0]['words']
+        if t1 - t0 < need - 1e-6:
+            piece['problems'].append(f'holds still {t1 - t0:.1f} s, {need:.1f} s needed for {longest[0]["words"]} words')
+        mid = longest[len(longest) // 2]
+        piece['at'], piece['box'] = mid['t'], mid['box']
+        smallest, cut, covers = min(s['size'] for _, _, c in spans for s in c), set(), {}
+        for _, _, c in spans:
+            for s in c:
+                x0, y0, x1, y1 = s['box']
+                if pid not in bleed and (x0 < -1 or y0 < -1 or x1 > canvas[0] + 1 or y1 > canvas[1] + 1):
+                    cut.add(s['t'])
+                for b in ([] if covered(s['t']) else s['boxes']):
+                    w = min(x1, b['box'][2]) - max(x0, b['box'][0])
+                    h = min(y1, b['box'][3]) - max(y0, b['box'][1])
+                    if w > 0 and h > 0 and w * h >= min_area and not allowed(b['cat']):
+                        k = f'{b["cat"]}:{b["id"]}'
+                        covers.setdefault(k, [s['t'], s['t']])[1] = s['t']
+        if smallest < min_type - 1e-6:
+            piece['problems'].append(f'letters {smallest / unit:.0f} px on screen, {min_type / unit:.0f} px at least')
+        if cut:
+            piece['problems'].append(f'cut off by the frame\'s edge at {min(cut):.1f}–{max(cut):.1f} s')
+        for k, (a, b) in covers.items():
+            piece['problems'].append(f'lies on {k} at {a:.1f}–{b:.1f} s')
+    return out
+
+
+def run_type(ep, info, result, rules):
+    pieces = type_problems(result.get('type', []), rules, info['canvas'])
+    looks = sorted({p['at'] for p in pieces.values() if p['at'] is not None})
+    if looks:
+        work = Path(ep) / '_build/runtime-state/audit/type'
+        shutil.rmtree(work, ignore_errors=True)
+        work.mkdir(parents=True)
+        frames = dict(zip(looks, frames_at(ep, looks, work, size=(960, 540))))
+        floor = rules.get('min_contrast', MIN_CONTRAST)
+        for p in pieces.values():
+            if p['at'] is not None:
+                p['contrast'] = contrast(frames[p['at']], p['box'], info['canvas'])
+                if p['contrast'] < floor:
+                    p['problems'].append(f'contrast {p["contrast"]}:1 at {p["at"]:.1f} s, {floor}:1 at least')
+    bad = [pid for pid, p in pieces.items() if p['problems']]
+    print(f'type: {len(pieces)} piece(s) of type, {len(bad)} that cannot be read as they are')
+    for pid, p in pieces.items():
+        head = f'  {pid} ({p["kind"]})' + (f', contrast {p["contrast"]}:1' if 'contrast' in p else '')
+        print(head + ('' if p['problems'] else '  ok'))
+        for line in p['problems']:
+            print(f'      {line}')
+    return [{'id': pid, **p} for pid, p in pieces.items() if p['problems']]
+
+
 def record(ep, passed, summary):
     state = episode.load_state(ep)
     state['audit'] = {'passed': passed, 'digest': digest(ep), 'summary': summary}
@@ -374,9 +491,10 @@ def main(argv=None):
     found = {}
     if 'still' in kinds:
         found['still'] = run_still(ep, info, a, rules)
-    if {'gaps', 'overlap', 'framing', 'flash'} & set(kinds):
+    if {'gaps', 'overlap', 'framing', 'flash', 'type'} & set(kinds):
         job = {**rules, 'subjects': rules.get('subjects', []) if 'framing' in kinds else []}
-        result = probe(ep, info, job, a.step, categories if 'overlap' in kinds else {})
+        result = probe(ep, info, job, a.step, categories if 'overlap' in kinds else {},
+                       {'step': TYPE_STEP, 'categories': categories} if 'type' in kinds else None)
         if 'gaps' in kinds:
             found['gaps'] = run_gaps(result, clips, a, rules, cue_events(ep))
         if 'overlap' in kinds:
@@ -385,6 +503,8 @@ def main(argv=None):
             found['framing'] = run_framing(result, rules, a.step)
         if 'flash' in kinds:
             found['flash'] = run_flash(ep, info, result)
+        if 'type' in kinds:
+            found['type'] = run_type(ep, info, result, rules)
     if 'cues' in kinds:
         found['cues'] = run_cues(ep)
     bad = {k: v for k, v in found.items() if v}

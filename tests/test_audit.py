@@ -89,6 +89,59 @@ class Flash(unittest.TestCase):
         self.assertFalse(audit.blinks(*self.frames(False), [400, 200, 800, 400], (1920, 1080)))
 
 
+class TypeFloors(unittest.TestCase):
+    """The film's own type is designed per product; these floors hold for every design."""
+    CANVAS = [1920, 1080]
+
+    def piece(self, t, box=(100, 100, 900, 200), size=96, words=4, boxes=()):
+        return {'t': round(t, 3), 'pieces': [{'id': 'h', 'kind': 'headline', 'box': list(box), 'size': size, 'words': words}], 'boxes': list(boxes)}
+
+    def held(self, seconds, **kw):
+        n = int(round(seconds / audit.TYPE_STEP))
+        return [self.piece(i * audit.TYPE_STEP, **kw) for i in range(n)]
+
+    def problems(self, samples, **rules):
+        return audit.type_problems(samples, rules, self.CANVAS)['h']['problems']
+
+    def test_a_readable_headline_passes(self):
+        self.assertEqual(self.problems(self.held(2.0)), [])
+
+    def test_entrances_are_not_measured_only_the_hold(self):
+        rising = [self.piece(i * .1, box=(100, 300 - 60 * i, 900, 400 - 60 * i), size=20) for i in range(4)]
+        later = [self.piece(.4 + i * .1) for i in range(20)]
+        self.assertEqual(self.problems(rising + later), [])
+
+    def test_too_small(self):
+        self.assertIn('letters 20 px', self.problems(self.held(2.0, size=20))[0])
+        self.assertEqual(self.problems(self.held(2.0, size=20), min_type=18), [])
+
+    def test_too_brief(self):
+        self.assertIn('holds still 0.6 s', self.problems(self.held(.6))[0])
+
+    def test_never_holds_still(self):
+        drifting = [self.piece(i * .1, box=(100 + 10 * i, 100, 900 + 10 * i, 200)) for i in range(30)]
+        self.assertIn('never holds still', self.problems(drifting)[0])
+
+    def test_cut_off_unless_it_bleeds_on_purpose(self):
+        self.assertIn('cut off', self.problems(self.held(2.0, box=(1500, 100, 2100, 200)))[0])
+        self.assertEqual(self.problems(self.held(2.0, box=(1500, 100, 2100, 200)), bleed=['h']), [])
+
+    def test_lying_on_the_interface(self):
+        card = [{'cat': 'node', 'id': 'hot', 'box': [500, 150, 1200, 600]}]
+        found = self.problems(self.held(2.0, boxes=card))
+        self.assertIn('lies on node:hot', found[0])
+        self.assertEqual(self.problems(self.held(2.0, boxes=card), allow=[['type', 'node']]), [])
+        self.assertEqual(self.problems(self.held(2.0, boxes=card), covered=[[0, 5, 'a world covers the board']]), [])
+        self.assertEqual(self.problems(self.held(2.0, boxes=card), skip=[[0, 5, '3D pose']]), found)
+
+    def test_contrast_reads_the_light_and_dark_under_the_type(self):
+        grey = np.full((540, 960), 200, np.uint8)
+        grey[60:90, 60:400:4] = 20                                          # dark strokes on a light ground
+        self.assertGreater(audit.contrast(grey, (100, 100, 800, 200), self.CANVAS), 7)
+        grey[60:90, 60:400:4] = 170                                         # pale strokes on the same ground
+        self.assertLess(audit.contrast(grey, (100, 100, 800, 200), self.CANVAS), 1.5)
+
+
 class Timeline(unittest.TestCase):
     def test_events_write_cues(self):
         tmp = Path(tempfile.mkdtemp(prefix='df-cues-'))
@@ -171,6 +224,15 @@ class RealRun(unittest.TestCase):
         self.rules(categories={**self.committed['categories'], 'title': ['#open-t']})      # over the board until its words leave
         r = run('audit', self.ep, '--only', 'overlap')
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_type_holds_the_headline_to_the_floors(self):
+        self.assertEqual(run('audit', self.ep, '--only', 'type').returncode, 0)
+        self.break_story('id="open-t" data-layout-ignore="" data-df-type="headline" style="top:104px;font-size:104px',
+                         'id="open-t" data-layout-ignore="" data-df-type="headline" style="top:520px;font-size:22px')
+        r = run('audit', self.ep, '--only', 'type')
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('letters 22 px on screen', r.stdout)
+        self.assertIn('lies on node:', r.stdout)
 
     def test_missing_stylesheet_stops_the_probe(self):
         self.break_story('css/orchard.css', 'css/missing.css')

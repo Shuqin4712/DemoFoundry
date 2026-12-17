@@ -50,7 +50,7 @@ The difference between a useful entry and a useless one:
 | Output (map) | "The task is done." | "The card is in `In review`; a toast reads 'ORC-142 moved to In review · synced to 6 people'." |
 | Then | "Saves time." | "Teammates see the move live, so nobody posts 'moved it' in chat and the reviewer can start." |
 
-The useless versions could describe any product. If an entry could, it is not understood yet.
+The useless versions could describe any product. If an entry could, it is not understood yet. Concrete detail belongs in the understanding and in the picture, not in the narration: the film shows the value or the toast, it does not read them out.
 
 **Prefer selling points whose result shows.** A viewer with the sound off should see the screen before and after differ. A result that is invisible or happens later (a reminder that fires in three days, a setting saved) is a weaker film than one that changes the screen; if it is worth a film anyway, show its consequence, not the waiting.
 

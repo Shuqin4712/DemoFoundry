@@ -52,6 +52,8 @@ The difference between a useful entry and a useless one:
 
 The useless versions could describe any product. If an entry could, it is not understood yet.
 
+**Prefer selling points whose result shows.** A viewer with the sound off should see the screen before and after differ. A result that is invisible or happens later (a reminder that fires in three days, a setting saved) is a weaker film than one that changes the screen; if it is worth a film anyway, show its consequence, not the waiting.
+
 **Order the selling points** by what a viewer needs first: a later episode may assume an earlier one's gesture, never the other way round.
 
 **`unknown`** in the map lists what you saw but cannot explain: a sidebar item with no source, a button whose result nothing shows. Keeping it visible is how gaps get asked about instead of guessed.

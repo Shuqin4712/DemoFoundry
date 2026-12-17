@@ -1,0 +1,112 @@
+{
+ "words": [
+  {
+   "id": "w0",
+   "text": "Pull",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "id": "w1",
+   "text": "Width",
+   "start": 0.24,
+   "end": 0.52
+  },
+  {
+   "id": "w2",
+   "text": "from",
+   "start": 0.52,
+   "end": 0.76
+  },
+  {
+   "id": "w3",
+   "text": "62",
+   "start": 0.76,
+   "end": 1.3
+  },
+  {
+   "id": "w4",
+   "text": "down",
+   "start": 1.3,
+   "end": 1.64
+  },
+  {
+   "id": "w5",
+   "text": "to",
+   "start": 1.64,
+   "end": 1.88
+  },
+  {
+   "id": "w6",
+   "text": "42.",
+   "start": 1.88,
+   "end": 2.3
+  },
+  {
+   "id": "w7",
+   "text": "The",
+   "start": 3.04,
+   "end": 3.16
+  },
+  {
+   "id": "w8",
+   "text": "word",
+   "start": 3.16,
+   "end": 3.36
+  },
+  {
+   "id": "w9",
+   "text": "comes",
+   "start": 3.36,
+   "end": 3.68
+  },
+  {
+   "id": "w10",
+   "text": "back",
+   "start": 3.68,
+   "end": 3.98
+  },
+  {
+   "id": "w11",
+   "text": "inside,",
+   "start": 3.98,
+   "end": 4.48
+  },
+  {
+   "id": "w12",
+   "text": "and",
+   "start": 4.48,
+   "end": 5.1
+  },
+  {
+   "id": "w13",
+   "text": "the",
+   "start": 5.1,
+   "end": 5.22
+  },
+  {
+   "id": "w14",
+   "text": "weight",
+   "start": 5.22,
+   "end": 5.44
+  },
+  {
+   "id": "w15",
+   "text": "stays",
+   "start": 5.44,
+   "end": 5.78
+  },
+  {
+   "id": "w16",
+   "text": "at",
+   "start": 5.78,
+   "end": 5.98
+  },
+  {
+   "id": "w17",
+   "text": "860.",
+   "start": 5.98,
+   "end": 6.82
+  }
+ ]
+}

@@ -17,7 +17,7 @@ Read upstream `hyperframes/references/motion.md` for motion craft in general: ea
 
   Pause at any second, and something meaningful is mid-flight. If not, fix the script, not the motion.
 - **Stillness before the payoff:** 0.3–0.75 s between the action and its result.
-- **Transitions with a cause, named in the series.** Every change of view is caused by something on screen: a click opens a sheet and the camera follows it, the narration names the next place and the camera travels there, a result is carried into the next view. The series defines three to five of them once, with fixed durations and eases (Orchard's `enter_focus`, `leave_focus`, `isolate`, `spotlight`, plus opening and closing), and episodes call those instead of writing camera moves with their own timings. No crossfade between scenes; hard cuts at most a third of scene changes. ③ is the default boundary between separate scenes.
+- **Transitions with a cause, named in the series.** Every change of view is caused by something on screen: a click opens a sheet and the camera follows it, the narration names the next place and the camera travels there, a result is carried into the next view. The series defines three to five of them once, with fixed durations and eases (Frisket's `plate_in`, `plate_out`, `assemble`, `isolate`, `rejoin`, plus opening and closing), and episodes call those instead of writing camera moves with their own timings. No crossfade between scenes; hard cuts at most a third of scene changes. ③ is the default boundary between separate scenes.
 - **Similar things share one ease and duration.** No bounce or elastic on UI.
 
 ## Premium, the way that worked

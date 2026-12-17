@@ -1,0 +1,76 @@
+{
+ "words": [
+  {
+   "id": "w0",
+   "text": "Width,",
+   "start": 0.0,
+   "end": 0.3
+  },
+  {
+   "id": "w1",
+   "text": "Slant",
+   "start": 0.84,
+   "end": 1.04
+  },
+  {
+   "id": "w2",
+   "text": "and",
+   "start": 1.04,
+   "end": 1.18
+  },
+  {
+   "id": "w3",
+   "text": "Optical",
+   "start": 1.18,
+   "end": 1.54
+  },
+  {
+   "id": "w4",
+   "text": "size",
+   "start": 1.54,
+   "end": 2.02
+  },
+  {
+   "id": "w5",
+   "text": "answer",
+   "start": 2.02,
+   "end": 2.38
+  },
+  {
+   "id": "w6",
+   "text": "the",
+   "start": 2.38,
+   "end": 2.54
+  },
+  {
+   "id": "w7",
+   "text": "same",
+   "start": 2.54,
+   "end": 2.78
+  },
+  {
+   "id": "w8",
+   "text": "way,",
+   "start": 2.78,
+   "end": 3.1
+  },
+  {
+   "id": "w9",
+   "text": "number",
+   "start": 3.54,
+   "end": 3.64
+  },
+  {
+   "id": "w10",
+   "text": "by",
+   "start": 3.64,
+   "end": 3.9
+  },
+  {
+   "id": "w11",
+   "text": "number.",
+   "start": 3.9,
+   "end": 4.22
+  }
+ ]
+}

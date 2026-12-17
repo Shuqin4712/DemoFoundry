@@ -15,7 +15,8 @@ All notable changes to DemoFoundry are listed here. The format follows [Keep a C
 
 ### Changed
 
-- Orchard is redesigned and both episodes are remade on it: its own place and colours, one card that carries each film, flat and larger interface.
+- The worked example is Frisket, a made-up variable-font tool: a product intro that shows three selling points in a row and a tutorial that reuses its states through `kit/map.json`, on one series with its own place (the posters the product prints), type set in the product's variable font, a score written in code, and `kit/variants/night.json`, a dark redesign that `df regen` draws on both films. It replaces Orchard.
+- `df audit` samples a film to its end, not to its last tween: a name held still on an end card is measured for as long as it is on screen.
 - The skills now ask for a place designed for the product, one real object that carries the film, and flat interface. The advice to use a near-black stage and tilted openings is gone.
 - `demofoundry.json` holds settings only. Its `theme` block is gone: cursor, page and type colours are tokens, so they follow a redesign like everything else. `canvas` is gone too: use `formats`.
 - The engine has no default palette. `look.Look` needs `ink`, `font` and `key`; lights belong to `light.World`, and `light.lint` checks them. `stage.cursor_svg` takes a fill and a stroke, `hf.index_html` a ground colour.
@@ -27,6 +28,7 @@ All notable changes to DemoFoundry are listed here. The format follows [Keep a C
 
 ### Removed
 
+- Orchard, the project tracker the v0.1 example was built on: Frisket replaces it.
 - The first-generation engine, which no film used any more: `scene`, `geom`, `layout`, `interact`, `theme`, `stage.Camera`, the series badge, `look.ground`, `look.glow`, `look.captions`, the `image` extra and the studio template's `kit/intro-outro/` folder.
 
 ### Fixed

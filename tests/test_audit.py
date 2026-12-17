@@ -1,4 +1,4 @@
-"""Picture audits: the measures, the auto gate and, with DF_HF_CHECK=1, a real run on Orchard."""
+"""Picture audits: the measures, the auto gate and, with DF_HF_CHECK=1, a real run on Frisket."""
 import json
 import os
 from pathlib import Path
@@ -16,8 +16,8 @@ sys.path.insert(0, str(ENGINE))
 
 from demofoundry import audit, cues, gate  # noqa: E402
 
-ORCHARD = HERE.parent / 'skills/demofoundry/examples/orchard/demofoundry'
-EPISODE = 'episodes/01-command-palette'
+EXAMPLE = HERE.parent / 'skills/demofoundry/examples/frisket/demofoundry'
+EPISODE = 'episodes/01-tune'
 
 
 def run(*args):
@@ -146,12 +146,12 @@ class Timeline(unittest.TestCase):
     def test_events_write_cues(self):
         tmp = Path(tempfile.mkdtemp(prefix='df-cues-'))
         self.addCleanup(shutil.rmtree, tmp, True)
-        shutil.copytree(ORCHARD / EPISODE / 'voice', tmp / 'voice')
+        shutil.copytree(EXAMPLE / EPISODE / 'voice', tmp / 'voice')
         W = cues.Cues(str(tmp), 'voice/final')
-        t = W.event('sec0', 'grabbing', 'the cursor grabs the card', lead=-0.05)
-        self.assertAlmostEqual(t, W('sec0', 'grabbing') - 0.05, places=3)
+        t = W.event('sec0', 'weight', 'the specimen swings through its weights', lead=-0.05)
+        self.assertAlmostEqual(t, W('sec0', 'weight') - 0.05, places=3)
         W.write_timeline(str(tmp))
-        self.assertEqual(json.loads((tmp / '_build/cues.json').read_text())[0]['word'], 'grabbing')
+        self.assertEqual(json.loads((tmp / '_build/cues.json').read_text())[0]['word'], 'weight')
 
 
 class Gate(unittest.TestCase):
@@ -196,7 +196,7 @@ class RealRun(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix='df-audit-'))
         self.addCleanup(shutil.rmtree, self.tmp, True)
-        shutil.copytree(ORCHARD, self.tmp / 'demofoundry', ignore=shutil.ignore_patterns('renders', 'variants', '.hyperframes', '02-automations'))
+        shutil.copytree(EXAMPLE, self.tmp / 'demofoundry', ignore=shutil.ignore_patterns('renders', 'variants', '.hyperframes', '02-layouts'))
         self.ep = self.tmp / 'demofoundry' / EPISODE
         (self.ep / 'episode.json').write_text(json.dumps({'mode': 'auto', 'stage': 'visuals', 'failure': None, 'checkpoints': {
             'script': 'pending', 'voice': 'pending', 'look': 'pending', 'acceptance': 'pending'}}))
@@ -221,21 +221,21 @@ class RealRun(unittest.TestCase):
         self.assertEqual(run('audit', self.ep, '--only', 'overlap').returncode, 0)
 
     def test_a_headline_that_has_left_collides_with_nothing(self):
-        self.rules(categories={**self.committed['categories'], 'title': ['#open-t']})      # over the board until its words leave
+        self.rules(categories={**self.committed['categories'], 'title': ['#h0']})          # above the specimen until it tunes out
         r = run('audit', self.ep, '--only', 'overlap')
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_type_holds_the_headline_to_the_floors(self):
         self.assertEqual(run('audit', self.ep, '--only', 'type').returncode, 0)
-        self.break_story('id="open-t" data-layout-ignore="" data-df-type="headline" style="top:104px;font-size:104px',
-                         'id="open-t" data-layout-ignore="" data-df-type="headline" style="top:520px;font-size:22px')
+        self.break_story('id="h0" data-df-type="headline" style="left:118px;top:66px;font-size:176px',
+                         'id="h0" data-df-type="headline" style="left:900px;top:520px;font-size:22px')
         r = run('audit', self.ep, '--only', 'type')
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn('letters 22 px on screen', r.stdout)
         self.assertIn('lies on node:', r.stdout)
 
     def test_missing_stylesheet_stops_the_probe(self):
-        self.break_story('css/orchard.css', 'css/missing.css')
+        self.break_story('css/frisket.css', 'css/missing.css')
         r = run('audit', self.ep, '--only', 'overlap')
         self.assertNotEqual(r.returncode, 0)
         self.assertIn('missing.css', r.stderr)
@@ -247,10 +247,10 @@ class RealRun(unittest.TestCase):
 
     def test_flash_finds_an_entrance_that_already_shows(self):
         self.assertEqual(run('audit', self.ep, '--only', 'flash').returncode, 0)
-        self.break_story('window.__timelines[', 'tl.fromTo("#w-col0", {autoAlpha: 0}, {autoAlpha: 1, duration: .5, immediateRender: false}, 4);\n      window.__timelines[')
+        self.break_story('window.__timelines[', 'tl.fromTo("#w-canvas", {autoAlpha: 0}, {autoAlpha: 1, duration: .5, immediateRender: false}, 4);\n      window.__timelines[')
         r = run('audit', self.ep, '--only', 'flash')
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-        self.assertIn('#w-col0', r.stdout)
+        self.assertIn('#w-canvas', r.stdout)
 
     def test_failed_audit_blocks_review_until_the_rules_explain_it(self):
         self.rules(allow=[])

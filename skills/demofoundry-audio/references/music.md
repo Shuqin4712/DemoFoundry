@@ -10,9 +10,12 @@ A film with no music is better than a film with music nobody may use. Use a trac
 | Upstream `media-use` library | `npx hyperframes auth login` (HeyGen account) | Search by mood and tempo; licence comes with the track |
 | Upstream `media-use` generation | A configured music provider and its key | Generated tracks carry that provider's terms |
 | A music MCP server the user configured | That server | Save the file, then register it like any other |
+| A score written in code | Nothing: it is the kit's own code | Synthesised for each film's exact length and ducked under its narration, like interface sound; needs no licence beyond the repo's. Plainer than a produced track; Frisket's `series.py` (`score`) is one |
 
 - **Review mode:** ask whether they want music and where it should come from, at the `voice` checkpoint. Paid or account-bound sources need their go-ahead before you spend.
 - **Auto mode:** use a registered track if the product already has one, otherwise none. Say in the report that the film has no music and why.
+
+A score written in code is written into the episode on every generate (gitignore it, as `assets/sfx/` is) and a variant or format gets its own; say in `assets/bgm/LICENSES.md` that the films' music is code, and where.
 
 Never download a track from a site because it looks free. "Free to listen" is not a licence.
 
@@ -39,4 +42,4 @@ The music sits under the narration and the interface sound, never over them.
 
 ## Loudness
 
-The whole film should land at -16 LUFS, peak -1 dBTP. Get there at the source, not by mastering: generated narration is quiet (Kokoro reads at about -25 LUFS), so the series lifts every narration clip with `vo_chain=hf.gain_limiter(<dB>)` in `hf.index_html` (Orchard: 6.5 dB with `mix.vo_bus` 1.0 lands at -15.9). Set it once on the first film, with `df render-check`, and every episode inherits it. `df render-check <ep>` fails after render when it is off and says by how many dB to change that gain. `df master <film> <out>` corrects a finished film instead, only in review mode and after the user says so.
+The whole film should land at -16 LUFS, peak -1 dBTP. Get there at the source, not by mastering: generated narration is quiet (Kokoro reads at about -25 LUFS), so the series lifts every narration clip with `vo_chain=hf.gain_limiter(<dB>)` in `hf.index_html` (Frisket: 7.9 dB with `mix.vo_bus` 0.75). Set it once on the first film, with `df render-check`, and every episode inherits it. `df render-check <ep>` fails after render when it is off and says by how many dB to change that gain. `df master <film> <out>` corrects a finished film instead, only in review mode and after the user says so.

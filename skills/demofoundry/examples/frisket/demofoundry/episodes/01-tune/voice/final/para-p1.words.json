@@ -1,0 +1,94 @@
+{
+ "words": [
+  {
+   "id": "w0",
+   "text": "In",
+   "start": 0.0,
+   "end": 0.18
+  },
+  {
+   "id": "w1",
+   "text": "Frisket,",
+   "start": 0.18,
+   "end": 0.72
+  },
+  {
+   "id": "w2",
+   "text": "drag",
+   "start": 1.0,
+   "end": 1.36
+  },
+  {
+   "id": "w3",
+   "text": "Weight",
+   "start": 1.36,
+   "end": 1.7
+  },
+  {
+   "id": "w4",
+   "text": "and",
+   "start": 1.7,
+   "end": 1.98
+  },
+  {
+   "id": "w5",
+   "text": "the",
+   "start": 1.98,
+   "end": 2.08
+  },
+  {
+   "id": "w6",
+   "text": "letters",
+   "start": 2.08,
+   "end": 2.38
+  },
+  {
+   "id": "w7",
+   "text": "thicken",
+   "start": 2.38,
+   "end": 2.76
+  },
+  {
+   "id": "w8",
+   "text": "as",
+   "start": 2.76,
+   "end": 2.96
+  },
+  {
+   "id": "w9",
+   "text": "you",
+   "start": 2.96,
+   "end": 3.1
+  },
+  {
+   "id": "w10",
+   "text": "move,",
+   "start": 3.1,
+   "end": 3.46
+  },
+  {
+   "id": "w11",
+   "text": "from",
+   "start": 3.84,
+   "end": 4.0
+  },
+  {
+   "id": "w12",
+   "text": "400",
+   "start": 4.0,
+   "end": 4.46
+  },
+  {
+   "id": "w13",
+   "text": "to",
+   "start": 4.46,
+   "end": 4.82
+  },
+  {
+   "id": "w14",
+   "text": "860.",
+   "start": 4.82,
+   "end": 5.64
+  }
+ ]
+}

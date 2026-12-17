@@ -1,0 +1,20 @@
+{
+ "provider": "kokoro",
+ "voice_id": "af_bella",
+ "transcribe_model": "small.en",
+ "alignment_warnings": {
+  "p0": [],
+  "p1": [
+   "script \"Layouts\" ↔ heard \"Layout\" @ 0.00s"
+  ],
+  "p2": [],
+  "p3": [],
+  "p4": [],
+  "p5": [],
+  "p6": [],
+  "p7": [
+   "script \"Frisket.\" ↔ heard \"Frisk it,\" @ 0.00s"
+  ]
+ },
+ "review_required": true
+}

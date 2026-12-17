@@ -1,0 +1,76 @@
+{
+ "words": [
+  {
+   "id": "w0",
+   "text": "The",
+   "start": 0.0,
+   "end": 0.1
+  },
+  {
+   "id": "w1",
+   "text": "web",
+   "start": 0.1,
+   "end": 0.28
+  },
+  {
+   "id": "w2",
+   "text": "article",
+   "start": 0.28,
+   "end": 0.74
+  },
+  {
+   "id": "w3",
+   "text": "at",
+   "start": 0.74,
+   "end": 1.1
+  },
+  {
+   "id": "w4",
+   "text": "1280",
+   "start": 1.1,
+   "end": 2.7
+  },
+  {
+   "id": "w5",
+   "text": "pixels",
+   "start": 2.7,
+   "end": 2.94
+  },
+  {
+   "id": "w6",
+   "text": "fits.",
+   "start": 2.94,
+   "end": 3.44
+  },
+  {
+   "id": "w7",
+   "text": "So",
+   "start": 4.12,
+   "end": 4.2
+  },
+  {
+   "id": "w8",
+   "text": "does",
+   "start": 4.2,
+   "end": 4.36
+  },
+  {
+   "id": "w9",
+   "text": "the",
+   "start": 4.36,
+   "end": 4.48
+  },
+  {
+   "id": "w10",
+   "text": "A2",
+   "start": 4.48,
+   "end": 4.9
+  },
+  {
+   "id": "w11",
+   "text": "poster.",
+   "start": 4.9,
+   "end": 5.28
+  }
+ ]
+}

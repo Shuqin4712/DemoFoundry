@@ -1,0 +1,88 @@
+{
+ "words": [
+  {
+   "id": "w0",
+   "text": "Update",
+   "start": 0.0,
+   "end": 0.34
+  },
+  {
+   "id": "w1",
+   "text": "style",
+   "start": 0.34,
+   "end": 0.68
+  },
+  {
+   "id": "w2",
+   "text": "keeps",
+   "start": 0.68,
+   "end": 0.94
+  },
+  {
+   "id": "w3",
+   "text": "the",
+   "start": 0.94,
+   "end": 1.18
+  },
+  {
+   "id": "w4",
+   "text": "change,",
+   "start": 1.18,
+   "end": 1.62
+  },
+  {
+   "id": "w5",
+   "text": "and",
+   "start": 2.1,
+   "end": 2.16
+  },
+  {
+   "id": "w6",
+   "text": "Export",
+   "start": 2.16,
+   "end": 2.54
+  },
+  {
+   "id": "w7",
+   "text": "proofs",
+   "start": 2.54,
+   "end": 3.06
+  },
+  {
+   "id": "w8",
+   "text": "sends",
+   "start": 3.06,
+   "end": 3.28
+  },
+  {
+   "id": "w9",
+   "text": "all",
+   "start": 3.28,
+   "end": 3.62
+  },
+  {
+   "id": "w10",
+   "text": "three",
+   "start": 3.62,
+   "end": 3.9
+  },
+  {
+   "id": "w11",
+   "text": "pages",
+   "start": 3.9,
+   "end": 4.28
+  },
+  {
+   "id": "w12",
+   "text": "for",
+   "start": 4.28,
+   "end": 4.58
+  },
+  {
+   "id": "w13",
+   "text": "review.",
+   "start": 4.58,
+   "end": 4.92
+  }
+ ]
+}

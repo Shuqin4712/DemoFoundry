@@ -1,0 +1,27 @@
+{
+ "voice": "122b1e9f5d0ae58f",
+ "text": {
+  "app": "Frisket",
+  "specimen": "Specimen",
+  "layouts": "Layouts",
+  "axes": "Axes",
+  "weight": "Weight",
+  "width": "Width",
+  "slant": "Slant",
+  "opsz": "Optical size",
+  "save_style": "Save as style",
+  "update_style": "Update style",
+  "my_styles": "My styles",
+  "new_style": "New style",
+  "save": "Save",
+  "cancel": "Cancel",
+  "export_poster": "Export poster",
+  "export_proofs": "Export proofs",
+  "exported": "Exported",
+  "fits": "Fits",
+  "overflows": "Overflows",
+  "web": "Web article",
+  "phone": "Phone",
+  "poster": "Poster"
+ }
+}

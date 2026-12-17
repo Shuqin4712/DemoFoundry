@@ -1,0 +1,14 @@
+{
+  "_": "Frisket 2, to preview on every film: a dark interface, an inspector 15 % wider, Layouts renamed Previews. On a dark interface the films move to a pale paper world, so the window still reads first.",
+  "color": {
+    "chrome": "#17181b", "panel": "#1d1e22", "well": "#111215", "sheet": "#24252a", "line": "#34353b", "line_2": "#2b2c31",
+    "ink": "#f2f2ee", "ink_2": "#d2d2cd", "mute": "#a3a4a9", "faint": "#94959b",
+    "accent": "#8e9bff", "accent_soft": "#272b52", "accent_ink": "#b8c0ff", "on_accent": "#0d1033",
+    "track": "#3a3b41", "knob": "#24252a",
+    "ok": "#5fd39a", "ok_soft": "#16352a", "over": "#ff7a6b", "over_soft": "#3f1d1a", "over_hatch": "#7a3029",
+    "inverse": "#f2f2ee", "on_inverse": "#111214",
+    "world_ground": "#efe9dc", "world_edge": "#ddd5c4", "world_glyph": "#e6dfcf", "world_ink": "#111214"
+  },
+  "size": { "insp_w": 376, "track_w": 328 },
+  "text": { "layouts": "Previews" }
+}

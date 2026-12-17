@@ -34,7 +34,7 @@ From the DemoFoundry repository root (in a product repository, use the installed
 
 ```bash
 uv run --locked --project skills/demofoundry/engine demofoundry recording --help
-uv run --locked --project skills/demofoundry/engine demofoundry gen skills/demofoundry/examples/orchard/demofoundry/episodes/01-command-palette
+uv run --locked --project skills/demofoundry/engine demofoundry gen skills/demofoundry/examples/frisket/demofoundry/episodes/01-tune
 ```
 
 Requires Python 3.10–3.14, Node 22+ and ffmpeg. `uv` provides Python, creates an isolated `.venv` inside the engine and installs what `uv.lock` pins; nothing is installed globally.
@@ -58,7 +58,7 @@ uv run --locked --project skills/demofoundry/engine python -m unittest discover 
 DF_HF_CHECK=1 uv run --locked --project skills/demofoundry/engine python -m unittest discover -s tests -v
 ```
 
-The second run also audits an Orchard episode in a browser (needs Node and network).
+The second run also audits a Frisket episode in a browser (needs Node and network).
 In PowerShell, set the variable first: `$env:DF_HF_CHECK = '1'`.
 
 ## Narration and music commands
@@ -73,7 +73,7 @@ uv run --locked --project skills/demofoundry/engine demofoundry srt path/to/voic
 uv run --locked --project skills/demofoundry/engine demofoundry master raw.mp4 episode.mp4
 ```
 
-- **Kokoro** (`engine: kokoro`): `voice_id` defaults to `af_sarah` (Orchard uses `af_heart`); `transcribe_model` is `small.en` by default, or `tiny.en` for a quick test. It synthesises whole paragraphs; faster-whisper estimates the word times, which are aligned to the script. Check `provider.json` for alignment warnings and listen before accepting a take: matching text does not prove correct pronunciation. `DEMOFOUNDRY_MODEL_DIR` moves the model cache. Weights are downloaded, never redistributed.
+- **Kokoro** (`engine: kokoro`): `voice_id` defaults to `af_sarah` (Frisket uses `af_bella`); `transcribe_model` is `small.en` by default, or `tiny.en` for a quick test. It synthesises whole paragraphs; faster-whisper estimates the word times, which are aligned to the script. Check `provider.json` for alignment warnings and listen before accepting a take: matching text does not prove correct pronunciation. `DEMOFOUNDRY_MODEL_DIR` moves the model cache. Weights are downloaded, never redistributed.
 - **ElevenLabs** (`engine: elevenlabs`): needs a `voice_id` and `ELEVENLABS_API_KEY`. The paid `with-timestamps` endpoint is called only by `tts generate`. This path has not been exercised with a paid key.
 - **HeyGen** (`engine: heygen`): runs through the upstream `media-use` skill and needs a paid HyperFrames plan or an API key.
 - **Recordings** (`engine: import`): `voice import`. New episodes start on `kokoro`; a `voice.json` with no `engine` means `import`.

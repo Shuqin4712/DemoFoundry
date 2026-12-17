@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>story</title>
+  <link rel="stylesheet" href="assets/kit/theme/base.css">
+  <link rel="stylesheet" href="assets/kit/css/tokens.css">
+  <link rel="stylesheet" href="assets/kit/css/frisket.css">
+</head>
+<body>
+  <template>
+    <style>
+      #root{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+      @font-face{font-family:"Roboto Flex";src:url("assets/kit/theme/fonts/RobotoFlex.woff2") format("woff2");font-weight:100 1000;font-stretch:25% 151%;font-style:oblique 0deg 10deg}
+      #es-stage{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;perspective:2400px;perspective-origin:960.0px 540.0px}
+      #es-cam,#es-orbit,#es-world{position:absolute;left:0;top:0;width:1px;height:1px;transform-style:preserve-3d}
+      .es-layer{position:absolute;left:0;top:0;transform-style:preserve-3d}
+      #es-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 100% at 50% 50%,transparent 55%,rgba(0,0,0,0) 100%);z-index:30}
+      #es-grain{position:absolute;inset:0;pointer-events:none;opacity:0.04;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch' seed='7'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");mix-blend-mode:overlay;z-index:31}
+      .es-keys{position:absolute;display:flex;gap:18px;z-index:22;pointer-events:none}
+      .es-key{display:flex;align-items:center;justify-content:center;min-width:112px;height:112px;padding:0 26px;border-radius:24px;background:linear-gradient(180deg,#ffffff,#e4e4df);color:#111214;font:600 54px/1 "Roboto Flex", system-ui, sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 -6px 0 0 rgba(0,0,0,.45) inset,0 18px 40px -10px rgba(0,0,0,.7)}
+      .fr-world{position:absolute;inset:0;overflow:hidden}
+      .fr-world-g{position:absolute;left:-60px;top:-330px;font-size:1500px;line-height:1;white-space:nowrap;pointer-events:none}
+      .fr-mk{position:absolute;width:70px;height:70px}
+      .fr-type{position:absolute;white-space:nowrap;z-index:20;pointer-events:none}
+      #es-cur{position:absolute;left:0;top:0;width:96px;height:96px;z-index:40;filter:drop-shadow(0 7px 12px rgba(0,0,0,.5));pointer-events:none}
+    </style>
+    <div id="root" data-composition-id="story" data-width="1920" data-height="1080" data-duration="48.62">
+      <!-- generated; edit the generator, not this file -->
+      <div class="clip" id="story-clip" data-start="0" data-duration="48.62"><div id="es-stage"><div class="fr-world" id="day" data-layout-allow-occlusion="" data-layout-allow-overflow="" style="background:radial-gradient(120% 100% at 40% 40%,#1b27c4 0%,#141d96 80%)"><div class="fr-world-g fr-v" id="day-glyph" data-layout-ignore="" style="color:#2533d6;--fr-wght:860;--fr-wdth:62;--fr-slnt:-8;--fr-opsz:96">ag</div><svg class="fr-mk" style="left:40px;top:40px" viewBox="0 0 70 70"><path d="M35 0v70M0 35h70" stroke="#8f97e6" stroke-width="1.5"/><circle cx="35" cy="35" r="16" fill="none" stroke="#8f97e6" stroke-width="1.5"/></svg><svg class="fr-mk" style="right:40px;top:40px" viewBox="0 0 70 70"><path d="M35 0v70M0 35h70" stroke="#8f97e6" stroke-width="1.5"/><circle cx="35" cy="35" r="16" fill="none" stroke="#8f97e6" stroke-width="1.5"/></svg><svg class="fr-mk" style="left:40px;bottom:40px" viewBox="0 0 70 70"><path d="M35 0v70M0 35h70" stroke="#8f97e6" stroke-width="1.5"/><circle cx="35" cy="35" r="16" fill="none" stroke="#8f97e6" stroke-width="1.5"/></svg><svg class="fr-mk" style="right:40px;bottom:40px" viewBox="0 0 70 70"><path d="M35 0v70M0 35h70" stroke="#8f97e6" stroke-width="1.5"/><circle cx="35" cy="35" r="16" fill="none" stroke="#8f97e6" stroke-width="1.5"/></svg></div><div id="es-cam"><div id="es-orbit"><div id="es-world"><div class="es-layer fr-ui" id="sp" style="left:-1700px;top:0"><div class="fr-part fr-canvas" id="sp-canvas"><div class="fr-sheet fr-v" id="sp-sheet" style="--fr-wght:860;--fr-wdth:62;--fr-slnt:-8;--fr-opsz:96"><div class="fr-meta"><span>132 px · Roboto Flex</span><span class="fr-meta-v">860 · 62 · −8 · 96</span></div><div class="fr-hero" id="sp-hero"><div class="fr-hero-l" id="sp-hl0">Hamburg</div><div class="fr-hero-l" id="sp-hl1">efonstiv</div></div><p class="fr-para">Sphinx of black quartz, judge my vow. Five boxing wizards jump quickly over the lazy dog by the river at night.</p><div class="fr-glyphs">ABCDEFGHIJK abcdefghijk 0123456789 &amp;?!</div></div></div></div><div class="fr-win fr-ui" id="w" data-layout-allow-overflow=""><div class="fr-part fr-frame" id="w-frame"></div><div class="fr-part fr-top" id="w-top"><div class="fr-app"><svg class="fr-mark" id="w-mark" width="26" height="26" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="var(--fr-inverse)"/><path d="M13 26V11.5A4.5 4.5 0 0 1 17.5 7H21M8.5 15h15" fill="none" stroke="var(--fr-on-inverse)" stroke-width="3.2" stroke-linecap="round"/><circle id="w-mark-knob" cx="20" cy="15" r="3.6" fill="var(--fr-accent)"/></svg>Frisket<span class="fr-crumb">/ Roboto Flex</span></div><div class="fr-tabs"><span class="fr-tab" id="w-tab-specimen">Specimen</span><span class="fr-tab is-on" id="w-tab-layouts">Layouts</span></div><button class="fr-btn is-pri fr-export" id="w-export"><svg class="fr-ic" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M5 14v5h14v-5"/></svg><span id="w-export-l">Export proofs</span></button></div><div class="fr-part fr-side" id="w-side"><div class="fr-sec" style="top:16px">Font</div><div class="fr-font" style="top:44px"><span class="fr-font-ag fr-v" style="--fr-wght:400;--fr-wdth:100;--fr-slnt:0;--fr-opsz:14">Aa</span><span><b>Roboto Flex</b><i>Variable · 4 axes</i></span></div><div class="fr-sec" style="top:142px">My styles</div><div class="fr-slot" style="top:176px"><div class="fr-style" id="w-st0"><span class="fr-ag fr-v" id="w-st0-ag" style="--fr-wght:400;--fr-wdth:100;--fr-slnt:0;--fr-opsz:14">Ag</span><span class="fr-style-t"><b>Body Text</b><i>400 · 100 · 0 · 14</i></span></div></div><div class="fr-slot" style="top:242px"><div class="fr-style" id="w-st1"><span class="fr-ag fr-v" id="w-st1-ag" style="--fr-wght:520;--fr-wdth:88;--fr-slnt:0;--fr-opsz:9">Ag</span><span class="fr-style-t"><b>Caption</b><i>520 · 88 · 0 · 9</i></span></div></div><div class="fr-slot" style="top:308px"><div class="fr-style" id="w-st2"><span class="fr-ag fr-v" id="w-st2-ag" style="--fr-wght:760;--fr-wdth:140;--fr-slnt:0;--fr-opsz:120">Ag</span><span class="fr-style-t"><b>Display Wide</b><i>760 · 140 · 0 · 120</i></span></div></div><div class="fr-slot" style="top:374px"><div class="fr-style is-on" id="w-st3"><span class="fr-ag fr-v" id="w-st3-ag" style="--fr-wght:860;--fr-wdth:62;--fr-slnt:-8;--fr-opsz:96">Ag</span><span class="fr-style-t"><b>Headline Tight</b><i><span class="fr-tick" id="w-st3-n"><span id="w-st3-n-0">860 · 62 · −8 · 96</span><span id="w-st3-n-1" style=visibility:hidden>860 · 42 · −8 · 96</span></span></i></span></div></div></div><div class="fr-part fr-canvas" id="w-canvas"><div class="fr-stage"></div><div class="fr-slot" style="left:66.0px;top:24px"><div class="fr-chip" id="w-ch0"><svg class="fr-ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg><span class="fr-chip-t"><b>Web article</b><i>1280</i></span><span class="fr-state"><span class="fr-pill is-ok" id="w-ch0-ok"><svg class="fr-ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fits</span><span class="fr-pill is-bad" id="w-ch0-bad" style="visibility:hidden"><svg class="fr-ic" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.4v.2"/></svg>Overflows</span></span></div></div><div class="fr-slot" style="left:314.0px;top:24px"><div class="fr-chip is-on" id="w-ch1"><svg class="fr-ic" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><span class="fr-chip-t"><b>Phone</b><i>390</i></span><span class="fr-state"><span class="fr-pill is-ok" id="w-ch1-ok" style="visibility:hidden"><svg class="fr-ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fits</span><span class="fr-pill is-bad" id="w-ch1-bad"><svg class="fr-ic" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.4v.2"/></svg>+37 px</span></span></div></div><div class="fr-slot" style="left:562.0px;top:24px"><div class="fr-chip" id="w-ch2"><svg class="fr-ic" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M9 8h6M9 11h4"/></svg><span class="fr-chip-t"><b>Poster</b><i>A2</i></span><span class="fr-state"><span class="fr-pill is-ok" id="w-ch2-ok"><svg class="fr-ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fits</span><span class="fr-pill is-bad" id="w-ch2-bad" style="visibility:hidden"><svg class="fr-ic" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.4v.2"/></svg>Overflows</span></span></div></div><div class="fr-lay fr-web" id="web" style="left:48.0px;top:120px"><div class="fr-web-in"><div class="fr-web-bar"><i></i><i></i><i></i><span>theledger.example/culture</span></div><div class="fr-web-nav"><b>The Ledger</b><span>News</span><span>Culture</span><span>Science</span></div><div class="fr-web-body"><div class="fr-web-text"><div class="fr-kicker">Culture · Music</div><div class="fr-web-head fr-v" style="--fr-wght:860;--fr-wdth:62;--fr-slnt:-8;--fr-opsz:96">The unforgettable overture</div><p>Forty players, one winter night and a hall with no heating: the orchestra that would not cancel.</p><div class="fr-by">By Ines Vahl · 6 min read</div></div><div class="fr-web-img"></div></div></div></div><div class="fr-lay fr-plain-poster" id="pp" style="left:246.0px;top:120px"><div class="fr-pp-in"><div class="fr-pp-head fr-v" style="--fr-wght:860;--fr-wdth:62;--fr-slnt:-8;--fr-opsz:96">The<br>unforgettable<br>overture</div><div class="fr-pp-meta">Winter Hall · 14 February · 8 pm</div></div></div><div class="fr-lay fr-phone" id="ph" style="left:402px;top:120px;height:684px"><div class="fr-ph-bar"><span>9:41</span><span class="fr-ph-isl"></span><span>● ● ●</span></div><div class="fr-ph-nav">‹ The Ledger</div><div class="fr-kicker fr-ph-k">Culture · Music</div><div class="fr-ph-head fr-v" id="ph-head" style="--fr-wght:860;--fr-wdth:62;--fr-slnt:-8;--fr-opsz:96"><div class="fr-ph-l" id="ph-l0">The</div><div class="fr-ph-l" id="ph-l1">unforgettable</div><div class="fr-ph-l" id="ph-l2">overture</div></div><p class="fr-ph-p">Forty players, one winter night and a hall with no heating: the orchestra that would not cancel.</p><div class="fr-ph-img"></div></div><div class="fr-over" id="ov" style="left:770px;top:306.64px;height:62px" data-layout-allow-overlap=""><span class="fr-over-hatch" id="ov-hatch" style="width:37px"></span><span class="fr-over-n" id="ov-n"><span class="fr-tick" id="ovn"><span id="ovn-0">+37 px</span><span id="ovn-1" style=visibility:hidden>+35 px</span><span id="ovn-2" style=visibility:hidden>+31 px</span><span id="ovn-3" style=visibility:hidden>+26 px</span><span id="ovn-4" style=visibility:hidden>+18 px</span><span id="ovn-5" style=visibility:hidden>+11 px</span><span id="ovn-6" style=visibility:hidden>+5 px</span><span id="ovn-7" style=visibility:hidden>+1 px</span><span id="ovn-8" style=visibility:hidden>+0 px</span></span></span></div></div><div class="fr-part fr-insp" id="w-insp"><div class="fr-insp-h"><svg class="fr-ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><b>Axes</b><span class="fr-insp-name">Headline Tight<em id="w-edited"></em></span></div><div class="fr-axes" style="top:60px"><div class="fr-axis" id="w-ax0" style="top:0px"><div class="fr-axis-h"><b>Weight</b><i>wght</i><span class="fr-val" id="w-val0"><span class="fr-tick" id="w-v0"><span id="w-v0-0">860</span></span></span></div><div class="fr-track"><span class="fr-fill" id="w-fill0" style="transform-origin:0px 50%;transform:scaleX(0.8444)"></span><span class="fr-knob" id="w-knob0" style="left:236.444px"></span></div><div class="fr-range"><span>100</span><span>1000</span></div></div><div class="fr-axis" id="w-ax1" style="top:96px"><div class="fr-axis-h"><b>Width</b><i>wdth</i><span class="fr-val" id="w-val1"><span class="fr-tick" id="w-v1"><span id="w-v1-0">62</span><span id="w-v1-1" style=visibility:hidden>61</span><span id="w-v1-2" style=visibility:hidden>59</span><span id="w-v1-3" style=visibility:hidden>56</span><span id="w-v1-4" style=visibility:hidden>52</span><span id="w-v1-5" style=visibility:hidden>48</span><span id="w-v1-6" style=visibility:hidden>45</span><span id="w-v1-7" style=visibility:hidden>43</span><span id="w-v1-8" style=visibility:hidden>42</span></span></span></div><div class="fr-track"><span class="fr-fill" id="w-fill1" style="transform-origin:0px 50%;transform:scaleX(0.2937)"></span><span class="fr-knob" id="w-knob1" style="left:82.222px"></span></div><div class="fr-range"><span>25</span><span>151</span></div></div><div class="fr-axis" id="w-ax2" style="top:192px"><div class="fr-axis-h"><b>Slant</b><i>slnt</i><span class="fr-val" id="w-val2"><span class="fr-tick" id="w-v2"><span id="w-v2-0">−8</span></span></span></div><div class="fr-track"><span class="fr-fill" id="w-fill2" style="transform-origin:280.0px 50%;transform:scaleX(0.8)"></span><span class="fr-knob" id="w-knob2" style="left:56.0px"></span></div><div class="fr-range"><span>−10</span><span>0</span></div></div><div class="fr-axis" id="w-ax3" style="top:288px"><div class="fr-axis-h"><b>Optical size</b><i>opsz</i><span class="fr-val" id="w-val3"><span class="fr-tick" id="w-v3"><span id="w-v3-0">96</span></span></span></div><div class="fr-track"><span class="fr-fill" id="w-fill3" style="transform-origin:0px 50%;transform:scaleX(0.6471)"></span><span class="fr-knob" id="w-knob3" style="left:181.176px"></span></div><div class="fr-range"><span>8</span><span>144</span></div></div></div><button class="fr-btn fr-save" id="w-save" style="top:462px"><svg class="fr-ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Update style</span></button><div class="fr-css" id="w-css" style="top:530px"><i>CSS</i>font-variation-settings:<br><span class="fr-tick fr-cssv" id="w-cssv"><span id="w-cssv-0">"wght" 860, "wdth" 62, "slnt" −8, "opsz" 96;</span><span id="w-cssv-1" style=visibility:hidden>"wght" 860, "wdth" 42, "slnt" −8, "opsz" 96;</span></span></div></div></div><div class="es-layer fr-ui fr-proof" id="pr0" style="left:1700px;top:120px"><div class="fr-proof-h"><b>Web article</b><span>1280</span><span class="fr-pill is-ok"><svg class="fr-ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fits</span></div><div class="fr-proof-t fr-v" style="--fr-wght:860;--fr-wdth:42;--fr-slnt:-8;--fr-opsz:96">The<br>unforgettable<br>overture</div></div><div class="es-layer fr-ui fr-proof" id="pr1" style="left:2170px;top:120px"><div class="fr-proof-h"><b>Phone</b><span>390</span><span class="fr-pill is-ok"><svg class="fr-ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fits</span></div><div class="fr-proof-t fr-v" style="--fr-wght:860;--fr-wdth:42;--fr-slnt:-8;--fr-opsz:96">The<br>unforgettable<br>overture</div></div><div class="es-layer fr-ui fr-proof" id="pr2" style="left:2640px;top:120px"><div class="fr-proof-h"><b>Poster</b><span>A2</span><span class="fr-pill is-ok"><svg class="fr-ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fits</span></div><div class="fr-proof-t fr-v" style="--fr-wght:860;--fr-wdth:42;--fr-slnt:-8;--fr-opsz:96">The<br>unforgettable<br>overture</div></div></div></div></div><div class="fr-type fr-v" id="h0" data-df-type="headline" style="left:110px;top:80px;font-size:176px;line-height:.9;color:#f4f0e6;--fr-wght:860;--fr-wdth:151;--fr-slnt:-8;--fr-opsz:144">One style. Every page.</div><div class="fr-toast fr-ui" id="toast" data-layout-allow-overlap=""><svg class="fr-ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>3 proofs</b> · Exported for review</span></div><div class="fr-world" id="close" data-layout-ignore="" style="z-index:21;background:#f3efe6;clip-path:polygon(65.892px 0px, 65.892px 0px, -85.892px 1080px, -85.892px 1080px)"><div id="end-block" style="position:absolute;left:0;right:0;bottom:0;height:389px;overflow:hidden;background:#f0441a"><div class="fr-v" id="end-g" style="position:absolute;right:60px;top:-560px;font-size:1100px;line-height:1;color:#f3efe6;--fr-wght:860;--fr-wdth:62;--fr-slnt:-8;--fr-opsz:96">g</div></div><div class="fr-type fr-v" id="end-name" data-df-type="name" style="left:110px;top:151.2px;font-size:300px;line-height:.9;color:#2233e0;--fr-wght:860;--fr-wdth:62;--fr-slnt:-8;--fr-opsz:96">Frisket</div><div class="fr-type fr-v" id="end-tag" data-df-type="headline" style="left:116px;top:771px;font-size:60px;line-height:.9;color:#141414;--fr-wght:640;--fr-wdth:100;--fr-slnt:0;--fr-opsz:48">Tune the type you have.</div></div><svg id="es-cur" data-layout-allow-overflow="" viewBox="0 0 64 64" aria-hidden="true"><path d="M11 6v43l11-11 9 19 9-5-9-18h17z" fill="#111214" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/></svg><div id="es-vig"></div><div id="es-grain"></div></div></div>
+    </div>
+    <script>
+      gsap.set("#es-cam", {x: 960.0, y: 720.0});
+      gsap.set("#es-orbit", {rotationX: 0.0, rotationY: 0.0, scale: 1.524, transformOrigin: "0 0 0"});
+      gsap.set("#es-world", {x: 1020.0, y: -290.0});
+      gsap.set("#es-cur", {x: 900, y: 1180, autoAlpha: 0});
+      gsap.set("#web", {autoAlpha: 0});
+      gsap.set("#pp", {autoAlpha: 0});
+      gsap.set("#w-edited", {autoAlpha: 0});
+      gsap.set("#pr0", {autoAlpha: 0});
+      gsap.set("#pr1", {autoAlpha: 0});
+      gsap.set("#pr2", {autoAlpha: 0});
+      gsap.set("#h0", {autoAlpha: 0, "--fr-wght": 100, "--fr-wdth": 25, "--fr-slnt": 0, "--fr-opsz": 144});
+      gsap.set("#sp-sheet", {autoAlpha: 0, y: 90});
+      gsap.set("#sp-canvas", {backgroundColor: "rgba(230,230,226,0)"});
+      gsap.set("#ov", {autoAlpha: 0});
+      gsap.set("#ov-hatch", {scaleX: 0});
+      gsap.set("#ov-n", {autoAlpha: 0, y: 10});
+      gsap.set("#pr0", {autoAlpha: 0});
+      gsap.set("#pr1", {autoAlpha: 0});
+      gsap.set("#pr2", {autoAlpha: 0});
+      gsap.set("#toast", {xPercent: -50, left: 960.0, top: 930, scale: 2, transformOrigin: "50% 50%", zIndex: 22, autoAlpha: 0});
+      gsap.set("#toast", {autoAlpha: 0, y: 60});
+      gsap.set("#end-block", {yPercent: 100});
+      gsap.set("#end-g", {yPercent: 40});
+      gsap.set("#end-name", {autoAlpha: 0, "--fr-wght": 100, "--fr-wdth": 25, "--fr-slnt": 0, "--fr-opsz": 144});
+      gsap.set("#end-tag", {autoAlpha: 0, y: 30});
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#h0", {autoAlpha: 1}, 0.1);
+      tl.to("#h0", {"--fr-wght": 860, "--fr-wdth": 151, "--fr-slnt": -8, "--fr-opsz": 144, duration: 0.9, ease: "expo.out"}, 0.1);
+      tl.to("#h0", {"--fr-wght": 860, "--fr-wdth": 62, "--fr-slnt": -8, "--fr-opsz": 144, duration: 0.6, ease: "expo.out"}, 1.64);
+      tl.fromTo("#sp-sheet", {autoAlpha: 0, y: 90}, {...{autoAlpha: 1, duration: .1, ease: "none"}, immediateRender: false}, 0.25);
+      tl.fromTo("#sp-sheet", {y: 90}, {...{y: 0, duration: 0.9, ease: "expo.out"}, immediateRender: false}, 0.25);
+      tl.set("#h0", {autoAlpha: 0}, 4.18);
+      tl.to("#es-cam", {x: 960.0, y: 525.42, duration: 0.0001, ease: "none"}, 4.18);
+      tl.to("#es-orbit", {rotationX: 0.0, rotationY: 0.0, scale: 1.901, duration: 0.0001, ease: "none"}, 4.18);
+      tl.to("#es-world", {x: -831.0, y: -324.0, duration: 0.0001, ease: "none"}, 4.18);
+      tl.fromTo("#ph-l1", {backgroundColor: "rgba(191,32,21,0)"}, {...{backgroundColor: "rgba(191,32,21,0.12)", duration: .3}, immediateRender: false}, 6.02);
+      tl.to("#ph-l1", {backgroundColor: "rgba(191,32,21,0)", duration: .4}, 7.51);
+      tl.to("#w-ch1-bad", {boxShadow: "0 0 0 3px #bf2015", duration: .2, ease: "power2.out"}, 6.58);
+      tl.to("#w-ch1-bad", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 7.48);
+      tl.to("#es-cam", {keyframes: {x: [960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0], y: [525.42, 525.3935, 525.3049, 525.1367, 524.8624, 524.4405, 523.8025, 522.8326, 521.3668, 519.4155, 517.5093, 516.0253, 514.9155, 514.0669, 513.401, 512.8681, 512.4359, 512.0827, 511.7932, 511.5562, 511.3633, 511.208, 511.0852, 510.991, 510.9219, 510.8751, 510.8485, 510.84], easeEach: "none"}, duration: 0.9, ease: "none"}, 7.36);
+      tl.to("#es-orbit", {keyframes: {rotationX: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], rotationY: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], scale: [1.9009, 1.9013, 1.9028, 1.9056, 1.9104, 1.918, 1.9303, 1.9505, 1.985, 2.0381, 2.0983, 2.1509, 2.1936, 2.2283, 2.2567, 2.2802, 2.2998, 2.3162, 2.3299, 2.3412, 2.3506, 2.3582, 2.3642, 2.3689, 2.3723, 2.3746, 2.376, 2.3764], easeEach: "none"}, duration: 0.9, ease: "none"}, 7.36);
+      tl.to("#es-world", {keyframes: {x: [-831.0, -830.6696, -829.5682, -827.4797, -824.0874, -818.9042, -811.1473, -799.5497, -782.5013, -760.7754, -740.6979, -725.8905, -715.2994, -707.4838, -701.5225, -696.8604, -693.1507, -690.1661, -687.751, -685.7949, -684.2168, -682.9558, -681.9649, -681.2073, -680.6536, -680.2803, -680.0677, -680.0], y: [-324.0, -323.4431, -321.5867, -318.0668, -312.3492, -303.6133, -290.5396, -270.9926, -242.2587, -205.6412, -171.8022, -146.8453, -128.9947, -115.8221, -105.7748, -97.9171, -91.6646, -86.6342, -82.5637, -79.2669, -76.6072, -74.4818, -72.8117, -71.5348, -70.6017, -69.9724, -69.6142, -69.5], easeEach: "none"}, duration: 0.9, ease: "none"}, 7.36);
+      tl.to("#w-tab-layouts", {boxShadow: "0 0 0 3px #2a3bf2", duration: .2, ease: "power2.out"}, 8.01);
+      tl.to("#w-tab-layouts", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 8.91);
+      tl.to("#w-ch0", {boxShadow: "0 0 0 3px #2a3bf2", duration: .2, ease: "power2.out"}, 9.17);
+      tl.to("#w-ch0", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 10.07);
+      tl.to("#w-ch1", {boxShadow: "0 0 0 3px #2a3bf2", duration: .2, ease: "power2.out"}, 9.31);
+      tl.to("#w-ch1", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 10.21);
+      tl.to("#w-ch2", {boxShadow: "0 0 0 3px #2a3bf2", duration: .2, ease: "power2.out"}, 9.45);
+      tl.to("#w-ch2", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 10.35);
+      tl.to("#w-ch1-bad", {boxShadow: "0 0 0 3px #bf2015", duration: .2, ease: "power2.out"}, 11.05);
+      tl.to("#w-ch1-bad", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 11.95);
+      tl.set("#es-cur", {x: 240.088, y: 1180, autoAlpha: 1}, 13.38);
+      tl.to("#es-cur", {y: 588.578, duration: 0.45, ease: "power3.out"}, 13.38);
+      tl.to("#es-cur", {scale: 0.84, duration: 0.1, ease: "power2.in", transformOrigin: "17% 9%"}, 13.88);
+      tl.to("#es-cur", {scale: 1, duration: 0.2, ease: "power2.out", transformOrigin: "17% 9%"}, 13.982);
+      tl.set("#web", {autoAlpha: 1}, 13.93);
+      tl.set("#w-ch0", {className: "fr-chip is-on"}, 13.93);
+      tl.set("#ph", {autoAlpha: 0}, 13.93);
+      tl.set("#w-ch1", {className: "fr-chip"}, 13.93);
+      tl.set("#pp", {autoAlpha: 0}, 13.93);
+      tl.set("#w-ch2", {className: "fr-chip"}, 13.93);
+      tl.set("#ov", {autoAlpha: 0}, 13.93);
+      tl.to("#es-cam", {keyframes: {x: [960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0], y: [510.84, 510.8739, 510.9888, 511.2119, 511.5867, 512.1869, 513.1451, 514.6785, 516.8445, 518.9605, 520.5424, 521.6883, 522.5452, 523.2053, 523.7241, 524.1369, 524.4668, 524.7302, 524.9389, 525.1016, 525.2252, 525.315, 525.3751, 525.4092, 525.42], easeEach: "none"}, duration: 0.8, ease: "none"}, 13.98);
+      tl.to("#es-orbit", {keyframes: {rotationX: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], rotationY: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], scale: [2.3764, 2.3753, 2.3716, 2.3645, 2.3526, 2.3342, 2.306, 2.2638, 2.2104, 2.1652, 2.1357, 2.1166, 2.1036, 2.0943, 2.0874, 2.0822, 2.0782, 2.0752, 2.0728, 2.071, 2.0697, 2.0687, 2.0681, 2.0677, 2.0676], easeEach: "none"}, duration: 0.8, ease: "none"}, 13.98);
+      tl.to("#es-world", {keyframes: {x: [-680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0, -680.0], y: [-69.5, -69.9633, -71.5365, -74.6061, -79.8032, -88.2344, -101.9676, -124.6331, -158.0407, -192.164, -218.5608, -238.1197, -252.9665, -264.5246, -273.6801, -281.005, -286.8865, -291.598, -295.3403, -298.2648, -300.489, -302.106, -303.1909, -303.8052, -304.0], easeEach: "none"}, duration: 0.8, ease: "none"}, 13.98);
+      tl.to("#es-cur", {x: 2063.5, y: 1191.0, duration: 0.5, ease: "power2.in"}, 14.08);
+      tl.to("#w-ch0-ok", {boxShadow: "0 0 0 3px #0c6e3f", duration: .2, ease: "power2.out"}, 16.67);
+      tl.to("#w-ch0-ok", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 17.57);
+      tl.to("#es-cam", {keyframes: {x: [960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0], y: [525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42], easeEach: "none"}, duration: 0.55, ease: "none"}, 17.51);
+      tl.to("#es-orbit", {keyframes: {rotationX: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], rotationY: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], scale: [2.0676, 2.0671, 2.065, 2.0604, 2.0515, 2.0346, 2.0148, 2.0024, 1.9951, 1.9903, 1.987, 1.9847, 1.9831, 1.982, 1.9813, 1.9809, 1.9808], easeEach: "none"}, duration: 0.55, ease: "none"}, 17.51);
+      tl.to("#es-world", {keyframes: {x: [-680.0, -680.4706, -682.1957, -685.9887, -693.6986, -709.1773, -729.1785, -742.9166, -751.6611, -757.5941, -761.7819, -764.7806, -766.9126, -768.3817, -769.3255, -769.841, -770.0], y: [-304.0, -304.0523, -304.244, -304.6654, -305.5221, -307.2419, -309.4643, -310.9907, -311.9623, -312.6216, -313.0869, -313.4201, -313.657, -313.8202, -313.9251, -313.9823, -314.0], easeEach: "none"}, duration: 0.55, ease: "none"}, 17.51);
+      tl.set("#es-cur", {x: 1161.383, y: 1180, autoAlpha: 1}, 17.66);
+      tl.to("#es-cur", {y: 104.423, duration: 0.4, ease: "power3.out"}, 17.66);
+      tl.to("#es-cur", {scale: 0.84, duration: 0.1, ease: "power2.in", transformOrigin: "17% 9%"}, 18.11);
+      tl.to("#es-cur", {scale: 1, duration: 0.2, ease: "power2.out", transformOrigin: "17% 9%"}, 18.212);
+      tl.set("#web", {autoAlpha: 0}, 18.16);
+      tl.set("#w-ch0", {className: "fr-chip"}, 18.16);
+      tl.set("#ph", {autoAlpha: 0}, 18.16);
+      tl.set("#w-ch1", {className: "fr-chip"}, 18.16);
+      tl.set("#pp", {autoAlpha: 1}, 18.16);
+      tl.set("#w-ch2", {className: "fr-chip is-on"}, 18.16);
+      tl.set("#ov", {autoAlpha: 0}, 18.16);
+      tl.to("#w-ch2-ok", {boxShadow: "0 0 0 3px #0c6e3f", duration: .2, ease: "power2.out"}, 18.63);
+      tl.to("#w-ch2-ok", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 19.53);
+      tl.to("#es-cur", {x: 2063.5, y: 1191.0, duration: 0.5, ease: "power2.in"}, 18.36);
+      tl.to("#es-cam", {keyframes: {x: [960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0], y: [525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42, 525.42], easeEach: "none"}, duration: 0.55, ease: "none"}, 19.53);
+      tl.to("#es-orbit", {keyframes: {rotationX: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], rotationY: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], scale: [1.9808, 1.9803, 1.9785, 1.9747, 1.967, 1.9522, 1.9342, 1.9225, 1.9153, 1.9106, 1.9073, 1.9049, 1.9033, 1.9021, 1.9014, 1.901, 1.9009], easeEach: "none"}, duration: 0.55, ease: "none"}, 19.53);
+      tl.to("#es-world", {keyframes: {x: [-770.0, -770.32, -771.4929, -774.0707, -779.3068, -789.8062, -803.3561, -812.658, -818.5786, -822.5961, -825.4325, -827.4637, -828.9081, -829.9035, -830.5429, -830.8923, -831.0], y: [-314.0, -314.0525, -314.2447, -314.6673, -315.5257, -317.2469, -319.4682, -320.9931, -321.9637, -322.6223, -323.0873, -323.4203, -323.6571, -323.8202, -323.9251, -323.9823, -324.0], easeEach: "none"}, duration: 0.55, ease: "none"}, 19.53);
+      tl.set("#es-cur", {x: 565.223, y: 1180, autoAlpha: 1}, 19.68);
+      tl.to("#es-cur", {y: 102.027, duration: 0.4, ease: "power3.out"}, 19.68);
+      tl.to("#es-cur", {scale: 0.84, duration: 0.1, ease: "power2.in", transformOrigin: "17% 9%"}, 20.08);
+      tl.to("#es-cur", {scale: 1, duration: 0.2, ease: "power2.out", transformOrigin: "17% 9%"}, 20.182);
+      tl.set("#web", {autoAlpha: 0}, 20.13);
+      tl.set("#w-ch0", {className: "fr-chip"}, 20.13);
+      tl.set("#ph", {autoAlpha: 1}, 20.13);
+      tl.set("#w-ch1", {className: "fr-chip is-on"}, 20.13);
+      tl.set("#pp", {autoAlpha: 0}, 20.13);
+      tl.set("#w-ch2", {className: "fr-chip"}, 20.13);
+      tl.set("#ov", {autoAlpha: 1}, 20.13);
+      tl.to("#es-cur", {x: 2063.5, y: 1191.0, duration: 0.5, ease: "power2.in"}, 20.33);
+      tl.to("#ph-l1", {backgroundColor: "rgba(191,32,21,0.12)", duration: .3}, 23.04);
+      tl.fromTo("#ov-hatch", {scaleX: 0}, {...{scaleX: 1, duration: .5, ease: "expo.out"}, immediateRender: false}, 23.9);
+      tl.fromTo("#ov-n", {autoAlpha: 0, y: 10}, {...{autoAlpha: 1, y: 0, duration: .4, ease: "expo.out"}, immediateRender: false}, 24.0);
+      tl.fromTo("#ov", {scaleY: 1, transformOrigin: "50% 50%"}, {...{scaleY: 1.35, duration: .35, ease: "power2.out", yoyo: true, repeat: 1}, immediateRender: false}, 25.92);
+      tl.to("#es-cam", {keyframes: {x: [960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0], y: [525.42, 525.4349, 525.4867, 525.5902, 525.7718, 526.0812, 526.6119, 527.4215, 528.2132, 528.7756, 529.1682, 529.4541, 529.6693, 529.8345, 529.9623, 530.061, 530.1366, 530.193, 530.2335, 530.2603, 530.2753, 530.28], easeEach: "none"}, duration: 0.7, ease: "none"}, 26.736);
+      tl.to("#es-orbit", {keyframes: {rotationX: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], rotationY: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], scale: [1.9009, 1.9012, 1.9025, 1.9049, 1.9095, 1.9179, 1.9339, 1.9625, 1.9953, 2.0216, 2.0415, 2.0567, 2.0686, 2.078, 2.0854, 2.0912, 2.0958, 2.0992, 2.1016, 2.1032, 2.1042, 2.1045], easeEach: "none"}, duration: 0.7, ease: "none"}, 26.736);
+      tl.to("#es-world", {keyframes: {x: [-831.0, -831.7006, -834.1225, -838.9621, -847.4188, -861.7301, -885.9743, -922.1245, -956.3889, -980.011, -996.1257, -1007.6626, -1016.2318, -1022.7397, -1027.7351, -1031.5719, -1034.4914, -1036.6646, -1038.2173, -1039.2443, -1039.8192, -1040.0], y: [-324.0, -324.048, -324.2139, -324.5455, -325.125, -326.1055, -327.7667, -330.2436, -332.5912, -334.2097, -335.3139, -336.1043, -336.6915, -337.1374, -337.4796, -337.7425, -337.9426, -338.0915, -338.1979, -338.2682, -338.3076, -338.32], easeEach: "none"}, duration: 0.7, ease: "none"}, 26.736);
+      tl.set("#es-cur", {x: 1318.56, y: 1180, autoAlpha: 1}, 27.18);
+      tl.to("#es-cur", {y: 377.504, duration: 0.4, ease: "power3.out"}, 27.18);
+      tl.to("#es-cur", {scale: 0.84, duration: 0.1, ease: "power2.in", transformOrigin: "17% 9%"}, 27.58);
+      tl.to("#w-knob1", {x: -44.444, duration: 1.79, ease: "sine.inOut"}, 27.68);
+      tl.fromTo("#w-fill1", {scaleX: 0.2937}, {...{scaleX: 0.1349, duration: 1.79, ease: "sine.inOut"}, immediateRender: false}, 27.68);
+      tl.set("#w-v1-0", {autoAlpha: 0}, 27.748);
+      tl.set("#w-v1-1", {autoAlpha: 1}, 27.748);
+      tl.set("#w-v1-1", {autoAlpha: 0}, 27.942);
+      tl.set("#w-v1-2", {autoAlpha: 1}, 27.942);
+      tl.set("#w-v1-2", {autoAlpha: 0}, 28.232);
+      tl.set("#w-v1-3", {autoAlpha: 1}, 28.232);
+      tl.set("#w-v1-3", {autoAlpha: 0}, 28.575);
+      tl.set("#w-v1-4", {autoAlpha: 1}, 28.575);
+      tl.set("#w-v1-4", {autoAlpha: 0}, 28.918);
+      tl.set("#w-v1-5", {autoAlpha: 1}, 28.918);
+      tl.set("#w-v1-5", {autoAlpha: 0}, 29.208);
+      tl.set("#w-v1-6", {autoAlpha: 1}, 29.208);
+      tl.set("#w-v1-6", {autoAlpha: 0}, 29.402);
+      tl.set("#w-v1-7", {autoAlpha: 1}, 29.402);
+      tl.set("#w-v1-7", {autoAlpha: 0}, 29.47);
+      tl.set("#w-v1-8", {autoAlpha: 1}, 29.47);
+      tl.to("#ph-head, #web .fr-v, #pp .fr-v", {"--fr-wdth": 42, duration: 1.79, ease: "sine.inOut"}, 27.68);
+      tl.to("#es-cur", {x: 1225.029, y: 377.504, duration: 1.79, ease: "sine.inOut"}, 27.68);
+      tl.to("#ov-hatch", {scaleX: 0, duration: 1.79, ease: "sine.inOut"}, 27.68);
+      tl.set("#ovn-0", {autoAlpha: 0}, 27.904);
+      tl.set("#ovn-1", {autoAlpha: 1}, 27.904);
+      tl.set("#ovn-1", {autoAlpha: 0}, 28.128);
+      tl.set("#ovn-2", {autoAlpha: 1}, 28.128);
+      tl.set("#ovn-2", {autoAlpha: 0}, 28.351);
+      tl.set("#ovn-3", {autoAlpha: 1}, 28.351);
+      tl.set("#ovn-3", {autoAlpha: 0}, 28.575);
+      tl.set("#ovn-4", {autoAlpha: 1}, 28.575);
+      tl.set("#ovn-4", {autoAlpha: 0}, 28.799);
+      tl.set("#ovn-5", {autoAlpha: 1}, 28.799);
+      tl.set("#ovn-5", {autoAlpha: 0}, 29.023);
+      tl.set("#ovn-6", {autoAlpha: 1}, 29.023);
+      tl.set("#ovn-6", {autoAlpha: 0}, 29.246);
+      tl.set("#ovn-7", {autoAlpha: 1}, 29.246);
+      tl.set("#ovn-7", {autoAlpha: 0}, 29.47);
+      tl.set("#ovn-8", {autoAlpha: 1}, 29.47);
+      tl.set("#w-edited", {autoAlpha: 1}, 27.68);
+      tl.to("#es-cur", {scale: 1, duration: 0.2, ease: "power2.out", transformOrigin: "17% 9%"}, 29.47);
+      tl.set("#w-cssv-0", {autoAlpha: 0}, 29.47);
+      tl.set("#w-cssv-1", {autoAlpha: 1}, 29.47);
+      tl.to("#es-cur", {x: 2063.5, y: 1191.0, duration: 0.5, ease: "power2.in"}, 29.87);
+      tl.to("#ov", {autoAlpha: 0, duration: .25}, 31.27);
+      tl.to("#ph-l1", {backgroundColor: "rgba(12,110,63,0.14)", duration: .3}, 31.27);
+      tl.set("#w-ch1-bad", {autoAlpha: 0}, 31.27);
+      tl.set("#w-ch1-ok", {autoAlpha: 1}, 31.27);
+      tl.to("#w-ch1-ok", {boxShadow: "0 0 0 3px #0c6e3f", duration: .2, ease: "power2.out"}, 31.27);
+      tl.to("#w-ch1-ok", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 32.17);
+      tl.to("#w-val0", {boxShadow: "0 0 0 3px #2a3bf2", duration: .2, ease: "power2.out"}, 32.51);
+      tl.to("#w-val0", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 33.41);
+      tl.to("#ph-l1", {backgroundColor: "rgba(12,110,63,0)", duration: .3}, 35.19);
+      tl.to("#es-cam", {x: 960.0, y: 525.42, duration: 0.0001, ease: "none"}, 35.39);
+      tl.to("#es-orbit", {rotationX: 0.0, rotationY: 0.0, scale: 2.068, duration: 0.0001, ease: "none"}, 35.39);
+      tl.to("#es-world", {x: -680.0, y: -304.0, duration: 0.0001, ease: "none"}, 35.39);
+      tl.set("#web", {autoAlpha: 1}, 35.39);
+      tl.set("#w-ch0", {className: "fr-chip is-on"}, 35.39);
+      tl.set("#ph", {autoAlpha: 0}, 35.39);
+      tl.set("#w-ch1", {className: "fr-chip"}, 35.39);
+      tl.set("#pp", {autoAlpha: 0}, 35.39);
+      tl.set("#w-ch2", {className: "fr-chip"}, 35.39);
+      tl.set("#ov", {autoAlpha: 0}, 35.39);
+      tl.to("#es-cam", {x: 960.0, y: 525.42, duration: 0.0001, ease: "none"}, 35.63);
+      tl.to("#es-orbit", {rotationX: 0.0, rotationY: 0.0, scale: 1.981, duration: 0.0001, ease: "none"}, 35.63);
+      tl.to("#es-world", {x: -770.0, y: -314.0, duration: 0.0001, ease: "none"}, 35.63);
+      tl.set("#web", {autoAlpha: 0}, 35.63);
+      tl.set("#w-ch0", {className: "fr-chip"}, 35.63);
+      tl.set("#ph", {autoAlpha: 0}, 35.63);
+      tl.set("#w-ch1", {className: "fr-chip"}, 35.63);
+      tl.set("#pp", {autoAlpha: 1}, 35.63);
+      tl.set("#w-ch2", {className: "fr-chip is-on"}, 35.63);
+      tl.set("#ov", {autoAlpha: 0}, 35.63);
+      tl.to("#es-cam", {x: 960.0, y: 525.42, duration: 0.0001, ease: "none"}, 36.25);
+      tl.to("#es-orbit", {rotationX: 0.0, rotationY: 0.0, scale: 1.901, duration: 0.0001, ease: "none"}, 36.25);
+      tl.to("#es-world", {x: -831.0, y: -324.0, duration: 0.0001, ease: "none"}, 36.25);
+      tl.set("#web", {autoAlpha: 0}, 36.25);
+      tl.set("#w-ch0", {className: "fr-chip"}, 36.25);
+      tl.set("#ph", {autoAlpha: 1}, 36.25);
+      tl.set("#w-ch1", {className: "fr-chip is-on"}, 36.25);
+      tl.set("#pp", {autoAlpha: 0}, 36.25);
+      tl.set("#w-ch2", {className: "fr-chip"}, 36.25);
+      tl.set("#ov", {autoAlpha: 0}, 36.25);
+      tl.to("#w-ch0-ok", {boxShadow: "0 0 0 3px #0c6e3f", duration: .2, ease: "power2.out"}, 36.99);
+      tl.to("#w-ch0-ok", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 37.89);
+      tl.to("#w-ch1-ok", {boxShadow: "0 0 0 3px #0c6e3f", duration: .2, ease: "power2.out"}, 37.05);
+      tl.to("#w-ch1-ok", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 37.95);
+      tl.to("#w-ch2-ok", {boxShadow: "0 0 0 3px #0c6e3f", duration: .2, ease: "power2.out"}, 37.11);
+      tl.to("#w-ch2-ok", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 38.01);
+      tl.to("#es-cam", {x: 960.0, y: 510.84, duration: 0.0001, ease: "none"}, 37.88);
+      tl.to("#es-orbit", {rotationX: 0.0, rotationY: 0.0, scale: 3.017, duration: 0.0001, ease: "none"}, 37.88);
+      tl.to("#es-world", {x: -1276.0, y: -549.0, duration: 0.0001, ease: "none"}, 37.88);
+      tl.set("#es-cur", {x: 943.5, y: 1180, autoAlpha: 1}, 38.08);
+      tl.to("#es-cur", {y: 456.592, duration: 0.4, ease: "power3.out"}, 38.08);
+      tl.to("#es-cur", {scale: 0.84, duration: 0.1, ease: "power2.in", transformOrigin: "17% 9%"}, 38.48);
+      tl.to("#es-cur", {scale: 1, duration: 0.2, ease: "power2.out", transformOrigin: "17% 9%"}, 38.582);
+      tl.to("#w-edited", {autoAlpha: 0, duration: .2}, 38.58);
+      tl.to("#es-cur", {x: 2063.5, y: 1191.0, duration: 0.5, ease: "power2.in"}, 38.73);
+      tl.to("#es-cam", {keyframes: {x: [960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0], y: [510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84], easeEach: "none"}, duration: 0.5, ease: "none"}, 38.68);
+      tl.to("#es-orbit", {keyframes: {rotationX: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], rotationY: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], scale: [3.0166, 2.9878, 2.8844, 2.6725, 2.3133, 1.9154, 1.8586, 1.9812, 2.1236, 2.2502, 2.3536, 2.4334, 2.4914, 2.5299, 2.5513, 2.5579], easeEach: "none"}, duration: 0.5, ease: "none"}, 38.68);
+      tl.to("#es-world", {keyframes: {x: [-1276.0, -1272.4552, -1258.6429, -1223.727, -1130.9716, -874.2494, -559.147, -376.6225, -276.1981, -216.6623, -179.3471, -155.3181, -139.9075, -130.4912, -125.5101, -124.0], y: [-549.0, -548.3569, -545.851, -539.5164, -522.6884, -476.113, -418.9459, -385.8317, -367.6123, -356.8111, -350.0413, -345.6818, -342.886, -341.1777, -340.274, -340.0], easeEach: "none"}, duration: 0.5, ease: "none"}, 38.68);
+      tl.set("#w-st3-n-0", {autoAlpha: 0}, 39.31);
+      tl.set("#w-st3-n-1", {autoAlpha: 1}, 39.31);
+      tl.to("#w-st3-ag", {"--fr-wdth": 42, duration: 0.4, ease: "power2.inOut"}, 39.11);
+      tl.to("#w-st3", {boxShadow: "0 0 0 3px #2a3bf2", duration: .2, ease: "power2.out"}, 39.31);
+      tl.to("#w-st3", {boxShadow: "0 0 0 0px rgba(42,59,242,0)", duration: .45}, 40.21);
+      tl.to("#es-cam", {keyframes: {x: [960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0], y: [510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84], easeEach: "none"}, duration: 0.5, ease: "none"}, 39.61);
+      tl.to("#es-orbit", {keyframes: {rotationX: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], rotationY: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], scale: [2.5579, 2.5391, 2.4715, 2.3336, 2.1045, 1.8798, 1.9204, 2.0741, 2.2255, 2.3531, 2.4547, 2.532, 2.5876, 2.6243, 2.6446, 2.6509], easeEach: "none"}, duration: 0.5, ease: "none"}, 39.61);
+      tl.to("#es-world", {keyframes: {x: [-124.0, -128.4634, -145.674, -188.0035, -293.7836, -553.1531, -833.4909, -986.2665, -1069.251, -1118.5253, -1149.5634, -1169.6525, -1182.5911, -1190.5213, -1194.7245, -1196.0], y: [-340.0, -339.2714, -336.4618, -329.5517, -312.2835, -269.9424, -224.1783, -199.2382, -185.6913, -177.6474, -172.5806, -169.3011, -167.189, -165.8944, -165.2082, -165.0], easeEach: "none"}, duration: 0.5, ease: "none"}, 39.61);
+      tl.set("#es-cur", {x: 1341.136, y: 1180, autoAlpha: 1}, 40.19);
+      tl.to("#es-cur", {y: 133.364, duration: 0.4, ease: "power3.out"}, 40.19);
+      tl.to("#es-cur", {scale: 0.84, duration: 0.1, ease: "power2.in", transformOrigin: "17% 9%"}, 40.59);
+      tl.to("#es-cur", {scale: 1, duration: 0.2, ease: "power2.out", transformOrigin: "17% 9%"}, 40.692);
+      tl.to("#es-cur", {x: 2063.5, y: 1191.0, duration: 0.5, ease: "power2.in"}, 40.79);
+      tl.to("#es-cam", {keyframes: {x: [960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0, 960.0], y: [510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84, 510.84], easeEach: "none"}, duration: 0.9, ease: "none"}, 40.74);
+      tl.to("#es-orbit", {keyframes: {rotationX: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], rotationY: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], scale: [2.6509, 2.6444, 2.6229, 2.5826, 2.5187, 2.4244, 2.2907, 2.1068, 1.8695, 1.6212, 1.4442, 1.3466, 1.2949, 1.2673, 1.2526, 1.2452, 1.242, 1.2413, 1.242, 1.2435, 1.2452, 1.2469, 1.2486, 1.2499, 1.251, 1.2518, 1.2523, 1.2524], easeEach: "none"}, duration: 0.9, ease: "none"}, 40.74);
+      tl.to("#es-world", {keyframes: {x: [-1196.0, -1196.7108, -1199.1078, -1203.7724, -1211.6948, -1224.6758, -1246.2663, -1284.076, -1354.2459, -1475.998, -1629.9137, -1773.8024, -1893.6081, -1990.8507, -2069.7008, -2133.9083, -2186.4102, -2229.4451, -2264.7199, -2293.548, -2316.9515, -2335.7356, -2350.5415, -2361.8854, -2370.187, -2375.791, -2378.9826, -2380.0], y: [-165.0, -165.063, -165.2756, -165.6893, -166.3919, -167.543, -169.4577, -172.8108, -179.0336, -189.8309, -203.4805, -216.2409, -226.8656, -235.4893, -242.4819, -248.176, -252.832, -256.6484, -259.7767, -262.3332, -264.4087, -266.0745, -267.3875, -268.3936, -269.1298, -269.6267, -269.9098, -270.0], easeEach: "none"}, duration: 0.9, ease: "none"}, 40.74);
+      tl.fromTo("#pr0", {autoAlpha: 0}, {...{autoAlpha: 1, duration: .1, ease: "none"}, immediateRender: false}, 41.09);
+      tl.fromTo("#pr0", {y: 80, rotation: -4}, {...{y: 0, rotation: 0, duration: .7, ease: "expo.out"}, immediateRender: false}, 41.09);
+      tl.fromTo("#pr1", {autoAlpha: 0}, {...{autoAlpha: 1, duration: .1, ease: "none"}, immediateRender: false}, 41.21);
+      tl.fromTo("#pr1", {y: 80, rotation: 0}, {...{y: 0, rotation: 0, duration: .7, ease: "expo.out"}, immediateRender: false}, 41.21);
+      tl.fromTo("#pr2", {autoAlpha: 0}, {...{autoAlpha: 1, duration: .1, ease: "none"}, immediateRender: false}, 41.33);
+      tl.fromTo("#pr2", {y: 80, rotation: 4}, {...{y: 0, rotation: 0, duration: .7, ease: "expo.out"}, immediateRender: false}, 41.33);
+      tl.fromTo("#toast", {autoAlpha: 0, y: 60}, {...{autoAlpha: 1, y: 0, duration: .5, ease: "expo.out"}, immediateRender: false}, 42.71);
+      tl.to("#toast", {autoAlpha: 0, y: 30, duration: 0.275, ease: "power3.in"}, 43.883);
+      tl.fromTo("#close", {clipPath: "polygon(1034.892px 0px, 1036.892px 0px, 885.108px 1080px, 883.108px 1080px)"}, {...{clipPath: "polygon(-95.892px 0px, 2167.676px 0px, 2015.892px 1080px, -247.676px 1080px)", duration: 0.75, ease: "power3.inOut"}, immediateRender: false}, 43.933);
+      tl.set("#es-cam", {autoAlpha: 0}, 44.683);
+      tl.fromTo("#end-block", {yPercent: 100}, {...{yPercent: 0, duration: .8, ease: "expo.out"}, immediateRender: false}, 44.483);
+      tl.fromTo("#end-g", {yPercent: 40}, {...{yPercent: 0, duration: 1, ease: "expo.out"}, immediateRender: false}, 44.683);
+      tl.set("#end-name", {autoAlpha: 1}, 44.48);
+      tl.to("#end-name", {"--fr-wght": 860, "--fr-wdth": 62, "--fr-slnt": -8, "--fr-opsz": 96, duration: 1.1, ease: "expo.out"}, 44.48);
+      tl.fromTo("#end-tag", {autoAlpha: 0, y: 30}, {...{autoAlpha: 1, y: 0, duration: .6, ease: "expo.out"}, immediateRender: false}, 45.26);
+      window.__timelines["story"] = tl;
+    </script>
+  </template>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Visuals
 
-`gen.py` writes the picture. Start from a finished one, not a blank: read both Orchard episodes in `<skills>/demofoundry/examples/orchard/demofoundry/episodes/` before writing. They are short and every line is real.
+`gen.py` writes the picture. Start from a finished one, not a blank: read both Frisket episodes in `<skills>/demofoundry/examples/frisket/demofoundry/episodes/` before writing. They are short and every line is real.
 
 ```bash
 df gen <episode>
@@ -14,21 +14,21 @@ Look at the contact sheet after every change. A picture is judged by looking at 
 
 1. **Load the kit.** `SE = S.kit_module('series.py')` for the product's series (worlds, framing rules, opening, closing, `write`), `ui = SE.ui` for components, `T = SE.T` for colours and labels. The episode never redefines what the series owns, and never writes a hex value or a button label: `T.color('accent')`, `T.text('review')`. A redesign reaches it only through those.
 2. **Times come from words.** `w('sec2', 'Enter')` is the global time of that word. Never type a second: a new take must stay in sync.
-3. **The world comes from geometry.** Every box comes from the kit: `ui.card_rect(...)`, `ui.col_rect(...)`, `ui.palette_h(...)`. Nothing is measured off a screenshot.
+3. **The world comes from geometry.** Every box comes from the kit: `ui.knob(...)`, `ui.axis_rect(...)`, `ui.phone_line(...)`. Nothing is measured off a screenshot.
 4. **Shots are computed.** `lens.frame(boxes, RULES, text=..., layers=..., within=...)`; see [camera.md](camera.md).
 5. **Opening → selling point → closing.** `F.opening(...)`, then the beats this episode is about, then `F.closing(...)`, then `F.write(...)`.
 
 ## Place
 
-A product in a black room looks like every other generated film. Give it a place: somewhere only this product would be, with its own light. Design it once, with the first episode, in `series.py` (`light.World`).
+A product in a black room looks like every other generated film. Give it a place: somewhere only this product would be, with its own light. Design it once, with the first episode, in `series.py`: with `light.World`, or drawn your own way.
 
-- **Find it in how the product looks and who uses it**, not in its name. The place carries on the interface's own visual language (its palette, how dense it is, how plain or how colourful) and the setting its users work in. A plain office tool lives somewhere plain and well lit; a finance tool might live on ledger paper, a night-shift tool in a room with one lamp on, a tool that makes posters among the posters it makes. The name comes last, and a pun on it is not a reason: Orchard's leaf-shadow wall came from its name, and it fights the plain office interface it holds. Write the reason in the comment at the top of `series.py`; a place with no reason is a wallpaper.
-- **Two worlds, with a job each.** One to look in, one to act in. How one takes over the other should be something this product does: a whiteboard that fills shapes with pencil hatching can hatch the whole frame dark and rub it out again. A circle opening (`light.flood`) is Orchard's answer, not the default. Orchard's day world holds the board; pressing ⌘K or a button opens the dark one (`light.flood`) from that exact point, and finishing closes it into the thing that changed (`light.drain`). The viewer always knows which they are in.
-- **Light can tell the story.** Episode 2 shows three days of waiting by letting the light leave and come back twice (`light.nights`). Ask what the world could do before adding a label.
+- **Find it in how the product looks and who uses it**, not in its name. The place carries on the interface's own visual language (its palette, how dense it is, how plain or how colourful) and the setting its users work in. A plain office tool lives somewhere plain and well lit; a finance tool might live on ledger paper, a night-shift tool in a room with one lamp on, a tool that makes posters among the posters it makes. The name comes last, and a pun on it is not a reason: a project tracker named after an orchard, set against a wall of leaf shadows, takes its place from its name, and the leaves fight the plain office interface they hold. Frisket, the worked example, makes specimen posters, so its films happen on one. Write the reason in the comment at the top of `series.py`; a place with no reason is a wallpaper.
+- **Two worlds, with a job each.** One to look in, one to act in. How one takes over the other should be something this product does: a whiteboard that fills shapes with pencil hatching can hatch the whole frame dark and rub it out again. A circle opening from the click (`light.flood`) and closing into what changed (`light.drain`) is the plain version, not the default. Frisket's films look on an ultramarine poster; pressing Save as style lets a slanted stem gain weight from the button until it fills the frame with a vermilion plate, and saving thins it to a hairline over what changed: the font tool's own gesture. The viewer always knows which they are in.
+- **The world can tell the story.** Days of waiting can pass as the light leaves and comes back (`light.nights`); Frisket's wall is set in the font being tuned, so its letters thicken as Weight is dragged. Ask what the world could do before adding a label.
 - **Contrast with the interface.** A light interface reads best on a mid-tone ground, a dark one on a pale or warm ground. Look at a frame at thumbnail size: the interface must be the first thing seen. The place may be as bold as what the product makes (a poster, a photo, a chart), never bolder than the interface: if the place is what you notice first, it is too loud.
-- **Draw what falls on it.** A `World` is a ground, lights and one `pattern` laid over them. `light.leaves` is Orchard's; make yours as an SVG and pass `light.svg_url(svg)`: the panes of a window, a blind, ruled lines.
+- **Draw what falls on it.** A `World` is a ground, lights and one `pattern` laid over them: `light.leaves` for foliage, or your own SVG through `light.svg_url(svg)`: the panes of a window, a blind, ruled lines. Or draw the place yourself in `series.py`, as Frisket does: a ground, giant letters, crop marks.
 - **Its ink is its own.** Words lying on the place (a headline, a file name, a label beside a card) take the place's ink from the tokens, never the interface's: when the product flips to dark, its light ink vanishes on a light table.
-- **It stays behind.** Shadows and vignettes live in the ground, never over the interface. The only thing in it that moves during a hold is the light (`light.sway`).
+- **It stays behind.** Shadows and vignettes live in the ground, never over the interface. The only things in it that move during a hold are its light (`light.sway`) and what the product drives (Frisket's letters following the axes).
 - **No defaults**: no black stage with a glow, no blue-purple gradient, no tilted floor. If another product could use it unchanged, it is not designed yet.
 
 Write it as numbers in one LOOK comment (colour tokens, type sizes and weights, reading floor).
@@ -42,7 +42,7 @@ The film's own words (its headline, the product's name at the end, a label lying
 - **Choose how it enters for what it says.** Words can rise, be stamped, typed, wiped in, cast, or simply cut on: the entrance is part of the sentence. Hang it on the narration word that says the same thing.
 - **Anything is allowed above the floors.** Masks, clip paths, SVG text on a path, a canvas or WebGL layer: write it in `series.py` or `gen.py`.
 
-The floors are the same for every design. Mark each piece of type with `data-df-type="headline"` (or `name`, `label`, `caption`) on the element that holds its words, and `df audit` measures it while it holds still: letters at least 28 px on a 1080p screen (`min_type`), a contrast of 3:1 between the type and what is under it (`min_contrast`), held long enough to read (1 s plus 0.2 s a word), inside the frame, and never lying on the interface. Masked words need `data-layout-ignore` for HyperFrames' own layout check, as Orchard's do. Type drawn into a canvas or a video has no DOM: the audit cannot see it, so check it on frames yourself and say so in the report.
+The floors are the same for every design. Mark each piece of type with `data-df-type="headline"` (or `name`, `label`, `caption`) on the element that holds its words, and `df audit` measures it while it holds still: letters at least 28 px on a 1080p screen (`min_type`), a contrast of 3:1 between the type and what is under it (`min_contrast`), held long enough to read (1 s plus 0.2 s a word), inside the frame, and never lying on the interface. Masked words need `data-layout-ignore` for HyperFrames' own layout check. Type drawn into a canvas or a video has no DOM: the audit cannot see it, so check it on frames yourself and say so in the report.
 
 ## One thing carries the film
 
@@ -52,7 +52,7 @@ Give that object something to look at. A board of grey text rows is dull at any 
 
 ## Show only what the beat is about
 
-Because the interface is parts, it can be taken apart. `F.isolate(tl, t, (1, 2))` sends the window away and leaves two columns on the wall; `lens.held(...)` draws a palette above the dark world at the size a shot would give it. Prefer this to cropping into a full window: a crop cuts sentences in half at both edges. When the neighbours must stay, step them back with `F.spotlight`.
+Because the interface is parts, it can be taken apart. Frisket's `F.isolate(tl, t, parts)` sends the rest of the window away and leaves the inspector floating on the plate; `lens.held(...)` draws a panel above another world at the size a shot would give it. Prefer this to cropping into a full window: a crop cuts sentences in half at both edges. When the neighbours must stay, step them back (dim them).
 
 Video facts the engine checks when it draws the worlds (`light.lint`, printed by `df gen`): a light that adds fewer than 8 brightness levels over the ground disappears or bands after compression (raise it to an atmosphere of 15–25 % or drop it); a gradient ground needs a little grain. The ground is always radial: a full-screen linear gradient on a dark ground bands in H.264.
 
@@ -74,7 +74,7 @@ Moves that recur are written once, tuned, and called: `from demofoundry import r
 | `anticipate` | A pull-back before one big move per paragraph, sized to be seen on screen | `recipes.anticipate(tl, sel, t, dx=-30)` |
 | `seam_html` + `land(seam=...)` | The visual click as something seats: a feathered line along its bottom edge | put `recipes.seam_html('seam', w)` in the card's layer |
 
-Orchard shows `move_card` in episode 1 and `lift`/`land` under a cursor drag in both. Rules the recipes already follow, so a hand-written move must too: the destination is a real slot in the layout, never a spot floating above it; the column makes room before the card lands; only the protagonist gets light.
+The recipes come from a board of cards: use them when the product's objects travel. Rules the recipes already follow, so a hand-written move must too: the destination is a real slot in the layout, never a spot floating above it; the column makes room before the card lands; only the protagonist gets light.
 
 ## Finish
 
@@ -86,14 +86,15 @@ Choose eases by what the motion does: `polish.ROLE['enter']` for arrivals (long 
 - Product states change by class (`tl.set(sel, {className: ...})`) or by swapping two drawn states at one instant. Never two fades a few hundredths apart: that flickers.
 - A thing the film moves on its own (a card that flies, a sheet that slides) is drawn outside the window as its own layer, at the same world position, and left out of the window (`skip=`).
 - Something that enters uses `tl.enter(sel, from, to, t)`, never a bare `fromto` from `autoAlpha: 0`: that leaves it visible until its turn, so it flashes in place, vanishes, then enters. That covers its first entrance. If it left because its parent was hidden, set it to `autoAlpha: 0` before the parent shows again. `df audit` finds both.
-- A panel that opens over a change of world is solid within 0.1 s. A half-clear panel over two worlds is mud.
-- Keys pressed on a keyboard show as key caps (`look.keys`); a pointer action uses the cursor (`stage.Cursor(tl, rig)`), which resolves world points through the rig. The cursor needs its element in the screen layer (`stage.cursor_svg(fill, stroke)` in `OVER`, two tokens that contrast) and its style (`stage.cursor_css()`): without them it moves invisibly. Keep both in the series, as Orchard does.
+- A panel that opens over a change of world is solid within 0.1 s. A half-clear panel over two worlds is mud. The same holds for parts that leave or arrive while the world changes behind them, and for anything solid that rises onto the place: opaque at once, then let it settle.
+- Move by transforms (`x`, `y`, `scale`, `scaleX`), never by `left`, `top`, `width` or `height`: those snap to whole pixels and stutter, and HyperFrames' lint refuses them. A transform the markup already sets (a slider's fill drawn at its value) is tweened with `fromto`, so GSAP owns the whole transform.
+- Keys pressed on a keyboard show as key caps (`look.keys`); a pointer action uses the cursor (`stage.Cursor(tl, rig)`), which resolves world points through the rig. The cursor needs its element in the screen layer (`stage.cursor_svg(fill, stroke)` in `OVER`, two tokens that contrast) and its style (`stage.cursor_css()`): without them it moves invisibly. Keep both in the series, as Frisket does.
 - No `onUpdate`, timers or `Math.random`. A derived motion is a real tween, or seeking breaks.
 - HyperFrames layout checks read masked or deliberately covered elements as faults. Mark the layer that covers on purpose (`data-layout-allow-overlap`, `data-layout-allow-occlusion`); never hide a real overlap that way. Text deliberately shaded behind an overlay still fails contrast: say so in the report rather than brightening the backdrop.
 
 ## Motion blur
 
-HyperFrames can blur fast motion (`data-motion-blur="on"` on a composition's root), but it does not reach DemoFoundry's 3D camera rig: in a test on Orchard (HyperFrames 0.9.102) the renderer used its filter method and found no moving elements, because everything sits under 3D transforms, and asking for the `capture` method fell back to the filter. So leave it off for rig-based films. At 60 fps a card crossing a column moves a few pixels a frame and needs no blur; if a move is fast enough to strobe, shorten its distance or lengthen it rather than adding blur.
+HyperFrames can blur fast motion (`data-motion-blur="on"` on a composition's root), but it does not reach DemoFoundry's 3D camera rig: in a test on a rig-based film (HyperFrames 0.9.102) the renderer used its filter method and found no moving elements, because everything sits under 3D transforms, and asking for the `capture` method fell back to the filter. So leave it off for rig-based films. At 60 fps a card crossing a column moves a few pixels a frame and needs no blur; if a move is fast enough to strobe, shorten its distance or lengthen it rather than adding blur.
 
 ## Formats
 

@@ -1,0 +1,88 @@
+{
+ "words": [
+  {
+   "id": "w0",
+   "text": "Export",
+   "start": 0.0,
+   "end": 0.4
+  },
+  {
+   "id": "w1",
+   "text": "poster",
+   "start": 0.4,
+   "end": 0.64
+  },
+  {
+   "id": "w2",
+   "text": "sets",
+   "start": 0.64,
+   "end": 1.06
+  },
+  {
+   "id": "w3",
+   "text": "your",
+   "start": 1.06,
+   "end": 1.26
+  },
+  {
+   "id": "w4",
+   "text": "style",
+   "start": 1.26,
+   "end": 1.58
+  },
+  {
+   "id": "w5",
+   "text": "as",
+   "start": 1.58,
+   "end": 1.76
+  },
+  {
+   "id": "w6",
+   "text": "a",
+   "start": 1.76,
+   "end": 1.9
+  },
+  {
+   "id": "w7",
+   "text": "specimen,",
+   "start": 1.9,
+   "end": 2.28
+  },
+  {
+   "id": "w8",
+   "text": "ready",
+   "start": 2.84,
+   "end": 2.92
+  },
+  {
+   "id": "w9",
+   "text": "to",
+   "start": 2.92,
+   "end": 3.14
+  },
+  {
+   "id": "w10",
+   "text": "print,",
+   "start": 3.14,
+   "end": 3.44
+  },
+  {
+   "id": "w11",
+   "text": "in",
+   "start": 3.44,
+   "end": 3.92
+  },
+  {
+   "id": "w12",
+   "text": "one",
+   "start": 3.92,
+   "end": 4.14
+  },
+  {
+   "id": "w13",
+   "text": "click.",
+   "start": 4.14,
+   "end": 4.42
+  }
+ ]
+}

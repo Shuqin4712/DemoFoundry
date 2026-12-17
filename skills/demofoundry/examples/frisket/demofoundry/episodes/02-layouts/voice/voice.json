@@ -1,0 +1,77 @@
+{
+ "engine": "kokoro",
+ "voice_id": "af_bella",
+ "voice_name": "Kokoro af_bella",
+ "speed": 1.0,
+ "dash_pause_ms": 200,
+ "end_hold": 2.0,
+ "aliases": {},
+ "paragraphs": {
+  "p0": "Headline Tight looks right on the specimen. On a phone, one long word can run off the screen.",
+  "p1": "Layouts sets your style in real pages, so the problem shows here, not after launch.",
+  "p2": "The web article at 1280 pixels fits. So does the A2 poster.",
+  "p3": "The phone is 390 pixels wide, and unforgettable runs 37 pixels past its column.",
+  "p4": "Pull Width from 62 down to 42. The word comes back inside, and the weight stays at 860.",
+  "p5": "All three layouts now fit, with one style.",
+  "p6": "Update style keeps the change, and Export proofs sends all three pages for review.",
+  "p7": "Frisket. Tune the type you have."
+ },
+ "clips": [
+  {
+   "clip": "sec0",
+   "para": "p0",
+   "text": "Headline Tight looks right on the specimen. On a phone, one long word can run off the screen.",
+   "gap_before": 1.3,
+   "gap_reason": "the headline runs off and is pulled back"
+  },
+  {
+   "clip": "sec1",
+   "para": "p1",
+   "text": "Layouts sets your style in real pages, so the problem shows here, not after launch.",
+   "gap_before": 0.4,
+   "gap_reason": "the phone overflow has been seen"
+  },
+  {
+   "clip": "sec2",
+   "para": "p2",
+   "text": "The web article at 1280 pixels fits. So does the A2 poster.",
+   "gap_before": 0.4,
+   "gap_reason": "the three verdicts arrive"
+  },
+  {
+   "clip": "sec3",
+   "para": "p3",
+   "text": "The phone is 390 pixels wide, and unforgettable runs 37 pixels past its column.",
+   "gap_before": 0.4,
+   "gap_reason": "the poster is read"
+  },
+  {
+   "clip": "sec4",
+   "para": "p4",
+   "text": "Pull Width from 62 down to 42. The word comes back inside, and the weight stays at 860.",
+   "gap_before": 0.6,
+   "gap_reason": "the overflow is read"
+  },
+  {
+   "clip": "sec5",
+   "para": "p5",
+   "text": "All three layouts now fit, with one style.",
+   "gap_before": 0.5,
+   "gap_reason": "the word fits"
+  },
+  {
+   "clip": "sec6",
+   "para": "p6",
+   "text": "Update style keeps the change, and Export proofs sends all three pages for review.",
+   "gap_before": 0.4,
+   "gap_reason": "the three pages are seen fitting"
+  },
+  {
+   "clip": "sec7",
+   "para": "p7",
+   "text": "Frisket. Tune the type you have.",
+   "gap_before": 0.9,
+   "gap_reason": "the proofs land"
+  }
+ ]
+}

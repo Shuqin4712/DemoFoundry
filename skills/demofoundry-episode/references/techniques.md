@@ -27,7 +27,7 @@ Then open `http://127.0.0.1:8777/motion.html`.
 | ⑧ | Punch and sweep | from a detail, push in about 2.6× within 0.5 s, sweep across at peak speed, ease back wide, hold, pull back. Push with translateZ, not scale. The canvas stays still. | one shot that walks a whole workflow |
 | ⑨ | Canvas to surface | lock the camera, dim the canvas to 0.62 over 0.35 s, outputs fly with ⑦ (1.0 s each, 0.06 s apart), the surface fades in behind them 0.3 s later (scale 0.97 → 1), the first landing shows the main image | outputs flying into where they are used: a product page, a timeline |
 | ⑩ | Half-push close | the camera pulls the canvas into the left half while a layout pushes in from the right, on the same power3.inOut, 0.9 s | closing on "one input, several uses" |
-| ⑪ | Keyword spotlight | lit group at 1, others at 0.22, 0.35 s power2.out, 0.12 s before the word; light everything for 0.6 s at the end (a series method, like Orchard's `F.spotlight`) | a static wide shot with nothing happening; no camera move |
+| ⑪ | Keyword spotlight | lit group at 1, others at 0.22, 0.35 s power2.out, 0.12 s before the word; light everything for 0.6 s at the end (a method of the series) | a static wide shot with nothing happening; no camera move |
 
 ## Teaching marks
 

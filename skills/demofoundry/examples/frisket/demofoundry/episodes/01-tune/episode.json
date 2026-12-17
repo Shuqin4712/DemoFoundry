@@ -1,0 +1,16 @@
+{
+  "mode": "auto",
+  "stage": "script",
+  "checkpoints": {
+    "script": "pending",
+    "voice": "pending",
+    "look": "pending",
+    "acceptance": "pending"
+  },
+  "failure": null,
+  "audit": {
+    "passed": true,
+    "digest": "989fe33cef843346aa147a0ddbcdd5acc9df640492b265238009a8dc96a69bbb",
+    "summary": "clean"
+  }
+}

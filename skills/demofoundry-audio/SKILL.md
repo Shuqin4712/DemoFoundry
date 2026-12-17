@@ -10,7 +10,7 @@ What a film sounds like. Three layers, in order of importance:
 
 1. **Narration** carries the film. Its words drive the picture: every event hangs on a word.
 2. **Interface sound** makes operations feel real: a key, a click, a card landing. It is synthesised in code, so it needs no licence.
-3. **Music** is optional. Only a licensed, registered track; none is better than an unlicensed one.
+3. **Music** is optional. Only a licensed, registered track, or a score the kit writes in code; none is better than an unlicensed one.
 
 Sound settings belong to the product's series, like the look: the voice, its speed and its respellings are the same in every episode, and `df new-episode` copies them from the latest one. Changing them changes every film: say so.
 
@@ -49,4 +49,4 @@ The HyperFrames `media-use` skill (installed by `df init`) also makes speech, tr
 - Say before you spend: a HeyGen allowance, a paid voice API or a paid track needs the user's go-ahead in review mode, and is not used in auto mode unless the user configured it for that.
 - Never cut wav files by hand: change `voice.json` and rerun.
 - An agent cannot hear. Review mode stops at the `voice` checkpoint for the user to listen; auto mode reports that the voice was checked by measurement only.
-- Music needs a registered licence. No licence, no music.
+- Music needs a registered licence, or is the kit's own code. No licence, no music.

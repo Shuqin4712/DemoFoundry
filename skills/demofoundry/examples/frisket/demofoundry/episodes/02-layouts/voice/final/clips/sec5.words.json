@@ -1,0 +1,52 @@
+{
+ "words": [
+  {
+   "id": "w0",
+   "text": "All",
+   "start": 0.0,
+   "end": 0.2
+  },
+  {
+   "id": "w1",
+   "text": "three",
+   "start": 0.2,
+   "end": 0.44
+  },
+  {
+   "id": "w2",
+   "text": "layouts",
+   "start": 0.44,
+   "end": 0.8
+  },
+  {
+   "id": "w3",
+   "text": "now",
+   "start": 0.8,
+   "end": 1.06
+  },
+  {
+   "id": "w4",
+   "text": "fit,",
+   "start": 1.06,
+   "end": 1.32
+  },
+  {
+   "id": "w5",
+   "text": "with",
+   "start": 1.66,
+   "end": 1.8
+  },
+  {
+   "id": "w6",
+   "text": "one",
+   "start": 1.8,
+   "end": 2.02
+  },
+  {
+   "id": "w7",
+   "text": "style.",
+   "start": 2.02,
+   "end": 2.36
+  }
+ ]
+}

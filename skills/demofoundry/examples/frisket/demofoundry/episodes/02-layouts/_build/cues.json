@@ -1,0 +1,198 @@
+[
+ {
+  "clip": "sec0",
+  "word": "Tight",
+  "word_t": 1.74,
+  "t": 1.64,
+  "what": "the headline pulls in to fit the frame"
+ },
+ {
+  "clip": "sec0",
+  "word": "On",
+  "word_t": 4.18,
+  "t": 4.18,
+  "what": "hard cut to the phone, where the long word runs off"
+ },
+ {
+  "clip": "sec0",
+  "word": "run",
+  "word_t": 6.02,
+  "t": 6.02,
+  "what": "the long word runs past the column"
+ },
+ {
+  "clip": "sec0",
+  "word": "screen.",
+  "word_t": 6.58,
+  "t": 6.58,
+  "what": "the phone's verdict lights: the overflow"
+ },
+ {
+  "clip": "sec1",
+  "word": "Layouts",
+  "word_t": 7.71,
+  "t": 8.01,
+  "what": "the Layouts tab lights"
+ },
+ {
+  "clip": "sec1",
+  "word": "real",
+  "word_t": 9.17,
+  "t": 9.17,
+  "what": "the three pages light in turn"
+ },
+ {
+  "clip": "sec1",
+  "word": "shows",
+  "word_t": 11.05,
+  "t": 11.05,
+  "what": "the phone's overflow is the one that shows"
+ },
+ {
+  "clip": "sec2",
+  "word": "web",
+  "word_t": 13.83,
+  "t": 13.88,
+  "what": "Web article opens"
+ },
+ {
+  "clip": "sec2",
+  "word": "fits.",
+  "word_t": 16.67,
+  "t": 16.67,
+  "what": "the web article fits"
+ },
+ {
+  "clip": "sec2",
+  "word": "A2",
+  "word_t": 18.21,
+  "t": 18.11,
+  "what": "Poster opens"
+ },
+ {
+  "clip": "sec2",
+  "word": "poster.",
+  "word_t": 18.63,
+  "t": 18.63,
+  "what": "the poster fits"
+ },
+ {
+  "clip": "sec3",
+  "word": "phone",
+  "word_t": 19.98,
+  "t": 20.08,
+  "what": "Phone opens"
+ },
+ {
+  "clip": "sec3",
+  "word": "unforgettable",
+  "word_t": 23.04,
+  "t": 23.04,
+  "what": "the long word is marked"
+ },
+ {
+  "clip": "sec3",
+  "word": "37",
+  "word_t": 24.0,
+  "t": 23.9,
+  "what": "the overflow is drawn: +37 px"
+ },
+ {
+  "clip": "sec3",
+  "word": "column.",
+  "word_t": 25.92,
+  "t": 25.92,
+  "what": "the column edge is drawn down the headline"
+ },
+ {
+  "clip": "sec4",
+  "word": "Width",
+  "word_t": 27.53,
+  "t": 27.58,
+  "what": "the hand takes the Width knob"
+ },
+ {
+  "clip": "sec4",
+  "word": "42.",
+  "word_t": 29.17,
+  "t": 29.47,
+  "what": "Width lands on 42"
+ },
+ {
+  "clip": "sec4",
+  "word": "inside,",
+  "word_t": 31.27,
+  "t": 31.27,
+  "what": "the phone fits: the mark goes, the chip says Fits"
+ },
+ {
+  "clip": "sec4",
+  "word": "weight",
+  "word_t": 32.51,
+  "t": 32.51,
+  "what": "Weight still reads 860"
+ },
+ {
+  "clip": "sec5",
+  "word": "three",
+  "word_t": 35.39,
+  "t": 35.39,
+  "what": "hard cut: the web page, and Fits"
+ },
+ {
+  "clip": "sec5",
+  "word": "layouts",
+  "word_t": 35.63,
+  "t": 35.63,
+  "what": "hard cut: the poster page, and Fits"
+ },
+ {
+  "clip": "sec5",
+  "word": "fit,",
+  "word_t": 36.25,
+  "t": 36.25,
+  "what": "hard cut: the phone page, and Fits"
+ },
+ {
+  "clip": "sec5",
+  "word": "one",
+  "word_t": 36.99,
+  "t": 36.99,
+  "what": "every page says Fits, with one style"
+ },
+ {
+  "clip": "sec6",
+  "word": "Update",
+  "word_t": 38.33,
+  "t": 38.48,
+  "what": "Update style is clicked"
+ },
+ {
+  "clip": "sec6",
+  "word": "keeps",
+  "word_t": 39.01,
+  "t": 39.31,
+  "what": "Headline Tight's numbers change to 42"
+ },
+ {
+  "clip": "sec6",
+  "word": "Export",
+  "word_t": 40.49,
+  "t": 40.59,
+  "what": "Export proofs is clicked"
+ },
+ {
+  "clip": "sec6",
+  "word": "three",
+  "word_t": 41.95,
+  "t": 41.33,
+  "what": "the three proofs fan out"
+ },
+ {
+  "clip": "sec6",
+  "word": "review.",
+  "word_t": 42.91,
+  "t": 42.91,
+  "what": "the toast: three proofs exported"
+ }
+]

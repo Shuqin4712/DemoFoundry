@@ -1,0 +1,8 @@
+/* Frisket: what every library shares, loaded by each proof page and every film before its own CSS: the
+   product's font. Colours, fonts, sizes and words are in kit/tokens.json.
+   Roboto Flex (SIL Open Font License, OFL.txt beside it), cut to Latin and to its four user axes. */
+@font-face { font-family: "Roboto Flex"; src: url("fonts/RobotoFlex.woff2") format("woff2");
+             font-weight: 100 1000; font-stretch: 25% 151%; font-style: oblique 0deg 10deg; }
+:root {
+  --fr-u: 1;
+}

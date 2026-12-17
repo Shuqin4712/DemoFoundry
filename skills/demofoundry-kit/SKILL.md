@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # DemoFoundry · Kit
 
-The kit is everything about one product that its films share, in `demofoundry/kit/`. Built once, it grows by episode: rebuild only what the current episode uses. The worked example is `<skills>/demofoundry/examples/orchard/demofoundry/kit/`.
+The kit is everything about one product that its films share, in `demofoundry/kit/`. Built once, it grows by episode: rebuild only what the current episode uses. The worked example is `<skills>/demofoundry/examples/frisket/demofoundry/kit/`.
 
 **Understanding** (`PRODUCT.md`) says who uses the product, what for, and its **selling points**: each one a problem, why this feature, and what the user does with the result next. Every episode is one selling point, except a product intro, which shows the strongest few in a row. Nothing else in the kit is started before this file exists.
 
@@ -14,9 +14,9 @@ The kit is everything about one product that its films share, in `demofoundry/ki
 
 **Tokens** (`tokens.json`) hold the product's colours, sizes and words, once. CSS, `ui.py`, the series and every episode read them, so a redesign is an edit there ([components.md](references/components.md)).
 
-**Components** (`ui.py`, `css/`) return markup, and **geometry functions** return world boxes for every part a film points at, frames or moves (`card_rect`, `col_rect`, `palette_h` in Orchard). The film never measures a screenshot. Build the main window from separate parts (frame, sidebar, top bar, each column) so it can come apart in depth. Put the product's tokens and font on a scope class (`.or-ui`) that anything drawn outside the window also carries.
+**Components** (`ui.py`, `css/`) return markup, and **geometry functions** return world boxes for every part a film points at, frames or moves (`knob`, `axis_rect`, `phone_line` in Frisket). The film never measures a screenshot. Build the main window from separate parts (frame, top bar, sidebar, each panel) so it can come apart in depth. Put the product's tokens and font on a scope class (`.fr-ui`) that anything drawn outside the window also carries.
 
-**The series** (`series.py`) holds what every film of the product shares: the place the films happen in and its light, the product's type, `lens.Frame` rules, the demo data (the board), named shots used by every film, `opening(...)`, `closing(...)` and `write(...)`. Design it on the first episode, at the `look` checkpoint, for this product: nothing in it has to look like Orchard's, and it is your code. Write in it whatever the design needs (a world that is not a `light.World`, a canvas or WebGL layer, your own type and entrances) and say at the top of the file what you wrote and why. Episodes reuse what it shares; an episode whose content asks for something else (another headline layout, another world) writes that in its `gen.py`. Changing the series changes every film: say so and run `df regen`.
+**The series** (`series.py`) holds what every film of the product shares: the place the films happen in and its light, the product's type, `lens.Frame` rules, the demo data (the styles in My styles, in Frisket), named shots used by every film, `opening(...)`, `closing(...)` and `write(...)`. Design it on the first episode, at the `look` checkpoint, for this product: nothing in it has to look like Frisket's, and it is your code. Write in it whatever the design needs (a world that is not a `light.World`, a canvas or WebGL layer, your own type and entrances) and say at the top of the file what you wrote and why. Episodes reuse what it shares; an episode whose content asks for something else (another headline layout, another world) writes that in its `gen.py`. Changing the series changes every film: say so and run `df regen`.
 
 **Type** is designed, not picked: the engine draws no headline. Choose the product's typefaces (licensed, beside their licence in `theme/fonts/`), then for each episode lay out its words for what that episode says: where they sit, how many lines, how large, how they enter. Mark each piece `data-df-type`; `df audit` holds every design to the same floors ([visuals.md](../demofoundry-episode/references/visuals.md), Type).
 
@@ -46,7 +46,7 @@ These keep the product faithful: they are floors ("What must hold" in the `demof
 - QC failure stops the work, in both modes. Report it. Never tune a mismatch until it passes, and keep contradictions as visible failures.
 - Do not claim precision you lack. A recording alone proves behaviour, not sizes.
 - A passing table is not the end: show the gallery to the user and ask what the parts are and when they appear. In auto mode list those questions in your report.
-- Opening, closing, type and cover belong to this product and live here (`series.py`, `kit/cover/`). Never copy Orchard's: it shows the structure, not a look to reuse.
+- Opening, closing, type and cover belong to this product and live here (`series.py`, `kit/cover/`). Never copy Frisket's: it shows the structure, not a look to reuse.
 
 ## Ask
 

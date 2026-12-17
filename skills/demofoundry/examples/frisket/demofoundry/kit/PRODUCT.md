@@ -20,7 +20,7 @@ Load a variable font, drag its axes (weight, width, slant, optical size) and wat
 
 - Product name: **Frisket**, the frame of a hand press that holds the sheet and masks what must not print. Tagline: **Tune the type you have.**
 - UI terms, exactly as the product writes them: `Specimen`, `Layouts`, `Axes`, `Weight`, `Width`, `Slant`, `Optical size`, `Save as style`, `New style`, `Save`, `My styles`, `Update style`, `Export poster`, `Export proofs`, `Web article`, `Phone`, `Poster`, `Fits`.
-- Axis values are said as numbers ("from 400 to 860"); the axis tags (`wght`, `wdth`) are shown, never said.
+- Axis values and axis tags (`wght`, `wdth`) are shown on screen, never read out: the films show the letters change.
 - Styles are named by their name: "Headline Tight", never "the style".
 - The font in every film is Roboto Flex, named only where the interface shows it.
 
@@ -29,7 +29,7 @@ Load a variable font, drag its axes (weight, width, slant, optical size) and wat
 | Source | Gave | Where |
 | --- | --- | --- |
 | The kit's components | Every screen, label and state in the films | `kit/ui.py`, `kit/css/frisket.css` |
-| Chrome, measuring Roboto Flex | The phone overflow and its fix: "unforgettable" at 68 px, weight 860, slant −8, optical size 96 is 382.7 px wide at width 62 and 345.6 px at width 42, in a 346 px column | the films' `gen.py` |
+| Chrome, measuring Roboto Flex | The phone overflow and its fix: "unforgettable" at 68 px, weight 860, slant −8, optical size 96 is 382.7 px wide at width 62 and 345.6 px at width 42, in a 346 px column; the article and the poster fit at both | the films' `gen.py` |
 | The kit's authors | Users, problems, what results are used for | This file |
 
 ## Selling points

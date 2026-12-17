@@ -272,6 +272,10 @@ def score(path, total, speech, hits=()):
         f.writeframes((np.clip(st, -1, 1) * 32767).astype('<i2').tobytes())
 
 
+# where each part of the window comes in from when it builds or comes back
+ENTER_FROM = {'frame': 'scale: .97, transformOrigin: "50% 50%"', 'top': 'y: -40', 'side': 'x: -70', 'insp': 'x: 70', 'canvas': 'y: 40'}
+
+
 # ───────────────────────── the series ─────────────────────────
 class Series:
     """The series for one format: framing rules, worlds, the window's assembly, the closing, the writer."""
@@ -303,10 +307,9 @@ class Series:
 
     def assemble(self, tl, t, wid='w', parts=('frame', 'top', 'side', 'insp')):
         """The window builds around what is on screen: the frame, then each panel slides in from its own edge."""
-        frm = {'frame': '{autoAlpha: 0, scale: .97, transformOrigin: "50% 50%"}', 'top': '{autoAlpha: 0, y: -40}',
-               'side': '{autoAlpha: 0, x: -70}', 'insp': '{autoAlpha: 0, x: 70}', 'canvas': '{autoAlpha: 0}'}
         for k, p in enumerate(parts):
-            tl.enter(f'#{wid}-{p}', frm[p], '{autoAlpha: 1, x: 0, y: 0, scale: 1, duration: .7, ease: "expo.out"}', R3(t + k * .07))
+            tl.init(f'#{wid}-{p}', '{autoAlpha: 0}')
+            self.arrive(tl, f'#{wid}-{p}', ENTER_FROM[p], R3(t + k * .07), .7)
 
     def isolate(self, tl, t, parts, wid='w', d=.08):
         """Window parts leave so what a beat is about stays alone. Quickly: a half-clear panel over a change of world is mud."""
@@ -315,10 +318,14 @@ class Series:
 
     def rejoin(self, tl, t, parts, wid='w'):
         """What ``isolate`` sent away slides back in from its own edge, as in ``assemble``."""
-        frm = {'frame': '{autoAlpha: 0, scale: .98}', 'top': '{autoAlpha: 0, y: -40}', 'side': '{autoAlpha: 0, x: -70}',
-               'insp': '{autoAlpha: 0, x: 70}', 'canvas': '{autoAlpha: 0, y: 40}'}
         for k, p in enumerate(parts):
-            tl.fromto(f'#{wid}-{p}', frm[p], '{autoAlpha: 1, x: 0, y: 0, scale: 1, duration: .5, ease: "expo.out"}', R3(t + k * .05))
+            self.arrive(tl, f'#{wid}-{p}', ENTER_FROM[p], R3(t + k * .05), .5)
+
+    def arrive(self, tl, sel, frm, t, d):
+        """A solid thing comes in from ``frm`` (x, y, scale): opaque at once, then it settles. A slow fade
+        would show the world through it, half-clear: mud."""
+        tl.fromto(sel, '{autoAlpha: 0}', '{autoAlpha: 1, duration: .1, ease: "none"}', t)
+        tl.fromto(sel, f'{{{frm}}}', f'{{x: 0, y: 0, scale: 1, duration: {d}, ease: "expo.out"}}', t)
 
     def click(self, tl, cur, snd, t, x, y, d=.45, enter=False):
         """The pointer goes to window point (x, y) and clicks on arrival, at ``t``."""

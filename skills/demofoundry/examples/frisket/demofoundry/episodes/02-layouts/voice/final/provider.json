@@ -9,10 +9,10 @@
   ],
   "p2": [],
   "p3": [],
-  "p4": [],
-  "p5": [],
-  "p6": [],
-  "p7": [
+  "p4": [
+   "script \"proofs\" ↔ heard \"proof\" @ 2.04s"
+  ],
+  "p5": [
    "script \"Frisket.\" ↔ heard \"Frisk it,\" @ 0.00s"
   ]
  },

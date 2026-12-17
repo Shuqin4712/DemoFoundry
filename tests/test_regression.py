@@ -81,8 +81,8 @@ class Cues(unittest.TestCase):
 
     def test_layout(self):
         W = cues.Cues(os.path.join(EPISODES, '01-tune'), 'voice/final')
-        self.assertEqual([c['clip'] for c in W.clips()], [f'sec{i}' for i in range(7)])
-        self.assertGreater(W('sec0', 'weight'), W.start['sec0'])
+        self.assertEqual([c['clip'] for c in W.clips()], [f'sec{i}' for i in range(6)])
+        self.assertGreater(W('sec0', 'hundreds'), W.start['sec0'])
 
 
 class Cursor(unittest.TestCase):

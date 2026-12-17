@@ -1,8 +1,8 @@
 {
   "holds": [
     [
-      37.9,
-      41.1,
+      25.0,
+      28.3,
       "the product's name and line hold"
     ]
   ],
@@ -40,22 +40,22 @@
   "peripheral": [],
   "subjects": [
     [
-      10.4,
-      13.8,
+      7.6,
+      13.2,
       [
         "w-insp"
       ]
     ],
     [
-      27.4,
-      30.0,
+      19.6,
+      21.2,
       [
         "po"
       ]
     ],
     [
-      32.8,
-      35.9,
+      22.4,
+      23.5,
       [
         "po",
         "pw0",
@@ -67,20 +67,20 @@
   "min_area": 300,
   "covered": [
     [
-      36.2,
-      41.1,
+      23.6,
+      28.3,
       "the closing poster covers the window; the name and line land on it"
     ]
   ],
   "off_centre": [
     [
-      10.4,
-      13.8,
+      7.6,
+      13.2,
       "the inspector sits right of the letters it moves and runs off the bottom: the shot is its sliders"
     ],
     [
-      27.4,
-      30.0,
+      19.6,
+      21.2,
       "the poster sits left: the toast has the right side"
     ]
   ]

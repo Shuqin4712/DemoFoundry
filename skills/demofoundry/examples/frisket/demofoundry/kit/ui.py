@@ -391,10 +391,6 @@ def layout_chip(cid, k, status, over=None, on=False):
             f'<span class="fr-pill is-bad" id="{cid}-bad"{bad_vis}>{icon("warn")}{over or T.text("overflows")}</span></span></div>')
 
 
-def _head_html(lines, cls):
-    return ''.join(f'<div class="{cls}" >{w}</div>' for w in lines)
-
-
 @component
 def web_article(aid, s):
     """The Web article layout at 1280 px, scaled to the canvas: a magazine page whose headline is set in the style."""

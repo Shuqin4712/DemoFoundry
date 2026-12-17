@@ -10,79 +10,73 @@
    "id": "w1",
    "text": "poster",
    "start": 0.4,
-   "end": 0.64
+   "end": 0.84
   },
   {
    "id": "w2",
-   "text": "sets",
-   "start": 0.64,
-   "end": 1.06
+   "text": "turns",
+   "start": 0.84,
+   "end": 1.22
   },
   {
    "id": "w3",
-   "text": "your",
-   "start": 1.06,
-   "end": 1.26
+   "text": "it",
+   "start": 1.22,
+   "end": 1.38
   },
   {
    "id": "w4",
-   "text": "style",
-   "start": 1.26,
-   "end": 1.58
+   "text": "into",
+   "start": 1.38,
+   "end": 1.56
   },
   {
    "id": "w5",
-   "text": "as",
-   "start": 1.58,
-   "end": 1.76
+   "text": "a",
+   "start": 1.56,
+   "end": 1.7
   },
   {
    "id": "w6",
-   "text": "a",
-   "start": 1.76,
-   "end": 1.9
+   "text": "specimen",
+   "start": 1.7,
+   "end": 2.04
   },
   {
    "id": "w7",
-   "text": "specimen,",
-   "start": 1.9,
-   "end": 2.28
+   "text": "the",
+   "start": 2.62,
+   "end": 2.64
   },
   {
    "id": "w8",
-   "text": "ready",
-   "start": 2.84,
-   "end": 2.92
+   "text": "whole",
+   "start": 2.64,
+   "end": 2.88
   },
   {
    "id": "w9",
-   "text": "to",
-   "start": 2.92,
-   "end": 3.14
+   "text": "team",
+   "start": 2.88,
+   "end": 3.18
   },
   {
    "id": "w10",
-   "text": "print,",
-   "start": 3.14,
-   "end": 3.44
+   "text": "can",
+   "start": 3.18,
+   "end": 3.4
   },
   {
    "id": "w11",
-   "text": "in",
-   "start": 3.44,
-   "end": 3.92
+   "text": "pin",
+   "start": 3.4,
+   "end": 3.6
   },
   {
    "id": "w12",
-   "text": "one",
-   "start": 3.92,
-   "end": 4.14
-  },
-  {
-   "id": "w13",
-   "text": "click.",
-   "start": 4.14,
-   "end": 4.42
+   "text": "up.",
+   "start": 3.6,
+   "end": 3.88
   }
  ]
 }

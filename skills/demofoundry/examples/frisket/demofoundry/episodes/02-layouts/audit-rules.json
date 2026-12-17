@@ -1,8 +1,8 @@
 {
   "holds": [
     [
-      45.4,
-      48.7,
+      24.4,
+      27.7,
       "the product's name and line hold"
     ]
   ],
@@ -46,15 +46,15 @@
   "peripheral": [],
   "subjects": [
     [
-      22.0,
-      26.5,
+      4.0,
+      5.4,
       [
         "ph"
       ]
     ],
     [
-      42.3,
-      43.7,
+      20.6,
+      22.4,
       [
         "pr0",
         "pr1",
@@ -68,15 +68,15 @@
   ],
   "covered": [
     [
-      43.9,
-      48.7,
+      22.9,
+      27.7,
       "the closing poster covers the window; the name and line land on it"
     ]
   ],
   "off_centre": [
     [
-      22.0,
-      26.5,
+      4.0,
+      5.4,
       "the phone runs off the bottom of the frame: the shot is its headline and its verdict"
     ]
   ]

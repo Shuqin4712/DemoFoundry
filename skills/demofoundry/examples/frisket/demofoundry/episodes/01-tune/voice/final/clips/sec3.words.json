@@ -2,87 +2,75 @@
  "words": [
   {
    "id": "w0",
-   "text": "Keep",
+   "text": "When",
    "start": 0.0,
-   "end": 0.2
+   "end": 0.1
   },
   {
    "id": "w1",
-   "text": "it:",
-   "start": 0.2,
-   "end": 0.48
+   "text": "it",
+   "start": 0.1,
+   "end": 0.2
   },
   {
    "id": "w2",
-   "text": "Save",
-   "start": 0.68,
-   "end": 0.92
+   "text": "looks",
+   "start": 0.2,
+   "end": 0.36
   },
   {
    "id": "w3",
-   "text": "as",
-   "start": 0.92,
-   "end": 1.08
+   "text": "right,",
+   "start": 0.36,
+   "end": 0.72
   },
   {
    "id": "w4",
-   "text": "style,",
+   "text": "Save",
    "start": 1.08,
-   "end": 1.48
+   "end": 1.34
   },
   {
    "id": "w5",
-   "text": "name",
-   "start": 1.86,
-   "end": 2.0
+   "text": "as",
+   "start": 1.34,
+   "end": 1.48
   },
   {
    "id": "w6",
-   "text": "it",
-   "start": 2.0,
-   "end": 2.18
+   "text": "style",
+   "start": 1.48,
+   "end": 1.84
   },
   {
    "id": "w7",
-   "text": "Headline",
-   "start": 2.18,
-   "end": 2.58
+   "text": "and",
+   "start": 1.84,
+   "end": 2.08
   },
   {
    "id": "w8",
-   "text": "Tight,",
-   "start": 2.58,
-   "end": 2.9
+   "text": "give",
+   "start": 2.08,
+   "end": 2.22
   },
   {
    "id": "w9",
-   "text": "and",
-   "start": 3.3,
-   "end": 3.36
+   "text": "it",
+   "start": 2.22,
+   "end": 2.3
   },
   {
    "id": "w10",
-   "text": "it",
-   "start": 3.36,
-   "end": 3.5
+   "text": "a",
+   "start": 2.3,
+   "end": 2.4
   },
   {
    "id": "w11",
-   "text": "joins",
-   "start": 3.5,
-   "end": 3.76
-  },
-  {
-   "id": "w12",
-   "text": "My",
-   "start": 3.76,
-   "end": 4.06
-  },
-  {
-   "id": "w13",
-   "text": "styles.",
-   "start": 4.06,
-   "end": 4.44
+   "text": "name.",
+   "start": 2.4,
+   "end": 2.66
   }
  ]
 }

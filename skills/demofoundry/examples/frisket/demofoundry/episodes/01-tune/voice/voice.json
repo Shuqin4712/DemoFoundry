@@ -5,64 +5,58 @@
  "speed": 1.0,
  "dash_pause_ms": 200,
  "end_hold": 2.0,
- "aliases": {},
+ "aliases": {
+  "frisk it": "Frisket"
+ },
  "paragraphs": {
-  "p0": "A variable font holds every weight and width in one file, but you only ever see the few styles someone named.",
-  "p1": "In Frisket, drag Weight and the letters thicken as you move, from 400 to 860.",
-  "p2": "Width, Slant and Optical size answer the same way, number by number.",
-  "p3": "Keep it: Save as style, name it Headline Tight, and it joins My styles.",
-  "p4": "Export poster sets your style as a specimen, ready to print, in one click.",
-  "p5": "Pin it up, or send it round: everyone sets type with the same four numbers.",
-  "p6": "Frisket. Tune the type you have."
+  "p0": "A variable font holds hundreds of styles. Most people use three of them.",
+  "p1": "In Frisket, drag a slider and the letters change as you go.",
+  "p2": "Width. Slant. Optical size.",
+  "p3": "When it looks right, Save as style and give it a name.",
+  "p4": "Export poster turns it into a specimen the whole team can pin up.",
+  "p5": "Frisket. Tune the type you have."
  },
  "clips": [
   {
    "clip": "sec0",
    "para": "p0",
-   "text": "A variable font holds every weight and width in one file, but you only ever see the few styles someone named.",
-   "gap_before": 1.5,
+   "text": "A variable font holds hundreds of styles. Most people use three of them.",
+   "gap_before": 1.4,
    "gap_reason": "the headline tunes itself in"
   },
   {
    "clip": "sec1",
    "para": "p1",
-   "text": "In Frisket, drag Weight and the letters thicken as you move, from 400 to 860.",
+   "text": "In Frisket, drag a slider and the letters change as you go.",
    "gap_before": 0.6,
    "gap_reason": "the window has built around the sheet"
   },
   {
    "clip": "sec2",
    "para": "p2",
-   "text": "Width, Slant and Optical size answer the same way, number by number.",
-   "gap_before": 0.35,
-   "gap_reason": "weight lands on 860"
+   "text": "Width. Slant. Optical size.",
+   "gap_before": 0.4,
+   "gap_reason": "the weight drag lands"
   },
   {
    "clip": "sec3",
    "para": "p3",
-   "text": "Keep it: Save as style, name it Headline Tight, and it joins My styles.",
-   "gap_before": 0.5,
-   "gap_reason": "the last cut settles"
+   "text": "When it looks right, Save as style and give it a name.",
+   "gap_before": 0.8,
+   "gap_reason": "the last axis lands"
   },
   {
    "clip": "sec4",
    "para": "p4",
-   "text": "Export poster sets your style as a specimen, ready to print, in one click.",
-   "gap_before": 0.6,
+   "text": "Export poster turns it into a specimen the whole team can pin up.",
+   "gap_before": 1.2,
    "gap_reason": "the style lands in My styles"
   },
   {
    "clip": "sec5",
    "para": "p5",
-   "text": "Pin it up, or send it round: everyone sets type with the same four numbers.",
-   "gap_before": 0.6,
-   "gap_reason": "the poster is read"
-  },
-  {
-   "clip": "sec6",
-   "para": "p6",
    "text": "Frisket. Tune the type you have.",
-   "gap_before": 0.9,
+   "gap_before": 1.6,
    "gap_reason": "the wall settles"
   }
  ]

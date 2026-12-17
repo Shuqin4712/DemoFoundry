@@ -148,10 +148,10 @@ class Timeline(unittest.TestCase):
         self.addCleanup(shutil.rmtree, tmp, True)
         shutil.copytree(EXAMPLE / EPISODE / 'voice', tmp / 'voice')
         W = cues.Cues(str(tmp), 'voice/final')
-        t = W.event('sec0', 'weight', 'the specimen swings through its weights', lead=-0.05)
-        self.assertAlmostEqual(t, W('sec0', 'weight') - 0.05, places=3)
+        t = W.event('sec0', 'hundreds', 'the specimen steps through its styles', lead=-0.05)
+        self.assertAlmostEqual(t, W('sec0', 'hundreds') - 0.05, places=3)
         W.write_timeline(str(tmp))
-        self.assertEqual(json.loads((tmp / '_build/cues.json').read_text())[0]['word'], 'weight')
+        self.assertEqual(json.loads((tmp / '_build/cues.json').read_text())[0]['word'], 'hundreds')
 
 
 class Gate(unittest.TestCase):

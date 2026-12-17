@@ -8,23 +8,21 @@ Start from the selling point in `kit/PRODUCT.md` and its feature in `kit/map.jso
 - Audience, and what they already know: the same designers and developers, who have a style of their own now (Film 1); they know what overflow is, so it is shown, not explained.
 - Angle, the one real task that proves it: Headline Tight on a magazine's article, on the web, on a phone and on its poster.
 - Story: hook and fix, because the feature catches a failure; the hook is the failure itself, on the phone, in the first five seconds.
-- Demo case, and why it shows the feature clearly: "The unforgettable overture", one word a line, as the magazine's app sets its article headers. "unforgettable" is the one word too long for a 390 px phone: at 68 px, weight 860, slant −8, optical size 96 it is 382.7 px wide at width 62, in a 346 px column, so 37 px over; at width 42 it is 345.6 px and fits. Measured in Chrome with the kit's Roboto Flex, in the generated film itself. The web article and the poster fit at both widths, so only one page needs the fix and the fix breaks nothing.
+- Demo case, and why it shows the feature clearly: "The unforgettable overture", one word a line, as the magazine's app sets its article headers. "unforgettable" is the one word too long for a 390 px phone: at 68 px, weight 860, slant −8, optical size 96 it is 382.7 px wide at width 62, in a 346 px column, so 37 px over; at width 42 it is 345.6 px and fits. Measured in Chrome with the kit's Roboto Flex, in the generated film itself. The web article and the poster fit at both widths (at width 62 the poster's headline, 88 px, has 17 px to spare in its column), so only one page needs the fix and the fix breaks nothing.
 - Selling point in `kit/PRODUCT.md`: 4. Catch overflow before it ships; feature in `kit/map.json`: `test-layouts`
 
 ## Narration
 
-48.6 s, 103 words: 2.1 words a second over the film, 2.2–3.4 in speech (Kokoro `af_bella`, speed 1.0; six numbers are read out, so the counts run low).
+27.6 s, 53 words (Kokoro `af_bella`, speed 1.0). The narration says only what the picture cannot: the excess and the verdicts are on screen, so they are not read out, and nothing is summed up.
 
 | Para | Words | Narration | What happens on screen | Why (what the viewer now understands) | Camera (subject, reason) |
 | --- | ---: | --- | --- | --- | --- |
-| sec0 | 18 | Headline Tight looks right on the specimen. On a phone, one long word can run off the screen. | "One style. Every page." arrives in Headline Tight at width 151, running off the frame, and pulls in to fit on "Tight". Under it the specimen. On "On" a hard cut to the phone, where "unforgettable" runs past its column; on "run" the line is marked, on "screen" the phone's verdict lights. | Problem, in five seconds: a style can fit one place and break another. | The specimen; then the phone. |
-| sec1 | 15 | Layouts sets your style in real pages, so the problem shows here, not after launch. | The camera pulls back: the Layouts tab lights on "Layouts", the three pages light in turn on "real", the phone's overflow lights on "shows". | Why this feature: every page, at its real width, says whether it fits. | The tabs and the three pages. |
-| sec2 | 11 | The web article at 1280 pixels fits. So does the A2 poster. | Web article is clicked on "web"; its page opens; its Fits lights on "fits". Poster is clicked on "A2"; its Fits lights on "poster". | The steps: open each page; two already fit. | Each page beside its verdict. |
-| sec3 | 14 | The phone is 390 pixels wide, and unforgettable runs 37 pixels past its column. | Phone is clicked; the long word is marked on "unforgettable"; on "37" the overflow is drawn: a red edge at the column, hatching over the excess, "+37 px"; on "column" the edge stretches. | The one that does not, by exactly how much. | The phone and its verdict. |
-| sec4 | 18 | Pull Width from 62 down to 42. The word comes back inside, and the weight stays at 860. | The hand pulls Width from 62 to 42; the word narrows while the hatching shrinks and the excess counts down to +0 px. On "inside" the mark goes, the line turns green, the chip says Fits. On "weight" the 860 lights. | The fix, and that it changes only width. | The word and the slider that fixes it, in one shot. |
-| sec5 | 8 | All three layouts now fit, with one style. | Three hard cuts on "three", "layouts" and "fit": web, poster, phone; on "one" every chip's Fits lights. | What you get: one style, every page. | One shot a page. |
-| sec6 | 14 | Update style keeps the change, and Export proofs sends all three pages for review. | Update style is clicked; the CSS reads width 42; Headline Tight's row changes to 860 · 42 · −8 · 96 on "keeps". Export proofs is clicked; three proof sheets fan out on "three"; the toast on "review": 3 proofs · Exported for review. | Then: the style is fixed once, everywhere, and the pages go to review. | The button, the row, the proofs. |
-| sec7 | 6 | Frisket. Tune the type you have. | The end card from the series. | The product's name, tied to the promise. | None: the end card. |
+| sec0 | 12 | Headline Tight looks right on the specimen. On a phone, it breaks. | "One style. Every page." arrives in Headline Tight at width 151, running off the frame, and pulls in to fit on "Tight". Under it the specimen. On "On" a hard cut to the phone: "unforgettable" runs past its column, and Frisket's red edge, hatching and "+37 px" are already there; on "breaks" the line is marked. | Problem, in four seconds. | The specimen; then the phone. |
+| sec1 | 10 | Layouts sets your style in real pages before anything ships. | The camera pulls back to Layouts: the tab lights on "Layouts", the three pages light in turn on "real". | Why this feature: every page, at its real width, gives its verdict. | One held shot: the tabs, the three verdicts, the open page. |
+| sec2 | 10 | The article fits. So does the poster. The phone doesn't. | Each page is clicked on its word, in the same held shot: the article and the poster open with Fits; the phone opens with its overflow. | Which pages break, at a glance. | Held. |
+| sec3 | 8 | Narrow the width until the long word fits. | The hand pulls Width down; the word narrows while the hatching shrinks and the excess counts down, on the mark and on the chip. On "fits" the mark goes, the line turns green, the chip says Fits. | The fix. | The word, its slider and Update style, together. |
+| sec4 | 11 | Update style keeps it. Export proofs sends every page for review. | Update style is clicked: the edited mark clears. Export proofs is clicked; one proof a page fans out; the toast: 3 proofs · Exported for review. | Then: the style is fixed once, and the pages go to review. | The button, then the proofs. |
+| sec5 | 6 | Frisket. Tune the type you have. | The end card from the series. | The product's name, tied to the promise. | None: the end card. |
 
 ## Explanatory motion
 
@@ -32,43 +30,31 @@ Start from the selling point in `kit/PRODUCT.md` and its feature in `kit/map.jso
 | --- | --- | --- | --- |
 | A headline that overflows the frame and is pulled in | Nothing | The film's own headline arrives at width 151, off the frame, and narrows to fit | The film's subject, said by its own type |
 | Lines marked | The overflow is drawn at the column | The long line washes red while it is the subject, green once it fits | Points at the word the narration names |
-| The edge stretches on "column" | The column edge | A brief stretch of the red edge | Names the column the number is measured against |
-| Hard cuts through the pages | Clicking each chip | One shot a page, cut on its word | Three pages in under two seconds |
+| The edge stretches on "breaks" | The column edge | A brief stretch of the red edge | Points at where it breaks |
+| A countdown on two places | The overflow mark and the chip | Both count the excess down while the slider moves | The fix is seen working, not announced |
 | Proofs fanning out | The files are written | Three sheets, one per page, each saying Fits | "All three pages" made visible |
 
 ## Cues
 
 - `sec0` `Tight` → the headline pulls in to fit the frame
-- `sec0` `On` → hard cut to the phone, where the long word runs off
-- `sec0` `run` → the long word runs past the column
-- `sec0` `screen.` → the phone's verdict lights: the overflow
+- `sec0` `On` → hard cut to the phone: the long word runs past its column
+- `sec0` `breaks.` → the long word is marked
 - `sec1` `Layouts` → the Layouts tab lights
 - `sec1` `real` → the three pages light in turn
-- `sec1` `shows` → the phone's overflow is the one that shows
-- `sec2` `web` → Web article opens
-- `sec2` `fits.` → the web article fits
-- `sec2` `A2` → Poster opens
-- `sec2` `poster.` → the poster fits
-- `sec3` `phone` → Phone opens
-- `sec3` `unforgettable` → the long word is marked
-- `sec3` `37` → the overflow is drawn: +37 px
-- `sec3` `column.` → the column edge is drawn down the headline
-- `sec4` `Width` → the hand takes the Width knob
-- `sec4` `42.` → Width lands on 42
-- `sec4` `inside,` → the phone fits: the mark goes, the chip says Fits
-- `sec4` `weight` → Weight still reads 860
-- `sec5` `three` → hard cut: the web page, and Fits
-- `sec5` `layouts` → hard cut: the poster page, and Fits
-- `sec5` `fit,` → hard cut: the phone page, and Fits
-- `sec5` `one` → every page says Fits, with one style
-- `sec6` `Update` → Update style is clicked
-- `sec6` `keeps` → Headline Tight's numbers change to 42
-- `sec6` `Export` → Export proofs is clicked
-- `sec6` `three` → the three proofs fan out
-- `sec6` `review.` → the toast: three proofs exported
+- `sec2` `article` → Web article opens; it fits
+- `sec2` `poster.` → Poster opens; it fits
+- `sec2` `phone` → Phone opens: the overflow
+- `sec3` `Narrow` → the hand takes the Width knob
+- `sec3` `fits.` → the word fits: the mark goes, the verdict turns to Fits
+- `sec4` `Update` → Update style is clicked; the edited mark clears
+- `sec4` `Export` → Export proofs is clicked
+- `sec4` `every` → one proof a page fans out
+- `sec4` `review.` → the toast: three proofs exported
 
 ## Revisions
 
 | Where | Before | After | Why (who, date) |
 | --- | --- | --- | --- |
 | Product | Kerfline | Frisket | Quoin is taken by a type-tester plugin; Frisket is clear (user, 2026-12-17) |
+| Narration, camera | 103 words: "37 pixels past its column", "from 62 down to 42", "the weight stays at 860", "All three layouts now fit, with one style"; a glide to each page | 53 words, no values, nothing summed up; one held shot for the three pages; the excess counts down on the mark and the chip | Padded, repeated, machine-sounding narration (user, 2026-12-17) |
+| Poster layout | Headline at 112 px: about 630 px in a 512 px column, an overflow the film called a fit | 88 px: 17 px to spare at width 62, measured | The film contradicted its own picture (user, 2026-12-17) |

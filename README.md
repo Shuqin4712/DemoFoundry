@@ -7,10 +7,10 @@ DemoFoundry makes product explainer films: 30 to 60 seconds that make a product,
 [中文](README_CN.md) · Agent skills for Claude Code and Codex · Built on [HyperFrames](https://github.com/heygen-com/hyperframes) · Apache-2.0
 
 <p align="center">
-  <img src=".github/assets/frisket-tune.gif" alt="Frisket, episode 1: the Weight slider is dragged and the specimen thickens with it, then one hard cut per axis: width, slant, optical size" width="720">
+  <img src=".github/assets/frisket-tune.gif" alt="Frisket, episode 1: the Weight slider is dragged and the specimen thickens with it, then width, slant and optical size, in one held shot" width="720">
 </p>
 
-<p align="center"><sub>From Frisket episode 1 (41 s). Every frame is generated from code: no screen recording, no video editor.</sub></p>
+<p align="center"><sub>From Frisket episode 1 (28 s). Every frame is generated from code: no screen recording, no video editor.</sub></p>
 
 ## A video is done when it renders. Your product isn't.
 
@@ -128,8 +128,8 @@ Before anything is rendered, `hyperframes check` and `df audit` look for still f
 
 | Episode | What it is | Length |
 | --- | --- | --- |
-| [01 · Tune](skills/demofoundry/examples/frisket/demofoundry/episodes/01-tune/) | Product intro: drag the axes, keep the style, print the poster | 41 s |
-| [02 · Layouts](skills/demofoundry/examples/frisket/demofoundry/episodes/02-layouts/) | Tutorial: test the style in real pages and fix the overflow, reusing the first film's states | 49 s |
+| [01 · Tune](skills/demofoundry/examples/frisket/demofoundry/episodes/01-tune/) | Product intro: drag the axes, keep the style, print the poster | 28 s |
+| [02 · Layouts](skills/demofoundry/examples/frisket/demofoundry/episodes/02-layouts/) | Tutorial: test the style in real pages and fix the overflow, reusing the first film's states | 28 s |
 
 Generate and render them yourself with `df gen` and `df render`; `df regen` also draws both with `kit/variants/night.json`. The [v0.1.0 release](https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0) has the earlier example. The agent reads this example before building your kit. It copies the patterns, not the look: every product gets its own.
 

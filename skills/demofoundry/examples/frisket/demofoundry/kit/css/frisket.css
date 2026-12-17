@@ -150,7 +150,7 @@
 
 .fr-plain-poster { width: calc(var(--fr-poster-w) * .62); height: calc(var(--fr-poster-h) * .62); }
 .fr-pp-in { width: var(--fr-poster-w); height: var(--fr-poster-h); transform: scale(.62); transform-origin: 0 0; padding: 50px 44px; background: var(--fr-gig-ground); box-shadow: var(--fr-rest); }
-.fr-pp-head { font-size: 112px; line-height: .92; color: var(--fr-gig-head); }
+.fr-pp-head { font-size: 88px; line-height: .92; color: var(--fr-gig-head); }
 .fr-pp-meta { position: absolute; left: 44px; bottom: 44px; color: var(--fr-gig-ink); font: 700 24px/1.2 var(--fr-font-ui); font-variation-settings: "wdth" 100, "opsz" 14; }
 
 /* a proof Export proofs writes */

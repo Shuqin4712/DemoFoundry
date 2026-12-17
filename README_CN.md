@@ -7,10 +7,10 @@ DemoFoundry 做产品讲解片：30 到 60 秒，让人看懂一个产品或它�
 [English](README.md) · 一组 agent skill，支持 Claude Code 和 Codex · 基于 [HyperFrames](https://github.com/heygen-com/hyperframes) · Apache-2.0
 
 <p align="center">
-  <img src=".github/assets/frisket-tune.gif" alt="Frisket 第一集：拖动 Weight 滑条，样张随之变粗，然后每个字轴一刀硬切：宽度、斜度、光学尺寸" width="720">
+  <img src=".github/assets/frisket-tune.gif" alt="Frisket 第一集：拖动 Weight 滑条，样张随之变粗，接着在同一个镜头里调宽度、斜度和光学尺寸" width="720">
 </p>
 
-<p align="center"><sub>取自 Frisket 示例第一集（共 41 秒）。每一帧都由代码生成：没有录屏，也没用剪辑软件。</sub></p>
+<p align="center"><sub>取自 Frisket 示例第一集（共 28 秒）。每一帧都由代码生成：没有录屏，也没用剪辑软件。</sub></p>
 
 ## 视频渲染完就定型了，产品不会
 
@@ -128,8 +128,8 @@ agent 会建一个 `demofoundry/` 目录、检查工具（`df doctor`），然�
 
 | 集 | 是什么 | 时长 |
 | --- | --- | --- |
-| [01 · 调字](skills/demofoundry/examples/frisket/demofoundry/episodes/01-tune/) | 产品介绍：拖字轴、存成自己的样式、一键导出海报 | 41 秒 |
-| [02 · 版式测试](skills/demofoundry/examples/frisket/demofoundry/episodes/02-layouts/) | 教程：在真实页面里测试样式、修好溢出，复用第一集的状态 | 49 秒 |
+| [01 · 调字](skills/demofoundry/examples/frisket/demofoundry/episodes/01-tune/) | 产品介绍：拖字轴、存成自己的样式、一键导出海报 | 28 秒 |
+| [02 · 版式测试](skills/demofoundry/examples/frisket/demofoundry/episodes/02-layouts/) | 教程：在真实页面里测试样式、修好溢出，复用第一集的状态 | 28 秒 |
 
 用 `df gen` 和 `df render` 可以自己生成这两集；`df regen` 还会用 `kit/variants/night.json` 把两集都重画一遍。[v0.1.0 release](https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0) 里是之前的示例。agent 在建你的产品包之前会先读它。学的是做法，不是外观：每个产品都有自己的样子。
 

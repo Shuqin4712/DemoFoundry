@@ -18,7 +18,7 @@ The recording gives the order of actions and the UI states. It does not give the
 
 A recording shows the order things happened in. A tutorial goes in the order a viewer needs to understand them:
 
-1. **Problem.** What goes wrong or is slow without the feature, on screen.
+1. **Problem.** What goes wrong or is slow without the feature, on screen, in a few seconds. A viewer recognises a problem much faster than they learn a fix; once it is recognised, move on.
 2. **Why this feature.** One line on why this is the way to solve it.
 3. **The fewest steps.** Only the steps on the selling point's path, each with its purpose.
 4. **What you get.** The output, held long enough to read.
@@ -34,7 +34,7 @@ Each row of the narration table says **why** it is there: what the viewer unders
 | Shows every option in a panel because the recording scrolled past them | Shows the one option the path uses; the rest stay off screen or out of focus |
 | Ends when the recording ends, on a toast | Ends where the result is used: the reviewer picks up the card, the image lands in the layout |
 
-**Density** means every line of narration is about what is on screen while it is said, and nothing on screen waits for words. It does not mean more features per film: one film, one message.
+**Density** is what the viewer learns per second, not words per second. Every line of narration is about what is on screen while it is said, and nothing on screen waits for words. One film still carries one message, but a message can pay off more than once: the same feature used on two or three different inputs, each with its own visible result, teaches more in 40 seconds than one input walked through slowly. If the film spends longer on the problem than on the results, it is upside down.
 
 ## Message
 
@@ -62,6 +62,7 @@ In auto mode, take them from the evidence. If something cannot be read, record a
 | Generates something new | **Result first.** The output plays, the camera pulls back to the finished workflow, then rewinds and builds it step by step. |
 | Keeps something consistent | **Hook and recall.** The hook shows the problem with real output. After the feature, repeat the hook's input and set the old result beside the new one. |
 | Overview of an area | **One through-story.** One story drives every tool, and each tool gets a purpose before its button. |
+| Introduces the product | **Payoffs in a row.** The two or three selling points that make it worth trying, each a few seconds from action to visible result, carried by one through-story. The tutorials go deep later. |
 
 **The close answers "and then what".** Either the output flies to where it will be used, or the original and result sit side by side.
 

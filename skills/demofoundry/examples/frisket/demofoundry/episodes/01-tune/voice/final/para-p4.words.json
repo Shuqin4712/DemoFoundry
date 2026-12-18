@@ -1,0 +1,82 @@
+{
+ "words": [
+  {
+   "id": "w0",
+   "text": "Export",
+   "start": 0.0,
+   "end": 0.4
+  },
+  {
+   "id": "w1",
+   "text": "poster",
+   "start": 0.4,
+   "end": 0.84
+  },
+  {
+   "id": "w2",
+   "text": "turns",
+   "start": 0.84,
+   "end": 1.22
+  },
+  {
+   "id": "w3",
+   "text": "it",
+   "start": 1.22,
+   "end": 1.38
+  },
+  {
+   "id": "w4",
+   "text": "into",
+   "start": 1.38,
+   "end": 1.56
+  },
+  {
+   "id": "w5",
+   "text": "a",
+   "start": 1.56,
+   "end": 1.7
+  },
+  {
+   "id": "w6",
+   "text": "specimen",
+   "start": 1.7,
+   "end": 2.04
+  },
+  {
+   "id": "w7",
+   "text": "the",
+   "start": 2.62,
+   "end": 2.64
+  },
+  {
+   "id": "w8",
+   "text": "whole",
+   "start": 2.64,
+   "end": 2.88
+  },
+  {
+   "id": "w9",
+   "text": "team",
+   "start": 2.88,
+   "end": 3.18
+  },
+  {
+   "id": "w10",
+   "text": "can",
+   "start": 3.18,
+   "end": 3.4
+  },
+  {
+   "id": "w11",
+   "text": "pin",
+   "start": 3.4,
+   "end": 3.6
+  },
+  {
+   "id": "w12",
+   "text": "up.",
+   "start": 3.6,
+   "end": 3.88
+  }
+ ]
+}

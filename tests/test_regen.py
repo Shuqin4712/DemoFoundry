@@ -14,7 +14,7 @@ sys.path.insert(0, ENGINE)
 
 from demofoundry import glide, hf, lens, light, regen, studio, tokens  # noqa: E402
 
-ORCHARD = os.path.join(ROOT, 'skills', 'demofoundry', 'examples', 'orchard')
+EXAMPLE = os.path.join(ROOT, 'skills', 'demofoundry', 'examples', 'frisket')
 
 
 class Tokens(unittest.TestCase):
@@ -97,14 +97,20 @@ class Enter(unittest.TestCase):
         self.assertEqual(tl.INIT, ['gsap.set("#a", {autoAlpha: 0});'])
 
 
+def drawn(folder, names):
+    """What a run leaves in an episode: renders, scratch, the redesigns drawn beside it (kit/variants stays)."""
+    skip = {'renders', 'runtime-state', '.hyperframes'}
+    return [n for n in names if n in skip or (n == 'variants' and os.path.basename(folder) != 'kit')]
+
+
 class Redesign(unittest.TestCase):
     """The promise of the project, on the worked example: change the product, run one command."""
 
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp(prefix='df-regen-')
-        cls.root = os.path.join(cls.tmp, 'orchard', 'demofoundry')
-        shutil.copytree(os.path.join(ORCHARD, 'demofoundry'), cls.root, ignore=shutil.ignore_patterns('renders', 'runtime-state', '.hyperframes', 'variants_out'))
+        cls.root = os.path.join(cls.tmp, 'frisket', 'demofoundry')
+        shutil.copytree(os.path.join(EXAMPLE, 'demofoundry'), cls.root, ignore=drawn)
 
     @classmethod
     def tearDownClass(cls):
@@ -121,27 +127,29 @@ class Redesign(unittest.TestCase):
         self.regen()
         code, films = self.regen()
         self.assertEqual(code, 0, films)
-        self.assertEqual(sorted(films), [('01', ''), ('01', 'evergreen'), ('02', ''), ('02', 'evergreen')])
+        self.assertEqual(sorted(films), [('01', ''), ('01', 'night'), ('02', ''), ('02', 'night')])
         for (_, variant), film in films.items():
             if not variant:                                             # nothing changed: the published film is as it was
                 self.assertEqual(film['verdict'], 'same')
                 continue
-            self.assertEqual(film['verdict'], 're-voice')               # the redesign renames a column the narration says
-            self.assertTrue(any('"In review"' in n and '"Review"' in n for n in film['notes']), film)
             with open(os.path.join(film['out'], 'assets/kit/css/tokens.css'), encoding='utf-8') as f:
-                self.assertIn('--or-col-w: 322px', f.read())
-        code, one = self.regen('--variant', 'evergreen')                # one redesign: still beside the published films
+                self.assertIn('--fr-insp-w: 376px', f.read())
+            self.assertTrue(os.path.isfile(os.path.join(film['out'], 'assets/score/score.wav')), film)    # the variant has its music
+        self.assertEqual(films['02', 'night']['verdict'], 're-voice')   # the redesign renames a tab the narration says
+        self.assertTrue(any('"Layouts"' in n and '"Previews"' in n for n in films['02', 'night']['notes']), films['02', 'night'])
+        self.assertNotEqual(films['01', 'night']['verdict'], 're-voice')
+        code, one = self.regen('--variant', 'night')                    # one redesign: still beside the published films
         self.assertEqual(sorted(one), sorted(films))
         self.assertEqual({e['verdict'] for k, e in one.items() if not k[1]}, {'same'})
 
     def test_a_variant_plays_the_films_music(self):
-        ep = os.path.join(self.root, 'episodes', '01-command-palette')
+        ep = os.path.join(self.root, 'episodes', '01-tune')
         for rel, data in (('assets/bgm/track.wav', b'RIFF'), ('_build/bgm-carve.json', b'{}')):
             os.makedirs(os.path.dirname(os.path.join(ep, rel)), exist_ok=True)
             with open(os.path.join(ep, rel), 'wb') as f:
                 f.write(data)
         try:
-            os.environ['DEMOFOUNDRY_VARIANT'] = 'evergreen'
+            os.environ['DEMOFOUNDRY_VARIANT'] = 'night'
             out = studio.Studio(ep).out
         finally:
             del os.environ['DEMOFOUNDRY_VARIANT']
@@ -167,14 +175,14 @@ class Redesign(unittest.TestCase):
         self.assertFalse(regen.says('in reviewing', 'In review'))
 
 
-class OrchardHasNoSecondCopies(unittest.TestCase):
+class ExampleHasNoSecondCopies(unittest.TestCase):
     """What a redesign changes is written once."""
 
     def test_no_literal_colour_or_label_in_episodes(self):
-        for ep in ('01-command-palette', '02-automations'):
-            with open(os.path.join(ORCHARD, 'demofoundry', 'episodes', ep, 'gen.py'), encoding='utf-8') as f:
+        for ep in ('01-tune', '02-layouts'):
+            with open(os.path.join(EXAMPLE, 'demofoundry', 'episodes', ep, 'gen.py'), encoding='utf-8') as f:
                 code = '\n'.join(line.split('# ')[0] for line in f.read().split('"""', 2)[2].splitlines())
-            self.assertNotRegex(code, r"'In review'|>In review<")
+            self.assertNotRegex(code, r"'(Export poster|Export proofs|Save as style|Update style)'|>(Layouts|Fits)<")      # cue words are narration, not labels
             self.assertNotRegex(code.replace('#fff', ''), r'#[0-9a-fA-F]{6}\b')
 
 

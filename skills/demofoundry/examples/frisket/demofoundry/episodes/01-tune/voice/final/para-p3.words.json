@@ -1,0 +1,76 @@
+{
+ "words": [
+  {
+   "id": "w0",
+   "text": "When",
+   "start": 0.0,
+   "end": 0.1
+  },
+  {
+   "id": "w1",
+   "text": "it",
+   "start": 0.1,
+   "end": 0.2
+  },
+  {
+   "id": "w2",
+   "text": "looks",
+   "start": 0.2,
+   "end": 0.36
+  },
+  {
+   "id": "w3",
+   "text": "right,",
+   "start": 0.36,
+   "end": 0.72
+  },
+  {
+   "id": "w4",
+   "text": "Save",
+   "start": 1.08,
+   "end": 1.34
+  },
+  {
+   "id": "w5",
+   "text": "as",
+   "start": 1.34,
+   "end": 1.48
+  },
+  {
+   "id": "w6",
+   "text": "style",
+   "start": 1.48,
+   "end": 1.84
+  },
+  {
+   "id": "w7",
+   "text": "and",
+   "start": 1.84,
+   "end": 2.08
+  },
+  {
+   "id": "w8",
+   "text": "give",
+   "start": 2.08,
+   "end": 2.22
+  },
+  {
+   "id": "w9",
+   "text": "it",
+   "start": 2.22,
+   "end": 2.3
+  },
+  {
+   "id": "w10",
+   "text": "a",
+   "start": 2.3,
+   "end": 2.4
+  },
+  {
+   "id": "w11",
+   "text": "name.",
+   "start": 2.4,
+   "end": 2.66
+  }
+ ]
+}

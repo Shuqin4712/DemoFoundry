@@ -1,0 +1,246 @@
+{
+  "_": "Frisket's map: every state its films show, and the path of each feature through them. Frisket is made up, so its evidence is its own components; in a real product each line names a screenshot, a recording and second, a Figma node or a source file.",
+  "screens": {
+    "specimen": {
+      "name": "Specimen",
+      "reach": "Specimen in the top bar, the view Frisket opens on",
+      "evidence": "made up: ui.window(view='specimen')"
+    },
+    "layouts": {
+      "name": "Layouts",
+      "reach": "Layouts in the top bar",
+      "evidence": "made up: ui.window(view='layouts')"
+    },
+    "poster": {
+      "name": "The exported specimen poster",
+      "reach": "Export poster in the top bar writes it",
+      "evidence": "made up: ui.poster()"
+    },
+    "proofs": {
+      "name": "The exported proofs",
+      "reach": "Export proofs in the top bar, in Layouts, writes them",
+      "evidence": "made up: ui.proof()"
+    }
+  },
+  "states": {
+    "specimen.default": {
+      "screen": "specimen",
+      "ui": "window",
+      "parts": [
+        "sidebar",
+        "top",
+        "inspector",
+        "specimen"
+      ],
+      "evidence": "made up: ui.window() at Roboto Flex's defaults, 400 · 100 · 0 · 14",
+      "made_in": "01-tune"
+    },
+    "axis.dragging": {
+      "screen": "specimen",
+      "ui": "axis_row",
+      "evidence": "made up: ui.axis_row() with a ticker of values under the knob",
+      "made_in": "01-tune"
+    },
+    "specimen.tuned": {
+      "screen": "specimen",
+      "ui": "specimen",
+      "evidence": "made up: ui.specimen() at 860 · 62 · −8 · 96",
+      "made_in": "01-tune"
+    },
+    "style.new": {
+      "screen": "specimen",
+      "ui": "new_style",
+      "evidence": "made up: ui.new_style(), the name typed",
+      "made_in": "01-tune"
+    },
+    "styles.saved": {
+      "screen": "specimen",
+      "ui": "style_row",
+      "evidence": "made up: ui.style_row() for Headline Tight, last in My styles",
+      "made_in": "01-tune"
+    },
+    "poster.exported": {
+      "screen": "poster",
+      "ui": "poster",
+      "evidence": "made up: ui.poster()",
+      "made_in": "01-tune"
+    },
+    "toast.exported": {
+      "screen": "specimen",
+      "ui": "toast",
+      "evidence": "made up: ui.toast(), the file name",
+      "made_in": "01-tune"
+    },
+    "chip.verdicts": {
+      "screen": "layouts",
+      "ui": "layout_chip",
+      "parts": [
+        "layouts"
+      ],
+      "evidence": "made up: ui.layouts(), a chip per page with Fits or the overflow",
+      "made_in": "02-layouts"
+    },
+    "layouts.web": {
+      "screen": "layouts",
+      "ui": "web_article",
+      "evidence": "made up: ui.web_article() at 1280 px",
+      "made_in": "02-layouts"
+    },
+    "layouts.poster": {
+      "screen": "layouts",
+      "ui": "poster_layout",
+      "evidence": "made up: ui.poster_layout() at A2",
+      "made_in": "02-layouts"
+    },
+    "layouts.phone-over": {
+      "screen": "layouts",
+      "ui": "phone_article",
+      "parts": [
+        "overflow_mark"
+      ],
+      "evidence": "made up: ui.phone_article() at 390 px; the overflow measured in Chrome (382.7 px in a 346 px column)",
+      "made_in": "02-layouts"
+    },
+    "layouts.phone-fits": {
+      "screen": "layouts",
+      "ui": "phone_article",
+      "evidence": "made up: ui.phone_article() at width 42 (345.6 px in 346)",
+      "made_in": "02-layouts"
+    },
+    "style.updated": {
+      "screen": "layouts",
+      "ui": "style_row",
+      "evidence": "made up: ui.style_row() for Headline Tight at 860 · 42 · −8 · 96",
+      "made_in": "02-layouts"
+    },
+    "toast.proofs": {
+      "screen": "layouts",
+      "ui": "toast",
+      "evidence": "made up: ui.toast(), three proofs",
+      "made_in": "02-layouts"
+    },
+    "proofs.exported": {
+      "screen": "proofs",
+      "ui": "proof",
+      "parts": [
+        "icon"
+      ],
+      "evidence": "made up: ui.proof(), one sheet a page",
+      "made_in": "02-layouts"
+    }
+  },
+  "features": {
+    "tune-axes": {
+      "name": "Find your style by moving, not by typing numbers",
+      "path": [
+        [
+          "specimen.default",
+          "drag Weight"
+        ],
+        [
+          "axis.dragging",
+          "drag Width, Slant and Optical size"
+        ],
+        [
+          "specimen.tuned",
+          null
+        ]
+      ],
+      "output": "The specimen at 860 · 62 · −8 · 96; the inspector shows the CSS: \"wght\" 860, \"wdth\" 62, \"slnt\" −8, \"opsz\" 96",
+      "episodes": [
+        "01-tune",
+        "02-layouts"
+      ]
+    },
+    "save-style": {
+      "name": "Keep it as your own style",
+      "path": [
+        [
+          "specimen.tuned",
+          "Save as style"
+        ],
+        [
+          "style.new",
+          "type Headline Tight, then Save"
+        ],
+        [
+          "styles.saved",
+          null
+        ]
+      ],
+      "output": "Headline Tight is the last row of My styles, with its four numbers",
+      "episodes": [
+        "01-tune"
+      ]
+    },
+    "export-poster": {
+      "name": "A specimen poster in one click",
+      "path": [
+        [
+          "styles.saved",
+          "Export poster"
+        ],
+        [
+          "poster.exported",
+          null
+        ],
+        [
+          "toast.exported",
+          null
+        ]
+      ],
+      "output": "headline-tight-specimen.pdf: the style's name, its four axes printed as sliders, its alphabet; a toast reads \"headline-tight-specimen.pdf · Exported\"",
+      "episodes": [
+        "01-tune"
+      ]
+    },
+    "test-layouts": {
+      "name": "Catch overflow before it ships",
+      "path": [
+        [
+          "styles.saved",
+          "Layouts"
+        ],
+        [
+          "chip.verdicts",
+          "Web article"
+        ],
+        [
+          "layouts.web",
+          "Poster"
+        ],
+        [
+          "layouts.poster",
+          "Phone"
+        ],
+        [
+          "layouts.phone-over",
+          "drag Width from 62 to 42"
+        ],
+        [
+          "layouts.phone-fits",
+          "Update style"
+        ],
+        [
+          "style.updated",
+          "Export proofs"
+        ],
+        [
+          "proofs.exported",
+          null
+        ],
+        [
+          "toast.proofs",
+          null
+        ]
+      ],
+      "output": "Every page says Fits; Headline Tight is 860 · 42 · −8 · 96; a toast reads \"3 proofs exported\"",
+      "episodes": [
+        "02-layouts"
+      ]
+    }
+  },
+  "unknown": [
+    "The Specimen view's size (132 px) is shown but nothing shows how it changes: not a feature until a source shows it"
+  ]
+}

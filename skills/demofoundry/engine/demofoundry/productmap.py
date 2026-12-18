@@ -2,16 +2,16 @@
 
 ``kit/map.json``::
 
-    {"screens":  {"board": {"name": "Sprint 14", "reach": "Projects in the sidebar", "evidence": "rec-01.mp4 0:04"}},
-     "states":   {"palette.open": {"screen": "board", "ui": "palette", "evidence": "shot-04.png", "made_in": "01-command-palette"}},
-     "features": {"move-card": {"name": "Move any card without the mouse",
-                                "path": [["card.selected", "press ⌘K"], ["palette.open", "type move to review"], …],
-                                "output": "…", "episodes": ["01-command-palette"]}},
-     "unknown":  ["Cycles and Views are in the sidebar; nothing shows what they do"]}
+    {"screens":  {"layouts": {"name": "Layouts", "reach": "Layouts in the top bar", "evidence": "rec-02.mp4 0:03"}},
+     "states":   {"layouts.phone-over": {"screen": "layouts", "ui": "phone_article", "evidence": "shot-04.png", "made_in": "02-layouts"}},
+     "features": {"test-layouts": {"name": "Catch overflow before it ships",
+                                   "path": [["chip.verdicts", "Phone"], ["layouts.phone-over", "drag Width to 42"], …],
+                                   "output": "…", "episodes": ["02-layouts"]}},
+     "unknown":  ["The specimen's size is shown; nothing shows how it changes"]}
 
 A **state** is one thing the viewer sees: a component (``ui``: a function in ``ui.py`` marked
 ``@component``) in one condition, on one screen, backed by evidence. ``parts``: components an episode
-passes into it (an avatar inside a chip). A **feature** is a path through
+passes into it (an overflow mark on a phone). A **feature** is a path through
 states, each with the action that leads on (``null`` when the next follows by itself). An episode
 walks the path of the features that list it. ``made_in`` names the episode that first built a
 state, so every episode can say what it reused and what it made.
@@ -19,7 +19,7 @@ state, so every episode can say what it reused and what it made.
 Facts the interface shows live here once: screens, states, paths, outputs, evidence, what is not
 understood yet. ``PRODUCT.md`` keeps what the map cannot say: who uses the product, each selling
 point's problem, why this feature and what the user does next, and its words. A selling point
-names its feature (``Feature: `move-card```).
+names its feature (``Feature: `test-layouts```).
 
   demofoundry kit map                    the overview to read first: features, their states and whether each is built
   demofoundry kit map --episode <ep>     what one episode reused and what it made

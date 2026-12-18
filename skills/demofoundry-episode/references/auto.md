@@ -22,8 +22,8 @@ List the kit's elements in `categories`. Put the main content in a category name
 
 | Finding | Fix first | Only then |
 | --- | --- | --- |
-| `still`: the picture holds too long (a span with a cued event inside is accepted: a switch flipping or a chip filling is an event even when it changes few pixels) | Give the beat an event in the script: a state change, a reveal, a mark on the subject. Not a camera move for its own sake | `holds`, if stillness is the point |
-| `gaps`: narration over a still timeline | The same, or tighten the narration | `holds`, if the viewer must read a result |
+| `still`: the picture holds too long (a span with a cued event inside is accepted: a switch flipping or a chip filling is an event even when it changes few pixels) | Give the beat an event in the script: a state change, a reveal, a mark on the subject. Not a camera move for its own sake, and not a word added to cue it | `holds`, if stillness is the point: a result being read, a product acting |
+| `gaps`: narration over a still timeline | Tighten the narration: a line over a still picture usually says what the picture already showed | `holds`, if the viewer must read a result |
 | `overlap`: elements collide | Move the element or change the shot in `gen.py` | `allow` or `skip`, if the product does this or the shot is 3D |
 | `framing`: the subject is too small | Frame closer ([camera.md](camera.md)) | a lower `min_subject` only for a deliberate wide shot, with a reason |
 | `flash`: something shows, vanishes, then enters | Hide it before its parent shows ([visuals.md](visuals.md), Beats) | never |

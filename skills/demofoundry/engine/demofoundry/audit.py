@@ -145,7 +145,7 @@ def scenes(index):
     tags = re.findall(r'<div[^>]*data-composition-src="[^"]+"[^>]*>', index)
     get = lambda tag, a: re.search(a + r'="([^"]*)"', tag).group(1)
     return [{'id': get(t, 'data-composition-id'), 'src': get(t, 'data-composition-src'),
-             'start': float(get(t, 'data-start'))} for t in tags]
+             'start': float(get(t, 'data-start')), 'duration': float(get(t, 'data-duration'))} for t in tags]
 
 
 def film(ep):

@@ -2,7 +2,7 @@
 
 Every film rests on this file. A film made without understanding the product shows the steps the recording happened to show, in the order it happened to show them, and cannot say why any of them matter. The user assumes you already know their product. You do not, so find out before building or scripting anything.
 
-The worked example is `<skills>/demofoundry/examples/orchard/demofoundry/kit/PRODUCT.md`. Read it before writing one.
+The worked example is `<skills>/demofoundry/examples/frisket/demofoundry/kit/PRODUCT.md`. Read it before writing one.
 
 ## Look before asking
 
@@ -29,7 +29,7 @@ Which source governs what, and how to store it: [evidence.md](evidence.md).
 
 ## Write `kit/PRODUCT.md`
 
-Sections, in this order, as in Orchard: one line, who uses it, what they use it for, words, sources, selling points. Write it in the product's own language for the films (English unless the user says otherwise). What the interface shows (each feature's path and output, the evidence, what is not understood yet) goes in `map.json` beside it, once ([map.md](map.md)).
+Sections, in this order, as in Frisket: one line, who uses it, what they use it for, words, sources, selling points. Write it in the product's own language for the films (English unless the user says otherwise). What the interface shows (each feature's path and output, the evidence, what is not understood yet) goes in `map.json` beside it, once ([map.md](map.md)).
 
 **A selling point is one problem a user has, solved by the product.** It is the unit of an episode. A feature that solves two problems is two selling points; three features that together solve one problem are one. Each one has:
 
@@ -50,7 +50,7 @@ The difference between a useful entry and a useless one:
 | Output (map) | "The task is done." | "The card is in `In review`; a toast reads 'ORC-142 moved to In review · synced to 6 people'." |
 | Then | "Saves time." | "Teammates see the move live, so nobody posts 'moved it' in chat and the reviewer can start." |
 
-The useless versions could describe any product. If an entry could, it is not understood yet.
+The useless versions could describe any product. If an entry could, it is not understood yet. Concrete detail belongs in the understanding and in the picture, not in the narration: the film shows the value or the toast, it does not read them out.
 
 **Prefer selling points whose result shows.** A viewer with the sound off should see the screen before and after differ. A result that is invisible or happens later (a reminder that fires in three days, a setting saved) is a weaker film than one that changes the screen; if it is worth a film anyway, show its consequence, not the waiting.
 

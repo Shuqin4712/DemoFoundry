@@ -2,7 +2,7 @@
 
   uv run --locked --project skills/demofoundry/engine python -m unittest discover -s tests -v
 
-Regression: both Orchard episodes are regenerated in a temp copy and compared byte for byte with the
+Regression: both Frisket episodes are regenerated in a temp copy and compared byte for byte with the
 committed files. An intended change shows up as a diff: regenerate, review the diff, commit it with the change.
 """
 import os
@@ -19,7 +19,7 @@ sys.path.insert(0, ENGINE)
 
 from demofoundry import cues, fx, hf, lens, stage, voice  # noqa: E402
 
-EPISODES = os.path.join(REPO, 'skills', 'demofoundry', 'examples', 'orchard', 'demofoundry', 'episodes')
+EPISODES = os.path.join(REPO, 'skills', 'demofoundry', 'examples', 'frisket', 'demofoundry', 'episodes')
 GENERATED = ('index.html', 'compositions/frames/01-story.html')
 
 
@@ -28,10 +28,10 @@ def read_bytes(p):
         return f.read()
 
 
-class OrchardRegression(unittest.TestCase):
+class FrisketRegression(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.mkdtemp(prefix='df-orchard-')
+        cls.tmp = tempfile.mkdtemp(prefix='df-frisket-')
         root = os.path.join(cls.tmp, 'demofoundry')
         shutil.copytree(os.path.dirname(EPISODES), root, ignore=shutil.ignore_patterns('renders', '_build', '.hyperframes', '_takes', 'assets', 'variants'))
         cls.eps = os.path.join(root, 'episodes')
@@ -62,7 +62,7 @@ class OrchardRegression(unittest.TestCase):
 
     def test_kit_assets_synced(self):
         for ep in self.names:
-            for rel in ('css/orchard.css', 'css/tokens.css', 'theme/fonts/DMSans.woff2'):
+            for rel in ('css/frisket.css', 'css/tokens.css', 'theme/base.css', 'theme/fonts/RobotoFlex.woff2'):
                 self.assertTrue(os.path.isfile(os.path.join(self.eps, ep, 'assets', 'kit', rel)), f'{ep}: {rel}')
 
 
@@ -80,9 +80,9 @@ class Cues(unittest.TestCase):
             cues.word_time(self.words, 'nope')
 
     def test_layout(self):
-        W = cues.Cues(os.path.join(EPISODES, '01-command-palette'), 'voice/final')
+        W = cues.Cues(os.path.join(EPISODES, '01-tune'), 'voice/final')
         self.assertEqual([c['clip'] for c in W.clips()], [f'sec{i}' for i in range(6)])
-        self.assertGreater(W('sec0', 'grabbing'), W.start['sec0'])
+        self.assertGreater(W('sec0', 'hundreds'), W.start['sec0'])
 
 
 class Cursor(unittest.TestCase):

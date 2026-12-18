@@ -18,7 +18,7 @@ sys.path.insert(0, str(ENGINE))
 
 from demofoundry import audit, gate, plan, rendercheck, tts, voicepause  # noqa: E402
 
-ORCHARD_EP = REPO / 'skills/demofoundry/examples/orchard/demofoundry/episodes/01-command-palette'
+EXAMPLE_EP = REPO / 'skills/demofoundry/examples/frisket/demofoundry/episodes/01-tune'
 
 
 def run(*args, cwd):
@@ -126,7 +126,7 @@ class Publish(Studio):
         film = ep / 'renders/first.mp4'
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=320x180:r=30:d=4', '-f', 'lavfi', '-i', 'sine=f=220:d=4',
                         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', str(film)], check=True)
-        shutil.copytree(ORCHARD_EP / 'voice/final', ep / 'voice/final')
+        shutil.copytree(EXAMPLE_EP / 'voice/final', ep / 'voice/final')
         return film
 
     def test_needs_acceptance(self):

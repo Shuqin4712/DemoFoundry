@@ -10,7 +10,7 @@ Makes **product explainer films**: 30 to 60 seconds that make a product, or one 
 
 Pictures are computed, not tuned: every component's box is known, so shots are framed to be centred, readable and uncropped, and every event hangs on a word of the narration.
 
-**Read the worked example before building anything:** `examples/orchard/` next to this file is a whole kit for a made-up project tracker (its understanding in `kit/PRODUCT.md`, components, series) and two finished episodes on it, one per selling point. Copy its patterns, not its look: every product gets its own.
+**Read the worked example before building anything:** `examples/frisket/` next to this file is a whole kit for a made-up variable-font tool (its understanding in `kit/PRODUCT.md`, its map, components, series) and two finished episodes on it: a product intro that shows three selling points in a row, and a tutorial on one, which reuses the first film's states. Its `kit/variants/night.json` is a redesign that `df regen` draws on both. Copy its patterns, not its look: every product gets its own.
 
 This skill is the only entry point. The user should not need to know that `demofoundry-kit`, `demofoundry-episode` and `demofoundry-audio` exist.
 
@@ -27,7 +27,7 @@ The engine and its checks guard a floor. Everything above it is yours to design.
 5. **The checks pass.** `hyperframes check`, `df audit`, `df render-check`; publishing waits for the user's approval.
 6. **It stays code.** Change `gen.py` or `series.py` and regenerate, never the generated HTML, so `df regen` keeps working. Every font, track and voice has a known licence.
 
-**For reference**: everything else. Orchard's look, its place and type, `light.World`, the recipes, the camera moves, the motion durations, the techniques and the opening and closing shapes in the references are worked examples and tuned defaults, not the only way. When the product or the episode asks for something they do not do (another kind of world, type that is typed or stamped, a three.js or canvas layer, a plate rendered on the GPU and played under the composition), write it: in the kit's `series.py` when every film shares it, in the episode's `gen.py` when only this one needs it. Say at the top of that file what you wrote and why, and list it in the episode's report, so what proves itself can be taken into the engine.
+**For reference**: everything else. Frisket's look, its place, type and score, `light.World`, the recipes, the camera moves, the motion durations, the techniques and the opening and closing shapes in the references are worked examples and tuned defaults, not the only way. When the product or the episode asks for something they do not do (another kind of world, type that is typed or stamped, a three.js or canvas layer, a plate rendered on the GPU and played under the composition), write it: in the kit's `series.py` when every film shares it, in the episode's `gen.py` when only this one needs it. Say at the top of that file what you wrote and why, and list it in the episode's report, so what proves itself can be taken into the engine.
 
 ## Run the engine
 

@@ -16,15 +16,17 @@ The recording gives the order of actions and the UI states. It does not give the
 
 ## Teaching order, not recording order
 
-A recording shows the order things happened in. A tutorial goes in the order a viewer needs to understand them:
+A recording shows the order things happened in. A tutorial goes in the order a viewer needs to understand them. This is the order to think in, not five paragraphs to fill:
 
 1. **Problem.** What goes wrong or is slow without the feature, on screen, in a few seconds. A viewer recognises a problem much faster than they learn a fix; once it is recognised, move on.
-2. **Why this feature.** One line on why this is the way to solve it.
-3. **The fewest steps.** Only the steps on the selling point's path, each with its purpose.
+2. **Why this feature.** Why this is the way to solve it, when the picture does not already make it plain.
+3. **The fewest steps.** Only the steps on the selling point's path.
 4. **What you get.** The output, held long enough to read.
 5. **What you do with it.** Where the result goes next. The film ends here, not on the last click.
 
 These come straight from the selling point in `kit/PRODUCT.md` (problem, why this feature, then) and its feature in `kit/map.json` (path, output).
+
+A stage the picture already proves gets no narration: the result on screen is "what you get", the next screen is "then". Never close a stage with a line that sums up what was just seen ("All three layouts now fit, with one style."): it repeats the picture, and it is the line that sounds most written by a machine.
 
 Each row of the narration table says **why** it is there: what the viewer understands after it that they did not before. A row whose why is "the recording did this next" is cut or moved.
 
@@ -34,7 +36,7 @@ Each row of the narration table says **why** it is there: what the viewer unders
 | Shows every option in a panel because the recording scrolled past them | Shows the one option the path uses; the rest stay off screen or out of focus |
 | Ends when the recording ends, on a toast | Ends where the result is used: the reviewer picks up the card, the image lands in the layout |
 
-**Density** is what the viewer learns per second, not words per second. Every line of narration is about what is on screen while it is said, and nothing on screen waits for words. One film still carries one message, but a message can pay off more than once: the same feature used on two or three different inputs, each with its own visible result, teaches more in 40 seconds than one input walked through slowly. If the film spends longer on the problem than on the results, it is upside down.
+**Density** is what the viewer learns per second: how many things change on screen, and what each change tells them. It is not words per second. Adding words dilutes it: one idea said in two sentences takes twice the time and teaches the same. Every line of narration is about what is on screen while it is said, and nothing on screen waits for words. One film still carries one message, but a message can pay off more than once: the same feature used on two or three different inputs, each with its own visible result, teaches more in 40 seconds than one input walked through slowly. If the film spends longer on the problem than on the results, it is upside down.
 
 ## Message
 
@@ -66,24 +68,25 @@ In auto mode, take them from the evidence. If something cannot be read, record a
 
 **The close answers "and then what".** Either the output flies to where it will be used, or the original and result sit side by side.
 
-**Design the demo case** so every contribution is visible in the result. For example, three references should differ on unrelated dimensions. Use only real outputs. Prove only the target changed, for instance with a frame diff for video. If the output does not show the point, generate again; never cover a weak result with motion.
+**Design the demo case** so every contribution is visible in the result. For example, three references should differ on unrelated dimensions. Use only real outputs. Prove only the target changed, for instance with a frame diff for video. The proof is the picture's (an unchanged value left visible, a side-by-side), never a line of narration: "and the weight stays at 860" tells what the screen already shows. If the output does not show the point, generate again; never cover a weak result with motion.
 
 ## Narration
 
 Write one row per paragraph: words, narration, what happens on screen at event level with the recording second, why the row is there (what the viewer now understands), and the camera's subject and reason.
 
-- Say the purpose and the action needed. The case lives in the picture.
+- Say the action. Say its purpose only when the picture cannot show it. The case lives in the picture.
 - Use button names exactly as the UI shows them.
 - No rhetorical questions.
 - No "First / Next / Finally".
 - No first person singular.
 - Never reuse the last episode's template sentences.
 - Short sentences, general before specific.
-- Give a reason for each choice.
-- Repeat the message words on purpose.
+- A reason only where the viewer could not see one. No "so…" or "so that…" after an action whose result is on screen.
+- Say each thing once. Never repeat the message: a repeated line costs time and leaves the picture nothing to fill it with.
 - If the narration names an action, the picture shows it.
-- Leave unsaid what the picture already proves.
-- Budget about 2.4–2.9 words a second over the whole film: speech itself runs faster (about 3.5), and the rest is silent room for cursor work, results and real sound. A slow voice reads as thin: never slow it to fill time.
+- Leave unsaid what the picture already proves: a value the screen shows is not read out ("from 400 to 860"), a result the screen shows is not announced.
+- No summing up, at the end of a step or of the film.
+- There is no lower limit on words. Never add words to fill time; a stretch where the product acts with its own sound and no narration is welcome. The only limit is the other way: speech above about 3.5 words a second runs ahead of the picture. A slow voice reads as thin: never slow it to fill time either.
 
 ## Show only what teaches
 
@@ -92,7 +95,7 @@ Put on screen only the UI the viewer operates or must recognise to find their wa
 
 - Skip panels, menus and settings the message does not need.
 - Show one unit in full; let the others appear finished.
-- Use fast cuts for repeated steps: keep only each step's end frame.
+- Use fast cuts for repeated steps in different places: keep only each step's end frame. Steps that happen in one panel (four sliders, a form) stay in one held shot: cutting or moving between them breaks the flow the viewer is watching.
 - Skip waits with a ③ cut after about 1.2 s of spinner. Never invent durations or status.
 - Real product sound plays at full volume, with narration and music out of its way.
 - Beats that share a node or a shot stay in one continuous composition.
@@ -106,6 +109,8 @@ The user sees the table with the script; in auto mode, list it in the final repo
 ## Cues
 
 List the key words and the events they carry, one line each: `` - `sec2` `Edit` → click Edit; the copy appears ``. `gen.py` hangs those events on the same words with `w.event(...)`, and `df audit` checks every line.
+
+Cue only the events the narration points at. The rest follow the picture's own timing (one action causing the next) and need no word. Never add a word so that an event has one to hang on.
 
 ## Revisions
 

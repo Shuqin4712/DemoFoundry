@@ -1,0 +1,76 @@
+{
+ "words": [
+  {
+   "id": "w0",
+   "text": "Headline",
+   "start": 0.0,
+   "end": 0.44
+  },
+  {
+   "id": "w1",
+   "text": "Tight",
+   "start": 0.44,
+   "end": 0.7
+  },
+  {
+   "id": "w2",
+   "text": "looks",
+   "start": 0.7,
+   "end": 0.98
+  },
+  {
+   "id": "w3",
+   "text": "right",
+   "start": 0.98,
+   "end": 1.28
+  },
+  {
+   "id": "w4",
+   "text": "on",
+   "start": 1.28,
+   "end": 1.46
+  },
+  {
+   "id": "w5",
+   "text": "the",
+   "start": 1.46,
+   "end": 1.56
+  },
+  {
+   "id": "w6",
+   "text": "specimen.",
+   "start": 1.56,
+   "end": 1.94
+  },
+  {
+   "id": "w7",
+   "text": "On",
+   "start": 2.5,
+   "end": 2.66
+  },
+  {
+   "id": "w8",
+   "text": "a",
+   "start": 2.66,
+   "end": 2.78
+  },
+  {
+   "id": "w9",
+   "text": "phone,",
+   "start": 2.78,
+   "end": 3.06
+  },
+  {
+   "id": "w10",
+   "text": "it",
+   "start": 3.06,
+   "end": 3.28
+  },
+  {
+   "id": "w11",
+   "text": "breaks.",
+   "start": 3.28,
+   "end": 3.6
+  }
+ ]
+}

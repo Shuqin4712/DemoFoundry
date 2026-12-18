@@ -8,7 +8,7 @@ Use the first that applies. `df doctor` shows what is ready.
 
 1. The user's own recording, or audio files already provided: `engine: "import"`. A person reading the script is usually the best voice there is. Ask them to record each paragraph as one take (one file per paragraph, named after it, e.g. `p1.wav`), in a quiet room, at a steady pace. The pipeline transcribes, aligns every word to the script and cuts at real silences, so small slips are caught, not hidden. Use `tempo` (e.g. 1.04) to tighten a slow read without re-recording.
 2. A source the user configured (a key, or an MCP server): generate through it. For an MCP source, call it yourself, save one file per paragraph named after the paragraph id, then import. The engine does not know about MCP.
-3. Local Kokoro: `engine: "kokoro"`, the default; set `voice_id` (Orchard: `af_heart`). Free and on this machine. Run `df tts setup` once (with the `local` extra); say first that it downloads about 820 MB: the voice, and the transcriber that times its words.
+3. Local Kokoro: `engine: "kokoro"`, the default; set `voice_id` (Frisket: `af_bella`). Free and on this machine. Run `df tts setup` once (with the `local` extra); say first that it downloads about 820 MB: the voice, and the transcriber that times its words.
 
 HeyGen (`engine: "heygen"`) counts as a configured source only when the user has a paid HyperFrames plan or an API key: `npx hyperframes auth status` shows the plan, and a Free account is refused.
 
@@ -19,7 +19,7 @@ When HeyGen refuses or the allowance runs out, tell the user and offer another s
 The voice belongs to the product, not to one episode: engine, voice, speed, dash pause and aliases are set on the first episode and `df new-episode` copies them from the latest episode. Change them for every episode at once, or not at all.
 
 - **Speed.** A slow voice makes a film feel thin. `df voice measure` reports words a second of speech per paragraph: about 3.2–3.8 suits a tutorial (Kokoro `af_heart` at speed 1.0 measures about 3.6; its speed setting changes this only a little). Below 3 reads as dragging. Fill time with things happening on screen, never with a slower voice.
-- **Names.** If a generated voice says the product's name or a term wrong, respell it in the paragraph text the voice reads (`Orchard` → `Or-chard`) and add the transcriber's spelling to `aliases` (`{"or chard": "Orchard"}`) so the word check still matches. Keep the correct spelling in `SCRIPT.md`.
+- **Names.** If a generated voice says the product's name or a term wrong, respell it in the paragraph text the voice reads (`Frisket` → `Fris-ket`) and add the transcriber's spelling to `aliases` (`{"fris ket": "Frisket"}`) so the word check still matches. Keep the correct spelling in `SCRIPT.md`.
 
 ## Fill `voice/voice.json`
 

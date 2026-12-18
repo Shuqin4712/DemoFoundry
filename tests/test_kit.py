@@ -154,9 +154,9 @@ class TypedColours(unittest.TestCase):
         self.assertEqual([line for line, _ in tokens.typed_colours(css)], [3, 4, 6])
         self.assertIn('#e5e5e5', tokens.typed_colours(css)[0][1])
 
-    def test_orchard_has_none(self):
-        orchard = Path(__file__).resolve().parents[1] / 'skills/demofoundry/examples/orchard/demofoundry/kit'
-        self.assertEqual(tokens.lint_kit(str(orchard)), [])
+    def test_the_example_has_none(self):
+        example = Path(__file__).resolve().parents[1] / 'skills/demofoundry/examples/frisket/demofoundry/kit'
+        self.assertEqual(tokens.lint_kit(str(example)), [])
 
     def test_kit_check_names_the_line(self):
         repo = Path(tempfile.mkdtemp(prefix='df-lint-'))
@@ -169,7 +169,7 @@ class TypedColours(unittest.TestCase):
         self.assertIn('css/editor.css:1  color: #fff', r.stdout)
 
 
-ORCHARD_ROOT = Path(__file__).resolve().parents[1] / 'skills/demofoundry/examples/orchard/demofoundry'
+EXAMPLE_ROOT = Path(__file__).resolve().parents[1] / 'skills/demofoundry/examples/frisket/demofoundry'
 
 
 class ProductMap(unittest.TestCase):
@@ -177,46 +177,47 @@ class ProductMap(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.kit = str(ORCHARD_ROOT / 'kit')
+        cls.kit = str(EXAMPLE_ROOT / 'kit')
         cls.m = productmap.load(cls.kit)
         cls.comps = productmap.components(cls.kit)
-        cls.libs = json.loads((ORCHARD_ROOT / 'kit/kit.json').read_text(encoding='utf-8'))['libs']
+        cls.libs = json.loads((EXAMPLE_ROOT / 'kit/kit.json').read_text(encoding='utf-8'))['libs']
 
-    def test_orchard_is_whole(self):
-        self.assertEqual(productmap.problems(self.m, self.comps, str(ORCHARD_ROOT)), [])
-        self.assertIn('palette', self.comps)
-        self.assertNotIn('card_rect', self.comps)                           # geometry is not a component
+    def test_the_example_is_whole(self):
+        self.assertEqual(productmap.problems(self.m, self.comps, str(EXAMPLE_ROOT)), [])
+        self.assertIn('axis_row', self.comps)
+        self.assertNotIn('knob', self.comps)                                # geometry is not a component
 
     def test_each_episode_says_what_it_reused(self):
-        order = productmap.episodes_in(str(ORCHARD_ROOT))
+        order = productmap.episodes_in(str(EXAMPLE_ROOT))
         first, second = (productmap.reuse(self.m, ep, order) for ep in order)
         self.assertEqual((len(first['states']['new']), first['states']['reused']), (7, []))
-        self.assertEqual(sorted(second['components']['new']), ['automation', 'badge', 'channel'])
-        self.assertEqual(sorted(second['components']['reused']), ['card', 'window'])
-        self.assertEqual(sorted(second['states']['reused']), ['board.full', 'card.dragging'])
+        self.assertEqual(sorted(second['components']['new']), ['layout_chip', 'phone_article', 'poster_layout', 'proof', 'web_article'])
+        self.assertEqual(sorted(second['components']['reused']), ['axis_row', 'specimen', 'style_row', 'toast', 'window'])
+        self.assertEqual(sorted(second['states']['reused']), ['axis.dragging', 'specimen.default', 'specimen.tuned', 'styles.saved'])
 
     def test_overview_shows_paths_and_the_catalog(self):
-        text = productmap.overview(self.m, self.comps, self.libs, 'Orchard')
-        self.assertRegex(text, r'✓\s+palette.open\s+palette')
-        self.assertIn('palette(pid, x, y, rows', text)
-        self.assertIn('states: palette.open, palette.filtered', text)
-        self.assertIn('Cycles and Views', text)
+        text = productmap.overview(self.m, self.comps, self.libs, 'Frisket')
+        self.assertRegex(text, r'✓\s+axis.dragging\s+axis_row')
+        self.assertIn('axis_row(wid, i, value, steps=None)', text)
+        self.assertIn('states: layouts.phone-over, layouts.phone-fits', text)
+        self.assertIn("Specimen view's size", text)
 
     def test_status_of_a_state(self):
         self.assertEqual(productmap.status({'ui': 'nope', 'evidence': 'x'}, self.comps, self.libs)[0], '✗')
-        self.assertEqual(productmap.status({'ui': 'card'}, self.comps, self.libs)[0], '✓?')
-        loose = {'orchard': {**self.libs['orchard'], 'precision': 'behaviour'}}
-        self.assertEqual(productmap.status({'ui': 'card', 'evidence': 'x'}, self.comps, loose)[0], '◐')
+        self.assertEqual(productmap.status({'ui': 'poster'}, self.comps, self.libs)[0], '✓?')
+        loose = {'frisket': {**self.libs['frisket'], 'precision': 'behaviour'}}
+        self.assertEqual(productmap.status({'ui': 'poster', 'evidence': 'x'}, self.comps, loose)[0], '◐')
 
     def test_wrong_references_are_problems(self):
         m = json.loads(json.dumps(self.m))
-        m['states']['palette.open']['screen'] = 'nowhere'
-        m['features']['move-card']['path'].append(['card.gone', None])
-        m['states']['toast.moved']['ui'] = 'toaster'                       # ep 01 still draws ui.toast
-        found = productmap.problems(m, self.comps, str(ORCHARD_ROOT))
+        m['states']['specimen.tuned']['screen'] = 'nowhere'
+        m['features']['tune-axes']['path'].append(['axis.gone', None])
+        for state in ('toast.exported', 'toast.proofs'):
+            m['states'][state]['ui'] = 'toaster'                            # ep 01 still draws ui.toast
+        found = productmap.problems(m, self.comps, str(EXAMPLE_ROOT))
         self.assertTrue(any("no screen 'nowhere'" in p for p in found), found)
-        self.assertTrue(any("no state 'card.gone'" in p for p in found), found)
-        self.assertTrue(any('01-command-palette draws ui.toast' in p for p in found), found)
+        self.assertTrue(any("no state 'axis.gone'" in p for p in found), found)
+        self.assertTrue(any('01-tune draws ui.toast' in p for p in found), found)
 
     def test_a_new_studio_has_an_empty_map_that_passes(self):
         repo = Path(tempfile.mkdtemp(prefix='df-map-'))

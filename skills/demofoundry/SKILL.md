@@ -1,18 +1,33 @@
 ---
 name: demofoundry
-description: Turn a screen recording, script or UI material into a polished, narrated product tutorial video that stays editable as code. Use when the user says "make a tutorial", "turn this recording into a video", "make a product demo video", "set up DemoFoundry", "rebuild this product's UI for videos", asks what state their DemoFoundry studio is in, or mentions DemoFoundry at all. Start here for any DemoFoundry request, since it sets up the studio and routes to the right skill. Not for general video editing or films with no product UI.
+description: Turn a screen recording, script or UI material into a narrated product explainer film (a tutorial, a feature explainer, a product intro) rebuilt from the real UI, that stays code and follows the product when it changes. Use when the user says "make a tutorial", "turn this recording into a video", "make a product demo video", "set up DemoFoundry", "rebuild this product's UI for videos", asks what state their DemoFoundry studio is in, or mentions DemoFoundry at all. Start here for any DemoFoundry request, since it sets up the studio and routes to the right skill. Not for general video editing or films with no product UI.
 license: Apache-2.0
 ---
 
 # DemoFoundry
 
-Turns one product into a video asset you keep producing from. The **product kit** (`demofoundry/kit/`) is built once: what the product is for and its selling points (`kit/PRODUCT.md`), the UI as code components, and the product's **series** (`kit/series.py`): look, framing rules, opening, closing. After that, **each selling point is one episode** that only writes what is new. A changed product means changing code, not recording again.
+Makes **product explainer films**: 30 to 60 seconds that make a product, or one feature of it, understood, shown in the product's real interface. A tutorial, a feature explainer, a product intro; not an advert. When the product changes, the films follow. One product becomes a series you keep producing from. The **product kit** (`demofoundry/kit/`) is built once: what the product is for and its selling points (`kit/PRODUCT.md`), the UI as code components, and the product's **series** (`kit/series.py`): look, framing rules, opening, closing. After that, **each selling point is one episode** that only writes what is new. A changed product means changing code, not recording again.
 
 Pictures are computed, not tuned: every component's box is known, so shots are framed to be centred, readable and uncropped, and every event hangs on a word of the narration.
 
 **Read the worked example before building anything:** `examples/orchard/` next to this file is a whole kit for a made-up project tracker (its understanding in `kit/PRODUCT.md`, components, series) and two finished episodes on it, one per selling point. Copy its patterns, not its look: every product gets its own.
 
 This skill is the only entry point. The user should not need to know that `demofoundry-kit`, `demofoundry-episode` and `demofoundry-audio` exist.
+
+## What must hold, and what is yours
+
+The engine and its checks guard a floor. Everything above it is yours to design.
+
+**Must hold**, in every film, whatever it looks like:
+
+1. **The product is the product.** Its interface is drawn only from kit components that passed QC against evidence, and `df compare` sets it beside the real product. Never invent UI.
+2. **The picture lands on the words.** Every event a cue names hangs on its narration word (`w.event`; `df audit` cues).
+3. **What must be read can be read.** Interface text at the series' reading floor (`lens.Frame`), the film's own type at the audit's floors (size, contrast, time, inside the frame, off the interface).
+4. **It looks good.** Nothing measures this: look at frames, and get the independent look of the review stage before the user sees the film.
+5. **The checks pass.** `hyperframes check`, `df audit`, `df render-check`; publishing waits for the user's approval.
+6. **It stays code.** Change `gen.py` or `series.py` and regenerate, never the generated HTML, so `df regen` keeps working. Every font, track and voice has a known licence.
+
+**For reference**: everything else. Orchard's look, its place and type, `light.World`, the recipes, the camera moves, the motion durations, the techniques and the opening and closing shapes in the references are worked examples and tuned defaults, not the only way. When the product or the episode asks for something they do not do (another kind of world, type that is typed or stamped, a three.js or canvas layer, a plate rendered on the GPU and played under the composition), write it: in the kit's `series.py` when every film shares it, in the episode's `gen.py` when only this one needs it. Say at the top of that file what you wrote and why, and list it in the episode's report, so what proves itself can be taken into the engine.
 
 ## Run the engine
 
@@ -54,7 +69,7 @@ Below, `df` stands for that prefix. Never run the engine with system `python3`.
 | Progress | `df status`, and answer in words |
 | Motion that only code can do: exploded view, change of world, UI assembly, state morph | `demofoundry-episode`, `visuals` stage |
 
-v1 makes narrated tutorials only. For operation demos with no voice, simulated UI screenshots or music-only motion films, say they are planned and not available yet.
+DemoFoundry makes narrated explainer films of a real product: tutorials, feature explainers, product intros. It is not a tool for adverts. For operation demos with no voice, simulated UI screenshots or music-only motion films, say they are planned and not available yet.
 
 ## Keep
 

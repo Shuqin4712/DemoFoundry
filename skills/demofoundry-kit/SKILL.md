@@ -1,6 +1,6 @@
 ---
 name: demofoundry-kit
-description: Understand a product and rebuild its UI as reusable, QC-proven code components for DemoFoundry. Asks for sources (recordings, screenshots, Figma, source, a URL) and capabilities, writes the product's selling points, rebuilds components and designs the series every film shares. Use when the product is not understood yet, when the user asks what films to make or names a new feature, when an episode needs a component the kit lacks, when the user says "rebuild this UI", "the UI looks wrong", "it doesn't match the product", "match this screenshot", or gives a Figma link, recording or screenshot of the product, even if they only say "make it look closer". Not for designing new UI, and not for choreographing an episode (demofoundry-episode).
+description: Understand a product and rebuild its UI as reusable, QC-proven code components for DemoFoundry explainer films. Asks for sources (recordings, screenshots, Figma, source, a URL) and capabilities, writes the product's selling points, rebuilds components and designs the series every film shares. Use when the product is not understood yet, when the user asks what films to make or names a new feature, when an episode needs a component the kit lacks, when the user says "rebuild this UI", "the UI looks wrong", "it doesn't match the product", "match this screenshot", or gives a Figma link, recording or screenshot of the product, even if they only say "make it look closer". Not for designing new UI, and not for choreographing an episode (demofoundry-episode).
 license: Apache-2.0
 ---
 
@@ -34,6 +34,8 @@ Before any component or script: `df status` says whether `kit/PRODUCT.md` exists
 6. **Record.** `df kit record <lib> --evidence ... --qc ... --precision ...` (a pass is checked against the proof page), then update `kit/README.md`.
 
 ## Hard rules
+
+These keep the product faithful: they are floors ("What must hold" in the `demofoundry` skill). How the series looks is not among them.
 
 - Rebuild only what evidence shows. Spoken description is not evidence: ask for a recording or screenshot.
 - When sources disagree, recordings govern behaviour and text; Figma and source govern colours and sizes. Compressed video shifts colour, so never sample it.

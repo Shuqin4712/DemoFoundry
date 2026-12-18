@@ -46,4 +46,4 @@ Record each with `df episode <ep> fail "<reason>"` and report it; if no episode 
 
 ## Final report
 
-Give the film path, the preview address, the length, the voice source, and whether music was used. Then list the decisions you made for the user: the intro and end card look, each `holds` reason, and the libraries not exactly measured. Name the timestamps most worth watching.
+Give the film path, the preview address, the length, the voice source, and whether music was used. Then list the decisions you made for the user: the intro and end card look, each `holds` reason, and the libraries not exactly measured. List the code you wrote beyond the engine (in `series.py` or `gen.py`), one line each: what it does and why the engine's way did not serve. Name the timestamps most worth watching.

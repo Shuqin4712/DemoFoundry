@@ -24,7 +24,7 @@ A recording shows the order things happened in. A tutorial goes in the order a v
 4. **What you get.** The output, held long enough to read.
 5. **What you do with it.** Where the result goes next. The film ends here, not on the last click.
 
-These come straight from the selling point in `kit/PRODUCT.md`: problem, why this feature, path, output, then.
+These come straight from the selling point in `kit/PRODUCT.md` (problem, why this feature, then) and its feature in `kit/map.json` (path, output).
 
 Each row of the narration table says **why** it is there: what the viewer understands after it that they did not before. A row whose why is "the recording did this next" is cut or moved.
 
@@ -44,7 +44,7 @@ Fill the top of `SCRIPT.md`.
 
 **The audience** says what the viewer already knows; never re-teach it. **The angle** is the one real task that proves the feature.
 
-Start from the episode's selling point in `kit/PRODUCT.md`: its problem, path, output and "then" are the material, and its UI text is already exact. If the selling point is missing or thin, go back to `demofoundry-kit`, Understand, before writing.
+Start from the episode's selling point in `kit/PRODUCT.md` and its feature in the map (`df kit map`): problem, path, output and "then" are the material, and the path's UI text is already exact. If the selling point is missing or thin, go back to `demofoundry-kit`, Understand, before writing.
 
 What `PRODUCT.md` does not settle, ask in review mode:
 

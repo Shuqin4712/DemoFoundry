@@ -11,7 +11,7 @@ import unittest
 ENGINE = Path(__file__).resolve().parents[1] / 'skills/demofoundry/engine'
 sys.path.insert(0, str(ENGINE))
 
-from demofoundry import kit, tokens  # noqa: E402
+from demofoundry import kit, productmap, tokens  # noqa: E402
 
 
 def run(*args, cwd):
@@ -167,6 +167,65 @@ class TypedColours(unittest.TestCase):
         r = run('kit', 'check', cwd=repo)
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn('css/editor.css:1  color: #fff', r.stdout)
+
+
+ORCHARD_ROOT = Path(__file__).resolve().parents[1] / 'skills/demofoundry/examples/orchard/demofoundry'
+
+
+class ProductMap(unittest.TestCase):
+    """What the product can do, as states of its interface: read first, checked, counted per episode."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.kit = str(ORCHARD_ROOT / 'kit')
+        cls.m = productmap.load(cls.kit)
+        cls.comps = productmap.components(cls.kit)
+        cls.libs = json.loads((ORCHARD_ROOT / 'kit/kit.json').read_text(encoding='utf-8'))['libs']
+
+    def test_orchard_is_whole(self):
+        self.assertEqual(productmap.problems(self.m, self.comps, str(ORCHARD_ROOT)), [])
+        self.assertIn('palette', self.comps)
+        self.assertNotIn('card_rect', self.comps)                           # geometry is not a component
+
+    def test_each_episode_says_what_it_reused(self):
+        order = productmap.episodes_in(str(ORCHARD_ROOT))
+        first, second = (productmap.reuse(self.m, ep, order) for ep in order)
+        self.assertEqual((len(first['states']['new']), first['states']['reused']), (7, []))
+        self.assertEqual(sorted(second['components']['new']), ['automation', 'badge', 'channel'])
+        self.assertEqual(sorted(second['components']['reused']), ['card', 'window'])
+        self.assertEqual(sorted(second['states']['reused']), ['board.full', 'card.dragging'])
+
+    def test_overview_shows_paths_and_the_catalog(self):
+        text = productmap.overview(self.m, self.comps, self.libs, 'Orchard')
+        self.assertRegex(text, r'✓\s+palette.open\s+palette')
+        self.assertIn('palette(pid, x, y, rows', text)
+        self.assertIn('states: palette.open, palette.filtered', text)
+        self.assertIn('Cycles and Views', text)
+
+    def test_status_of_a_state(self):
+        self.assertEqual(productmap.status({'ui': 'nope', 'evidence': 'x'}, self.comps, self.libs)[0], '✗')
+        self.assertEqual(productmap.status({'ui': 'card'}, self.comps, self.libs)[0], '✓?')
+        loose = {'orchard': {**self.libs['orchard'], 'precision': 'behaviour'}}
+        self.assertEqual(productmap.status({'ui': 'card', 'evidence': 'x'}, self.comps, loose)[0], '◐')
+
+    def test_wrong_references_are_problems(self):
+        m = json.loads(json.dumps(self.m))
+        m['states']['palette.open']['screen'] = 'nowhere'
+        m['features']['move-card']['path'].append(['card.gone', None])
+        m['states']['toast.moved']['ui'] = 'toaster'                       # ep 01 still draws ui.toast
+        found = productmap.problems(m, self.comps, str(ORCHARD_ROOT))
+        self.assertTrue(any("no screen 'nowhere'" in p for p in found), found)
+        self.assertTrue(any("no state 'card.gone'" in p for p in found), found)
+        self.assertTrue(any('01-command-palette draws ui.toast' in p for p in found), found)
+
+    def test_a_new_studio_has_an_empty_map_that_passes(self):
+        repo = Path(tempfile.mkdtemp(prefix='df-map-'))
+        self.addCleanup(shutil.rmtree, repo, True)
+        run('init', '--product', 'Acme', '--no-upstream', cwd=repo)
+        self.assertTrue((repo / 'demofoundry/kit/map.json').is_file())
+        r = run('kit', 'check', cwd=repo)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(run('kit', 'map', cwd=repo).returncode, 0)
 
 
 class Scope(unittest.TestCase):

@@ -84,7 +84,7 @@ In your product's repo, say:
 
 > Make a tutorial for this product.
 
-The agent sets up a `demofoundry/` folder, checks your tools (`df doctor`), and then asks what it needs to understand the product: a recording, screenshots, a Figma link, the source, or a URL it may open. It writes the selling points to `kit/PRODUCT.md` before it makes anything.
+The agent sets up a `demofoundry/` folder, checks your tools (`df doctor`), and then asks what it needs to understand the product: a recording, screenshots, a Figma link, the source, or a URL it may open. It writes the selling points to `kit/PRODUCT.md` and draws the product's map before it makes anything: each feature as a path through states of the interface, which it reads first on every later episode (`df kit map`).
 
 You choose one of two modes for each episode:
 
@@ -116,7 +116,7 @@ your product ──► product kit ──► series ──► episode per sellin
                   the UI does)
 ```
 
-1. **Product kit** (`demofoundry/kit/`). What the product is for and its selling points (`PRODUCT.md`), its colours, fonts, sizes and words (`tokens.json`), and its UI rebuilt as scoped HTML/CSS components, each QC-proven against the evidence.
+1. **Product kit** (`demofoundry/kit/`). What the product is for and its selling points (`PRODUCT.md`), what it can do drawn as states of its interface (`map.json`), its colours, fonts, sizes and words (`tokens.json`), and its UI rebuilt as scoped HTML/CSS components, each QC-proven against the evidence.
 2. **Series** (`kit/series.py`). Everything the product's films share: the look, derived from the product's own tokens; framing rules; the opening and closing; a small set of named transitions.
 3. **Episode** (`episodes/NN-slug/`). One selling point. A script written in teaching order with a "why" for every step; narration aligned word by word; a `gen.py` that composes kit components and outputs a HyperFrames composition. Shots are framed from component geometry, so they stay centred and readable when the kit changes.
 

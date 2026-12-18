@@ -4,6 +4,7 @@
   demofoundry kit proof <lib>                       regenerate its proof page from ui.py
   demofoundry kit record <lib> --evidence figma recording --qc pass --precision exact
   demofoundry kit check [lib ...]                   what is not ready for an episode, and colours typed in the kit's CSS
+  demofoundry kit map [--episode <ep>]              the product's map: features as paths of states, components; or what an episode reused
   demofoundry kit scope <in.css> <out.css> --scope .acme-x
 
 Run from the product repo or give ``--root``. ``--precision`` is ``exact`` when sizes were
@@ -22,7 +23,7 @@ import runpy
 import subprocess
 import sys
 
-from . import episode, init, io, tokens, which
+from . import episode, init, io, productmap, tokens, which
 
 QC = ('pass', 'fail', 'unchecked')
 PRECISION = ('exact', 'behaviour')
@@ -216,6 +217,15 @@ def check(root, names):
     for name, lib in io.load_json(root, 'kit/kit.json')['libs'].items():
         if lib.get('passed_over') and (not names or name in names):
             print(f'  ⚠ {name} passed over {"; ".join(lib["passed_over"])} ({lib["note"]})')
+    kit_dir = os.path.join(str(root), 'kit')
+    product_map = productmap.load(kit_dir)
+    if product_map is None:
+        print('  · no kit/map.json yet: draw the product\'s map (demofoundry-kit, Understand)')
+    else:
+        wrong = productmap.problems(product_map, productmap.components(kit_dir), str(root))
+        for line in wrong:
+            print(f'  ✗ map: {line}')
+        blocking = blocking + wrong
     if blocking:
         sys.exit(1)
     print('✓ kit ready')
@@ -237,6 +247,7 @@ def main(argv=None):
     p.add_argument('--failed', type=int)
     p.add_argument('--note')
     sub.add_parser('check').add_argument('libs', nargs='*')
+    sub.add_parser('map').add_argument('--episode')
     p = sub.add_parser('scope')
     p.add_argument('source')
     p.add_argument('output')
@@ -253,6 +264,8 @@ def main(argv=None):
         proof(root, a.lib)
     elif a.cmd == 'record':
         record(root, a)
+    elif a.cmd == 'map':
+        productmap.main(root, a.episode)
     else:
         check(root, a.libs)
 

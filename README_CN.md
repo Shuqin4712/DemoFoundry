@@ -28,7 +28,7 @@ DemoFoundry 把产品讲解片当成一个代码库来维护。界面一次性�
   <img src=".github/assets/frisket-redesign.gif" alt="同一支片子的同样几秒：产品改版前和改版后（深色界面、更宽的检查器、纸张背景）" width="800">
 </p>
 
-<p align="center"><sub>同一支片子，产品改版前后：深色界面、更宽的列、改了名的列。没有人动过片子，只在一个文件里改了产品的设计值，<code>df regen</code> 就重画了整个系列。</sub></p>
+<p align="center"><sub>同一支片子，产品改版前后：深色界面、更宽的右侧面板、改了名的标签页。没有人动过片子，只在一个文件里改了产品的设计值，<code>df regen</code> 就重画了整个系列。</sub></p>
 
 ## 三根支柱
 

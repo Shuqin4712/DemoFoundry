@@ -28,7 +28,7 @@ DemoFoundry treats your explainer films as a codebase. Your UI is rebuilt once a
   <img src=".github/assets/frisket-redesign.gif" alt="The same seconds of one film, before and after the product was redesigned: a dark interface, a wider inspector, a paper world" width="800">
 </p>
 
-<p align="center"><sub>One film, before and after a redesign: dark interface, wider columns, a renamed column. Nobody touched the film. The product's values changed in one file, and <code>df regen</code> redrew the series.</sub></p>
+<p align="center"><sub>One film, before and after a redesign: dark interface, a wider inspector, a renamed tab. Nobody touched the film. The product's values changed in one file, and <code>df regen</code> redrew the series.</sub></p>
 
 ## Three pillars
 

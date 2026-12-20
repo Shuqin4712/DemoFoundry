@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; margin: 0; overflow: hidden; background: #141d96; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #141d96; }
+      .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <!-- generated; seam blocks are stamped from ledger.json by seam-stamp.mjs -->
+    <div id="root" data-composition-id="layouts" data-start="0" data-duration="27.64" data-width="1920" data-height="1080">
+      <div id="scene-story" class="scene" data-composition-id="story" data-composition-src="compositions/frames/01-story.html" data-start="0" data-duration="27.64" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <hf-audio-group id="voiceover" data-label="Voiceover" data-volume="0.75"></hf-audio-group>
+      <audio id="bgm" src="assets/score/score.wav" data-start="0" data-duration="27.64" data-track-index="20" data-volume="0.32"></audio>
+      <audio id="vo-sec0" src="voice/final/clips/sec0.wav" data-start="1.3" data-duration="4.059" data-audio-group="voiceover" data-track-index="10" data-volume="1" data-fx-chain='{"version":1,"nodes":[{"type":"gain","id":"g1","params":{"gain":7.9}},{"type":"limiter","id":"g2","params":{"limit":-1,"attack":5,"release":80}}]}'></audio>
+      <audio id="vo-sec1" src="voice/final/clips/sec1.wav" data-start="5.86" data-duration="3.933" data-audio-group="voiceover" data-track-index="10" data-volume="1" data-fx-chain='{"version":1,"nodes":[{"type":"gain","id":"g1","params":{"gain":7.9}},{"type":"limiter","id":"g2","params":{"limit":-1,"attack":5,"release":80}}]}'></audio>
+      <audio id="vo-sec2" src="voice/final/clips/sec2.wav" data-start="10.29" data-duration="3.611" data-audio-group="voiceover" data-track-index="10" data-volume="1" data-fx-chain='{"version":1,"nodes":[{"type":"gain","id":"g1","params":{"gain":7.9}},{"type":"limiter","id":"g2","params":{"limit":-1,"attack":5,"release":80}}]}'></audio>
+      <audio id="vo-sec3" src="voice/final/clips/sec3.wav" data-start="14.5" data-duration="2.387" data-audio-group="voiceover" data-track-index="10" data-volume="1" data-fx-chain='{"version":1,"nodes":[{"type":"gain","id":"g1","params":{"gain":7.9}},{"type":"limiter","id":"g2","params":{"limit":-1,"attack":5,"release":80}}]}'></audio>
+      <audio id="vo-sec4" src="voice/final/clips/sec4.wav" data-start="17.89" data-duration="4.414" data-audio-group="voiceover" data-track-index="10" data-volume="1" data-fx-chain='{"version":1,"nodes":[{"type":"gain","id":"g1","params":{"gain":7.9}},{"type":"limiter","id":"g2","params":{"limit":-1,"attack":5,"release":80}}]}'></audio>
+      <audio id="vo-sec5" src="voice/final/clips/sec5.wav" data-start="23.6" data-duration="2.143" data-audio-group="voiceover" data-track-index="10" data-volume="1" data-fx-chain='{"version":1,"nodes":[{"type":"gain","id":"g1","params":{"gain":7.9}},{"type":"limiter","id":"g2","params":{"limit":-1,"attack":5,"release":80}}]}'></audio>
+      <audio id="sfx-0" src="assets/sfx/tick.wav" data-start="3.8" data-duration="0.12" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="sfx-1" src="assets/sfx/tick.wav" data-start="7.3" data-duration="0.12" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-2" src="assets/sfx/tick.wav" data-start="7.44" data-duration="0.12" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-3" src="assets/sfx/tick.wav" data-start="7.58" data-duration="0.12" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-4" src="assets/sfx/click.wav" data-start="10.36" data-duration="0.05" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="sfx-5" src="assets/sfx/click.wav" data-start="11.92" data-duration="0.05" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="sfx-6" src="assets/sfx/click.wav" data-start="12.84" data-duration="0.05" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="sfx-7" src="assets/sfx/click.wav" data-start="14.6" data-duration="0.05" data-track-index="30" data-volume="0.45"></audio>
+      <audio id="sfx-8" src="assets/sfx/tick.wav" data-start="16.0" data-duration="0.12" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="sfx-9" src="assets/sfx/chime.wav" data-start="16.1" data-duration="0.9" data-track-index="31" data-volume="0.35"></audio>
+      <audio id="sfx-10" src="assets/sfx/click.wav" data-start="17.99" data-duration="0.05" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="sfx-11" src="assets/sfx/click.wav" data-start="19.77" data-duration="0.05" data-track-index="30" data-volume="0.5"></audio>
+      <audio id="sfx-12" src="assets/sfx/tick.wav" data-start="20.27" data-duration="0.12" data-track-index="30" data-volume="0.35"></audio>
+      <audio id="sfx-13" src="assets/sfx/tick.wav" data-start="20.39" data-duration="0.12" data-track-index="30" data-volume="0.35"></audio>
+      <audio id="sfx-14" src="assets/sfx/tick.wav" data-start="20.51" data-duration="0.12" data-track-index="30" data-volume="0.35"></audio>
+      <audio id="sfx-15" src="assets/sfx/chime.wav" data-start="21.33" data-duration="0.9" data-track-index="30" data-volume="0.4"></audio>
+      <audio id="sfx-16" src="assets/sfx/whoosh.wav" data-start="23.254" data-duration="0.6" data-track-index="30" data-volume="0.4"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // <seams:auto>
+      // </seams:auto>
+      window.__timelines["layouts"] = tl;
+    </script>
+  </body>
+</html>

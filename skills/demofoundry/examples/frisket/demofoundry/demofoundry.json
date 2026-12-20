@@ -1,0 +1,7 @@
+{
+  "product": "Frisket",
+  "language": "en",
+  "formats": { "wide": [1920, 1080] },
+  "fps": 60,
+  "mix": { "vo_bus": 0.75, "bgm_vol": 0.32 }
+}

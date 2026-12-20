@@ -7,10 +7,10 @@ DemoFoundry 做产品讲解片：30 到 60 秒，让人看懂一个产品或它�
 [English](README.md) · 一组 agent skill，支持 Claude Code 和 Codex · 基于 [HyperFrames](https://github.com/heygen-com/hyperframes) · Apache-2.0
 
 <p align="center">
-  <img src=".github/assets/orchard-command-palette.gif" alt="Orchard 第一集：选中卡片，按下 ⌘K 进入夜色中的命令面板，卡片自己移动过去" width="720">
+  <img src=".github/assets/frisket-tune.gif" alt="Frisket 第一集：拖动 Weight 滑条，样张随之变粗，接着在同一个镜头里调宽度、斜度和光学尺寸" width="720">
 </p>
 
-<p align="center"><sub>取自 Orchard 示例第一集（共 32 秒）。每一帧都由代码生成：没有录屏，也没用剪辑软件。</sub></p>
+<p align="center"><sub>取自 Frisket 示例第一集（共 28 秒）。每一帧都由代码生成：没有录屏，也没用剪辑软件。</sub></p>
 
 ## 视频渲染完就定型了，产品不会
 
@@ -25,10 +25,10 @@ DemoFoundry 把产品讲解片当成一个代码库来维护。界面一次性�
 | 录不到的状态 | 做不到 | 截图当图片贴 | 界面是重建的，任何状态都能摆出来 |
 
 <p align="center">
-  <img src=".github/assets/orchard-redesign.gif" alt="同一支片子的同样七秒：产品改版前和改版后" width="800">
+  <img src=".github/assets/frisket-redesign.gif" alt="同一支片子的同样几秒：产品改版前和改版后（深色界面、更宽的检查器、纸张背景）" width="800">
 </p>
 
-<p align="center"><sub>同一支片子，产品改版前后：深色界面、更宽的列、改了名的列。没有人动过片子，只在一个文件里改了产品的设计值，<code>df regen</code> 就重画了整个系列。</sub></p>
+<p align="center"><sub>同一支片子，产品改版前后：深色界面、更宽的右侧面板、改了名的标签页。没有人动过片子，只在一个文件里改了产品的设计值，<code>df regen</code> 就重画了整个系列。</sub></p>
 
 ## 三根支柱
 
@@ -54,9 +54,9 @@ DemoFoundry 起源于给一家公司的产品做教程视频。那时每一集�
 | 说法 | 现状 |
 | --- | --- |
 | 精准还原界面 | 有截图、Figma 或产品自己的 CSS 时，在证据允许的地方测量到 ±0.3 px。只有录屏时，只能证明行为对，尺寸会标为「未精确测量」 |
-| 换配音，画面仍然对齐 | 在 Orchard 第一集上验证过：换了一个声音，15 个卡点全部仍在各自的词上，`gen.py` 没动。改一句台词还没测试 |
+| 换配音，画面仍然对齐 | 在 v0.1 的示例上验证过：换了一个声音，15 个卡点全部仍在各自的词上，`gen.py` 没动。改一句台词还没测试 |
 | 可以用自己的配音 | 可以，目前要每段一个音频文件。会在真实停顿处切开，逐词对齐 |
-| 一次改版，重画所有片子 | 在 Orchard 和另一个产品的两支测试片上验证过：改一个设计值文件，跑一次 `df regen` |
+| 一次改版，重画所有片子 | 在 Frisket 的两支片子（`kit/variants/night.json`：深色界面、更宽的检查器、改名的标签页）和另一个产品的两支测试片上验证过：改一个设计值文件，跑一次 `df regen` |
 
 引擎只守底线：界面和产品一致，画面落在旁白的词上，该看清的字都看得清，检查全部通过。底线之上，由 agent 为每个产品自己设计片子：场景、字、动效。两个产品的片子不该像同一个模板出来的。
 
@@ -124,14 +124,14 @@ agent 会建一个 `demofoundry/` 目录、检查工具（`df doctor`），然�
 
 ## 示例
 
-[`skills/demofoundry/examples/orchard/`](skills/demofoundry/examples/orchard/) 是虚构项目管理工具 Orchard 的完整产品包，带两集成片：
+[`skills/demofoundry/examples/frisket/`](skills/demofoundry/examples/frisket/) 是虚构可变字体工具 Frisket 的完整产品包，带两集成片和一个可以套在上面预览的改版：
 
-| 集 | 卖点 | 时长 |
+| 集 | 是什么 | 时长 |
 | --- | --- | --- |
-| [01 · 命令面板](skills/demofoundry/examples/orchard/demofoundry/episodes/01-command-palette/) | 不碰鼠标也能移动任意卡片 | 32 秒 |
-| [02 · 自动化](skills/demofoundry/examples/orchard/demofoundry/episodes/02-automations/) | 一条规则，评审自动开始 | 36 秒 |
+| [01 · 调字](skills/demofoundry/examples/frisket/demofoundry/episodes/01-tune/) | 产品介绍：拖字轴、存成自己的样式、一键导出海报 | 28 秒 |
+| [02 · 版式测试](skills/demofoundry/examples/frisket/demofoundry/episodes/02-layouts/) | 教程：在真实页面里测试样式、修好溢出，复用第一集的状态 | 28 秒 |
 
-用 `df gen` 和 `df render` 可以自己生成这两集；[v0.1.0 release](https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0) 里是较早的版本。agent 在建你的产品包之前会先读它。学的是做法，不是外观：每个产品都有自己的样子。
+用 `df gen` 和 `df render` 可以自己生成这两集；`df regen` 还会用 `kit/variants/night.json` 把两集都重画一遍。[v0.1.0 release](https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0) 里是之前的示例。agent 在建你的产品包之前会先读它。学的是做法，不是外观：每个产品都有自己的样子。
 
 ## 四个 skill
 
@@ -166,6 +166,6 @@ DemoFoundry 架在 HeyGen 的 [HyperFrames](https://github.com/heygen-com/hyperf
 
 **第三方内容**
 
-- **DM Sans**（SIL Open Font License 1.1），随 Orchard 示例分发。许可见 [`OFL.txt`](skills/demofoundry/examples/orchard/demofoundry/kit/theme/fonts/OFL.txt)。
-- **Kokoro-82M**（Apache-2.0）配音模型。本仓库不分发，第一次使用时下载到你的电脑上。Orchard 的旁白就是用它生成的。
+- **Roboto Flex**（SIL Open Font License 1.1），裁剪为拉丁字符和四个用户轴，随 Frisket 示例分发。许可见 [`OFL.txt`](skills/demofoundry/examples/frisket/demofoundry/kit/theme/fonts/OFL.txt)。
+- **Kokoro-82M**（Apache-2.0）配音模型。本仓库不分发，第一次使用时下载到你的电脑上。Frisket 的旁白就是用它生成的。
 - **HyperFrames**、它的上游 skill 和无头 Chrome 在运行时由 `npx` 获取，各自适用其许可。

@@ -20,6 +20,10 @@ renders/
 **/formats/*/assets/kit/
 **/formats/*/voice/
 **/assets/sfx/
+**/assets/score/
+# HyperFrames studio caches
+**/.thumbnails/
+**/.waveform-cache/
 **/formats/*/assets/media/
 **/formats/*/assets/bgm/
 **/formats/*/_build/bgm-carve.json

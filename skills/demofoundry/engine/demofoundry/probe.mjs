@@ -97,6 +97,9 @@ for (const scene of job.scenes) {
     }
     return {duration: tl.duration(), spans};
   }, scene.id);
+  // sample to the scene's end, not to its last tween: a film that holds still at the end (a name on an end card)
+  // is still on screen, and its type is read there
+  const sampled = Math.max(duration, scene.duration || 0);
   for (const [a, b] of spans) motion.push([scene.start + a, scene.start + Math.max(b, a + .3)]);
   await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map(i => i.complete || new Promise(r => { i.onload = i.onerror = r; }))]));
   const flashes = await page.evaluate(({id, W, H}) => {
@@ -122,7 +125,7 @@ for (const scene of job.scenes) {
     return out;
   }, {id: scene.id, W, H});
   entries.push(...flashes.map(f => ({...f, t: Math.round((scene.start + f.t) * 1000) / 1000})));
-  if (job.type) for (let i = 0; i * job.type.step <= duration + 1e-6; i++) {
+  if (job.type) for (let i = 0; i * job.type.step <= sampled + 1e-6; i++) {
     const local = i * job.type.step;
     const got = await page.evaluate(({local, id, cats}) => {
       window.__timelines[id].seek(local, false);
@@ -180,7 +183,7 @@ for (const scene of job.scenes) {
     if (got.pieces.length) type.push({t: Math.round((scene.start + local) * 1000) / 1000, ...got});
   }
   const measure = Object.keys(rules.categories).length || (rules.subjects || []).length;
-  if (measure) for (let i = 0; i * step <= duration + 1e-6; i++) {
+  if (measure) for (let i = 0; i * step <= sampled + 1e-6; i++) {
     const local = i * step, t = scene.start + local;
     if (within(rules.skip, t)) continue;
     const boxes = await page.evaluate(({local, id, cats, W, H}) => {

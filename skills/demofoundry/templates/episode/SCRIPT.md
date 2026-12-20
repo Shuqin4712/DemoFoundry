@@ -13,9 +13,9 @@ Start from the selling point in `kit/PRODUCT.md` and its feature in `kit/map.jso
 
 ## Narration
 
-Budget about 2.4–2.9 words a second over the whole film; leave silent room for cursor work. Total <n> words, about <n> s.
+Density is what the picture explains, not the word count: never add words to fill time. Keep speech under about 3.5 words a second. Total <n> words, about <n> s.
 
-Order the rows problem → why this feature → steps → what you get → what you do with it.
+Think in the order problem → why this feature → steps → what you get → what you do with it. A stage the picture already proves gets no row, and no row sums up what was just seen.
 
 | Para | Words | Narration | What happens on screen (event level, recording second) | Why (what the viewer now understands) | Camera (subject, reason) |
 | --- | ---: | --- | --- | --- | --- |

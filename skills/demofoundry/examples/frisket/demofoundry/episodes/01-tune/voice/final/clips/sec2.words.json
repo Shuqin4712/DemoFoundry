@@ -1,0 +1,28 @@
+{
+ "words": [
+  {
+   "id": "w0",
+   "text": "Width.",
+   "start": 0.0,
+   "end": 0.34
+  },
+  {
+   "id": "w1",
+   "text": "Slant.",
+   "start": 0.9,
+   "end": 1.1
+  },
+  {
+   "id": "w2",
+   "text": "Optical",
+   "start": 1.38,
+   "end": 1.64
+  },
+  {
+   "id": "w3",
+   "text": "size.",
+   "start": 1.64,
+   "end": 2.1
+  }
+ ]
+}

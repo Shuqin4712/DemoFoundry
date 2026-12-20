@@ -7,10 +7,10 @@ DemoFoundry makes product explainer films: 30 to 60 seconds that make a product,
 [中文](README_CN.md) · Agent skills for Claude Code and Codex · Built on [HyperFrames](https://github.com/heygen-com/hyperframes) · Apache-2.0
 
 <p align="center">
-  <img src=".github/assets/orchard-command-palette.gif" alt="Orchard, episode 1: a card is selected, Command K opens the palette in a dark world, and the card moves itself" width="720">
+  <img src=".github/assets/frisket-tune.gif" alt="Frisket, episode 1: the Weight slider is dragged and the specimen thickens with it, then width, slant and optical size, in one held shot" width="720">
 </p>
 
-<p align="center"><sub>From Orchard episode 1 (32 s). Every frame is generated from code: no screen recording, no video editor.</sub></p>
+<p align="center"><sub>From Frisket episode 1 (28 s). Every frame is generated from code: no screen recording, no video editor.</sub></p>
 
 ## A video is done when it renders. Your product isn't.
 
@@ -25,10 +25,10 @@ DemoFoundry treats your explainer films as a codebase. Your UI is rebuilt once a
 | States you can't reach on camera | Not possible | Screenshots as images | Rebuilt, so any state can be shown |
 
 <p align="center">
-  <img src=".github/assets/orchard-redesign.gif" alt="The same seven seconds of one film, before and after the product was redesigned" width="800">
+  <img src=".github/assets/frisket-redesign.gif" alt="The same seconds of one film, before and after the product was redesigned: a dark interface, a wider inspector, a paper world" width="800">
 </p>
 
-<p align="center"><sub>One film, before and after a redesign: dark interface, wider columns, a renamed column. Nobody touched the film. The product's values changed in one file, and <code>df regen</code> redrew the series.</sub></p>
+<p align="center"><sub>One film, before and after a redesign: dark interface, a wider inspector, a renamed tab. Nobody touched the film. The product's values changed in one file, and <code>df regen</code> redrew the series.</sub></p>
 
 ## Three pillars
 
@@ -54,9 +54,9 @@ What has been tested, and what has not:
 | Claim | Where it stands |
 | --- | --- |
 | The interface is rebuilt precisely | With screenshots, Figma or the product's own CSS, measured to ±0.3 px where the evidence allows. A screen recording alone proves behaviour, not sizes: those components are marked "not exactly measured" |
-| A new voice keeps the film in sync | Tested on Orchard episode 1: another voice, 15 of 15 cues still on their word, `gen.py` untouched. A changed line of narration is not tested yet |
+| A new voice keeps the film in sync | Tested on the v0.1 worked example: another voice, 15 of 15 cues still on their word, `gen.py` untouched. A changed line of narration is not tested yet |
 | You can bring your own narration | Yes, as one audio file per paragraph today. It is cut at its real pauses and aligned word by word |
-| A redesign redraws every film | Tested on Orchard and on two test films of another product: one file of design values changed, one `df regen` |
+| A redesign redraws every film | Tested on Frisket's two films (`kit/variants/night.json`: a dark interface, a wider inspector, a renamed tab) and on two test films of another product: one file of design values changed, one `df regen` |
 
 The engine guards a floor: the interface looks like the product, pictures land on their words, everything that must be read can be read, the checks pass. Above that floor the agent designs each product's films its own way: the place, the type, the motion. Two products should not look like one template.
 
@@ -124,14 +124,14 @@ Before anything is rendered, `hyperframes check` and `df audit` look for still f
 
 ## Example
 
-[`skills/demofoundry/examples/orchard/`](skills/demofoundry/examples/orchard/) is a complete kit for Orchard, a made-up project tracker, with two finished episodes:
+[`skills/demofoundry/examples/frisket/`](skills/demofoundry/examples/frisket/) is a complete kit for Frisket, a made-up variable-font tool, with two finished episodes and a redesign to preview on them:
 
-| Episode | Selling point | Length |
+| Episode | What it is | Length |
 | --- | --- | --- |
-| [01 · Command palette](skills/demofoundry/examples/orchard/demofoundry/episodes/01-command-palette/) | Move any card without touching the mouse | 32 s |
-| [02 · Automations](skills/demofoundry/examples/orchard/demofoundry/episodes/02-automations/) | Reviews that start themselves, with one rule | 36 s |
+| [01 · Tune](skills/demofoundry/examples/frisket/demofoundry/episodes/01-tune/) | Product intro: drag the axes, keep the style, print the poster | 28 s |
+| [02 · Layouts](skills/demofoundry/examples/frisket/demofoundry/episodes/02-layouts/) | Tutorial: test the style in real pages and fix the overflow, reusing the first film's states | 28 s |
 
-Generate and render them yourself with `df gen` and `df render`; the [v0.1.0 release](https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0) has the earlier cuts. The agent reads this example before building your kit. It copies the patterns, not the look: every product gets its own.
+Generate and render them yourself with `df gen` and `df render`; `df regen` also draws both with `kit/variants/night.json`. The [v0.1.0 release](https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0) has the earlier example. The agent reads this example before building your kit. It copies the patterns, not the look: every product gets its own.
 
 ## The four skills
 
@@ -166,6 +166,6 @@ DemoFoundry is built on [HyperFrames](https://github.com/heygen-com/hyperframes)
 
 **Third-party material**
 
-- **DM Sans** (SIL Open Font License 1.1), bundled with the Orchard example. Licence in [`OFL.txt`](skills/demofoundry/examples/orchard/demofoundry/kit/theme/fonts/OFL.txt).
-- **Kokoro-82M** (Apache-2.0) voice model. Not distributed here: downloaded to your machine on first use. The Orchard narration was generated with it.
+- **Roboto Flex** (SIL Open Font License 1.1), cut to Latin and its four user axes, bundled with the Frisket example. Licence in [`OFL.txt`](skills/demofoundry/examples/frisket/demofoundry/kit/theme/fonts/OFL.txt).
+- **Kokoro-82M** (Apache-2.0) voice model. Not distributed here: downloaded to your machine on first use. The Frisket narration was generated with it.
 - **HyperFrames**, its upstream skills and headless Chrome are fetched by `npx` at run time and keep their own licences.

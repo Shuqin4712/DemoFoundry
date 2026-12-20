@@ -1,0 +1,100 @@
+[
+ {
+  "clip": "sec0",
+  "word": "Tight",
+  "word_t": 1.74,
+  "t": 1.49,
+  "what": "the headline pulls in to fit the frame"
+ },
+ {
+  "clip": "sec0",
+  "word": "On",
+  "word_t": 3.8,
+  "t": 3.8,
+  "what": "hard cut to the phone: the long word runs past its column"
+ },
+ {
+  "clip": "sec0",
+  "word": "breaks.",
+  "word_t": 4.58,
+  "t": 4.58,
+  "what": "the long word is marked"
+ },
+ {
+  "clip": "sec1",
+  "word": "Layouts",
+  "word_t": 5.86,
+  "t": 6.16,
+  "what": "the Layouts tab lights"
+ },
+ {
+  "clip": "sec1",
+  "word": "real",
+  "word_t": 7.3,
+  "t": 7.3,
+  "what": "the three pages light in turn"
+ },
+ {
+  "clip": "sec2",
+  "word": "article",
+  "word_t": 10.41,
+  "t": 10.36,
+  "what": "Web article opens; it fits"
+ },
+ {
+  "clip": "sec2",
+  "word": "poster.",
+  "word_t": 11.97,
+  "t": 11.92,
+  "what": "Poster opens; it fits"
+ },
+ {
+  "clip": "sec2",
+  "word": "phone",
+  "word_t": 12.89,
+  "t": 12.84,
+  "what": "Phone opens: the overflow"
+ },
+ {
+  "clip": "sec3",
+  "word": "Narrow",
+  "word_t": 14.5,
+  "t": 14.6,
+  "what": "the hand takes the Width knob"
+ },
+ {
+  "clip": "sec3",
+  "word": "fits.",
+  "word_t": 16.1,
+  "t": 16.1,
+  "what": "the word fits: the mark goes, the verdict turns to Fits"
+ },
+ {
+  "clip": "sec4",
+  "word": "Update",
+  "word_t": 17.89,
+  "t": 17.99,
+  "what": "Update style is clicked; the edited mark clears"
+ },
+ {
+  "clip": "sec4",
+  "word": "Export",
+  "word_t": 19.67,
+  "t": 19.77,
+  "what": "Export proofs is clicked"
+ },
+ {
+  "clip": "sec4",
+  "word": "every",
+  "word_t": 20.55,
+  "t": 20.51,
+  "what": "one proof a page fans out"
+ },
+ {
+  "clip": "sec4",
+  "word": "review.",
+  "word_t": 21.53,
+  "t": 21.53,
+  "what": "the toast: three proofs exported"
+ }
+]

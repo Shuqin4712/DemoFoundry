@@ -14,4 +14,7 @@ episodes/*/_build/runtime-state/
 episodes/*/publish/*.mp4
 episodes/*/publish/*.gif
 episodes/*/.hyperframes/
+# HyperFrames studio caches
+episodes/*/.thumbnails/
+episodes/*/.waveform-cache/
 __pycache__/

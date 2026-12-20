@@ -14,22 +14,22 @@ Draw it while understanding the product, beside `PRODUCT.md`, before the first c
 | Which episodes show a feature, which episode built each state | The product's words and how the narration names things |
 | What is seen but not understood (`unknown`) | |
 
-A selling point in `PRODUCT.md` names its feature: `**Feature.** \`move-card\` in \`map.json\``. Never write a path or an output in both.
+A selling point in `PRODUCT.md` names its feature: `**Feature.** \`test-layouts\` in \`map.json\``. Never write a path or an output in both.
 
 ## Format
 
 ```json
-{"screens":  {"board": {"name": "Sprint 14", "reach": "Projects in the sidebar", "evidence": "rec-01.mp4 0:04"}},
- "states":   {"palette.open": {"screen": "board", "ui": "palette", "evidence": "shots/palette-open.png", "made_in": "01-command-palette"}},
- "features": {"move-card": {"name": "Move any card without the mouse",
-                            "path": [["card.selected", "press ⌘K"], ["palette.open", "type move to review"], ["card.in-review", null]],
-                            "output": "The card is in In review. A toast reads \"ORC-142 moved to In review\"",
-                            "episodes": ["01-command-palette"]}},
- "unknown":  ["Cycles is in the sidebar; nothing shows what it does"]}
+{"screens":  {"layouts": {"name": "Layouts", "reach": "Layouts in the top bar", "evidence": "rec-02.mp4 0:03"}},
+ "states":   {"layouts.phone-over": {"screen": "layouts", "ui": "phone_article", "parts": ["overflow_mark"], "evidence": "shots/phone-over.png", "made_in": "02-layouts"}},
+ "features": {"test-layouts": {"name": "Catch overflow before it ships",
+                               "path": [["chip.verdicts", "Phone"], ["layouts.phone-over", "drag Width from 62 to 42"], ["layouts.phone-fits", null]],
+                               "output": "Every page says Fits; Headline Tight is 860 · 42 · −8 · 96",
+                               "episodes": ["02-layouts"]}},
+ "unknown":  ["The specimen's size (132 px) is shown; nothing shows how it changes"]}
 ```
 
-- **State ids** are `<component>.<condition>`: `palette.open`, `palette.filtered`, `card.in-review`. One state is one picture a viewer could point at.
-- **`ui`** is the function in `ui.py` that draws it, marked `@component` (from `demofoundry.productmap`). Leave it out until the component exists: the map then shows the state as not built. **`parts`** lists components an episode passes into it (an avatar in a chip). **`lib`** is its kit library when the kit has several.
+- **State ids** are `<component>.<condition>`: `layouts.phone-over`, `layouts.phone-fits`, `style.updated`. One state is one picture a viewer could point at.
+- **`ui`** is the function in `ui.py` that draws it, marked `@component` (from `demofoundry.productmap`). Leave it out until the component exists: the map then shows the state as not built. **`parts`** lists components an episode passes into it (an overflow mark on a phone). **`lib`** is its kit library when the kit has several.
 - **`evidence`** is where the state was seen: a screenshot, a recording and second, a Figma node, a source file. A state without one is marked `?` and is not rebuilt until it has one.
 - **`made_in`** is the episode that first built the state. Set it when you build; never change it after.
 - **Path steps** are `[state, action]`; the action is what the user does to reach the next state, in the UI's exact words, or `null` when the next state follows by itself.

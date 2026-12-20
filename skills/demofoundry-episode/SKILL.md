@@ -15,7 +15,7 @@ Run the engine as `uv run --locked --project <skills>/demofoundry/engine demofou
 1. `df status`. No studio: stop and hand over to the `demofoundry` skill.
 2. New episode: `df new-episode <slug> --mode review` (or `auto`). Default to `review`. The user picks the mode.
 3. Existing episode: read `episode.json`, then only the reference for its stage. Trust files over memory; do not read the whole repo.
-4. Before writing a script or `gen.py` for the first time in a session, read the Orchard episodes in `<skills>/demofoundry/examples/orchard/demofoundry/episodes/`: each is one selling point on a shared series.
+4. Before writing a script or `gen.py` for the first time in a session, read the Frisket episodes in `<skills>/demofoundry/examples/frisket/demofoundry/episodes/`: a product intro and a tutorial on one shared series.
 
 ## Modes
 
@@ -52,7 +52,7 @@ These and the floors in the `demofoundry` skill ("What must hold") are the rules
 - No hex value, size or interface word is typed in `gen.py`: they come from the kit's tokens, or the next redesign breaks the film.
 - Before changing anything, list the confirmed decisions it touches, and check them again afterwards.
 - Never tune a known mismatch until it passes. Report it.
-- A template here means this product's series. Never copy another product's look, opening, closing or cover, including Orchard's.
+- A template here means this product's series. Never copy another product's look, opening, closing or cover, including Frisket's.
 - Say before you spend: HeyGen allowance, paid APIs and paid music need the user's go-ahead in review mode. In auto mode use only the sources `demofoundry-audio` allows there.
 - Work one stage at a time. No parallel workers on one episode: they redraw shared elements differently.
 - Report checks separately. `hyperframes check`, `df audit`, your own measurements, user review and the film check do not stand in for each other.

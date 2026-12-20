@@ -6,9 +6,9 @@ The UI is code, so every subject's box is known. Shots are **computed** from tho
 
 ```python
 SHOT = {
-    'cards': lens.frame([ui.col_rect(COLS, i) for i in (1, 2)], RULES, text=ui.TEXT_BODY, fill=1.0, keep=ui.col_rect(COLS, 2), name='cards'),
-    'pal':   lens.frame(PAL_BOX, RULES, text=ui.TEXT_ROW, fill=.94, anchor='centre'),   # shown with lens.held, above the dark world
-    'move':  lens.frame([...], RULES, within=(120, 60, 1680, 800)),   # leave the bottom band for a toast
+    'drag':   lens.frame([HERO_PART, ui.axes_rect()], RULES, text=ui.TEXT_UI, fill=.98),
+    'fix':    lens.frame([PHONE_LINE, ui.axis_rect(0), ui.axis_rect(1)], RULES, text=ui.TEXT_UI, fill=.98, keep=ui.axis_rect(1), name='fix'),
+    'poster': lens.frame(POSTER, RULES, fill=.9, within=(60, 54, 1180, 972)),   # leave the right side for a toast
 }
 ```
 
@@ -38,4 +38,4 @@ A dialog over a covered world often needs its own move: the whole of it first, t
 
 The rig is real 3D: `#es-cam` → `#es-orbit` (tilt, turn, zoom) → `#es-world` → layers with `translateZ`. `lens.project` gives where any world point lands on screen, matching Chrome to 0.1 px. Use it for labels, pins and cursor targets in any shot.
 
-A layer under `overflow: hidden` or a `filter` flattens its 3D. Apply a blur only while the board is flat behind an overlay, and set `filter: none` after.
+A layer under `overflow: hidden` or a `filter` flattens its 3D. Apply a blur only while the interface is flat behind an overlay, and set `filter: none` after.

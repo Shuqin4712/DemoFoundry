@@ -1,0 +1,57 @@
+{
+ "voice": "Kokoro af_bella (af_bella)",
+ "speed": 1.0,
+ "dash_pause_ms": 200,
+ "end_hold_after_cta": 2.0,
+ "total": 28.32,
+ "clips": [
+  {
+   "clip": "sec0",
+   "start": 1.4,
+   "dur": 4.639,
+   "end": 6.039,
+   "gap_before": 1.4,
+   "gap_reason": "the headline tunes itself in"
+  },
+  {
+   "clip": "sec1",
+   "start": 6.64,
+   "dur": 3.743,
+   "end": 10.383,
+   "gap_before": 0.6,
+   "gap_reason": "the window has built around the sheet"
+  },
+  {
+   "clip": "sec2",
+   "start": 10.78,
+   "dur": 2.565,
+   "end": 13.345,
+   "gap_before": 0.4,
+   "gap_reason": "the weight drag lands"
+  },
+  {
+   "clip": "sec3",
+   "start": 14.15,
+   "dur": 3.049,
+   "end": 17.199,
+   "gap_before": 0.8,
+   "gap_reason": "the last axis lands"
+  },
+  {
+   "clip": "sec4",
+   "start": 18.4,
+   "dur": 4.181,
+   "end": 22.581,
+   "gap_before": 1.2,
+   "gap_reason": "the style lands in My styles"
+  },
+  {
+   "clip": "sec5",
+   "start": 24.18,
+   "dur": 2.143,
+   "end": 26.323,
+   "gap_before": 1.6,
+   "gap_reason": "the wall settles"
+  }
+ ]
+}

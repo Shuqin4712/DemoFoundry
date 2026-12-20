@@ -47,13 +47,13 @@ jobs:
 
       # Runs first: the first hyperframes check downloads headless Chrome and puppeteer-core,
       # which the browser tests below need.
-      - name: Orchard regenerates and passes hyperframes check
+      - name: Frisket regenerates and passes hyperframes check
         shell: bash
         run: |
           set -euo pipefail
           engine="$GITHUB_WORKSPACE/$ENGINE"
-          work="$RUNNER_TEMP/orchard"
-          cp -R skills/demofoundry/examples/orchard "$work"
+          work="$RUNNER_TEMP/frisket"
+          cp -R skills/demofoundry/examples/frisket "$work"
           cd "$work"
           for ep in demofoundry/episodes/*/; do
             ep="${ep%/}"
@@ -63,7 +63,7 @@ jobs:
             echo "::endgroup::"
           done
 
-      - name: Unit tests, Orchard byte regression, browser audit
+      - name: Unit tests, Frisket byte regression, browser audit
         env:
           DF_HF_CHECK: "1"
         run: uv run --locked --project ${{ env.ENGINE }} python -m unittest discover -s tests -v

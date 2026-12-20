@@ -1,0 +1,63 @@
+{
+ "engine": "kokoro",
+ "voice_id": "af_bella",
+ "voice_name": "Kokoro af_bella",
+ "speed": 1.0,
+ "dash_pause_ms": 200,
+ "end_hold": 2.0,
+ "aliases": {
+  "frisk it": "Frisket"
+ },
+ "paragraphs": {
+  "p0": "Headline Tight looks right on the specimen. On a phone, it breaks.",
+  "p1": "Layouts sets your style in real pages before anything ships.",
+  "p2": "The article fits. So does the poster. The phone doesn't.",
+  "p3": "Narrow the width until the long word fits.",
+  "p4": "Update style keeps it. Export proofs sends every page for review.",
+  "p5": "Frisket. Tune the type you have."
+ },
+ "clips": [
+  {
+   "clip": "sec0",
+   "para": "p0",
+   "text": "Headline Tight looks right on the specimen. On a phone, it breaks.",
+   "gap_before": 1.3,
+   "gap_reason": "the headline runs off and is pulled back"
+  },
+  {
+   "clip": "sec1",
+   "para": "p1",
+   "text": "Layouts sets your style in real pages before anything ships.",
+   "gap_before": 0.5,
+   "gap_reason": "the phone overflow has been seen"
+  },
+  {
+   "clip": "sec2",
+   "para": "p2",
+   "text": "The article fits. So does the poster. The phone doesn't.",
+   "gap_before": 0.5,
+   "gap_reason": "the pages arrive"
+  },
+  {
+   "clip": "sec3",
+   "para": "p3",
+   "text": "Narrow the width until the long word fits.",
+   "gap_before": 0.6,
+   "gap_reason": "the overflow is read"
+  },
+  {
+   "clip": "sec4",
+   "para": "p4",
+   "text": "Update style keeps it. Export proofs sends every page for review.",
+   "gap_before": 1.0,
+   "gap_reason": "the word fits"
+  },
+  {
+   "clip": "sec5",
+   "para": "p5",
+   "text": "Frisket. Tune the type you have.",
+   "gap_before": 1.3,
+   "gap_reason": "the proofs land"
+  }
+ ]
+}

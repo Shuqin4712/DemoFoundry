@@ -1,9 +1,0 @@
-{
-  "cover": {
-    "kicker": "Orchard · Command palette",
-    "headline": "Move any card without the mouse",
-    "still": "../../episodes/01-command-palette/publish/still.jpg"
-  },
-  "clip": {"start": 12.4, "end": 24.9},
-  "gif": {"start": 14.0, "end": 20.2}
-}

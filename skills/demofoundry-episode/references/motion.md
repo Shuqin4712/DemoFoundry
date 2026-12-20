@@ -8,16 +8,16 @@ Read upstream `hyperframes/references/motion.md` for motion craft in general: ea
 - **Exit decides entry.** Same axis, same direction, matched speed, cut mid-motion on both sides. On Z, the sign of the scale change must match.
 - **Carry the eye.** A cursor mid-path, a node that docks, a frame that flies into its slot. Never crossfade between scenes.
 - **The click causes the next thing, on the same frame.** A menu opens, typing starts, a node appears.
-- **No idle motion.** No breathing, floating or pulsing loops; only the place's own light may drift (`light.sway`). Every stretch is owned by one of five routes:
+- **Every motion has a reason.** No breathing, floating or pulsing loops; only the place's own light may drift (`light.sway`). Motion that does not serve what the viewer is watching gets in its way, so moving is never the default. What moves is one of five routes:
   - staged reveals
   - a camera with intent
   - the product UI acting
   - an animated sequence
   - a cursor-led action
 
-  Pause at any second, and something meaningful is mid-flight. If not, fix the script, not the motion.
+  Pause at any second: whatever is moving, you can say why. A continuous operation (a drag, typing, a value changing) is the motion; the camera holds still while it happens, and several operations in one panel happen in one locked shot, not a cut or a move each. A hold while the viewer reads or watches the product act is not a stall. A stretch where nothing happens and nothing is being read is fixed in the script, not with motion.
 - **Stillness before the payoff:** 0.3–0.75 s between the action and its result.
-- **Transitions with a cause, named in the series.** Every change of view is caused by something on screen: a click opens a sheet and the camera follows it, the narration names the next place and the camera travels there, a result is carried into the next view. The series defines three to five of them once, with fixed durations and eases (Orchard's `enter_focus`, `leave_focus`, `isolate`, `spotlight`, plus opening and closing), and episodes call those instead of writing camera moves with their own timings. No crossfade between scenes; hard cuts at most a third of scene changes. ③ is the default boundary between separate scenes.
+- **Transitions with a cause, named in the series.** Every change of view is caused by something on screen: a click opens a sheet and the camera follows it, the narration names the next place and the camera travels there, a result is carried into the next view. The series defines three to five of them once, with fixed durations and eases (Frisket's `plate_in`, `plate_out`, `assemble`, `isolate`, `rejoin`, plus opening and closing), and episodes call those instead of writing camera moves with their own timings. No crossfade between scenes; hard cuts at most a third of scene changes. ③ is the default boundary between separate scenes.
 - **Similar things share one ease and duration.** No bounce or elastic on UI.
 
 ## Premium, the way that worked

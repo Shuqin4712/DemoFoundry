@@ -1,0 +1,83 @@
+{
+  "holds": [
+    [
+      24.4,
+      27.7,
+      "the product's name and line hold"
+    ]
+  ],
+  "categories": {
+    "node": [
+      "#w-insp",
+      "#w-canvas",
+      "#w-side",
+      "#w-top"
+    ],
+    "page": [
+      "#web",
+      "#pp",
+      "#ph"
+    ],
+    "mark": [
+      "#ov"
+    ],
+    "proof": [
+      ".fr-proof"
+    ],
+    "toast": [
+      "#toast"
+    ]
+  },
+  "allow": [
+    [
+      "node",
+      "page"
+    ],
+    [
+      "node",
+      "mark"
+    ],
+    [
+      "page",
+      "mark"
+    ]
+  ],
+  "skip": [],
+  "peripheral": [],
+  "subjects": [
+    [
+      4.0,
+      5.4,
+      [
+        "ph"
+      ]
+    ],
+    [
+      20.6,
+      22.4,
+      [
+        "pr0",
+        "pr1",
+        "pr2"
+      ]
+    ]
+  ],
+  "min_area": 300,
+  "bleed": [
+    "h0"
+  ],
+  "covered": [
+    [
+      22.9,
+      27.7,
+      "the closing poster covers the window; the name and line land on it"
+    ]
+  ],
+  "off_centre": [
+    [
+      4.0,
+      5.4,
+      "the phone runs off the bottom of the frame: the shot is its headline and its verdict"
+    ]
+  ]
+}

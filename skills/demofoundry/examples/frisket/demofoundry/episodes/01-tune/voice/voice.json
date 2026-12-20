@@ -1,0 +1,63 @@
+{
+ "engine": "kokoro",
+ "voice_id": "af_bella",
+ "voice_name": "Kokoro af_bella",
+ "speed": 1.0,
+ "dash_pause_ms": 200,
+ "end_hold": 2.0,
+ "aliases": {
+  "frisk it": "Frisket"
+ },
+ "paragraphs": {
+  "p0": "A variable font holds hundreds of styles. Most people use three of them.",
+  "p1": "In Frisket, drag a slider and the letters change as you go.",
+  "p2": "Width. Slant. Optical size.",
+  "p3": "When it looks right, Save as style and give it a name.",
+  "p4": "Export poster turns it into a specimen the whole team can pin up.",
+  "p5": "Frisket. Tune the type you have."
+ },
+ "clips": [
+  {
+   "clip": "sec0",
+   "para": "p0",
+   "text": "A variable font holds hundreds of styles. Most people use three of them.",
+   "gap_before": 1.4,
+   "gap_reason": "the headline tunes itself in"
+  },
+  {
+   "clip": "sec1",
+   "para": "p1",
+   "text": "In Frisket, drag a slider and the letters change as you go.",
+   "gap_before": 0.6,
+   "gap_reason": "the window has built around the sheet"
+  },
+  {
+   "clip": "sec2",
+   "para": "p2",
+   "text": "Width. Slant. Optical size.",
+   "gap_before": 0.4,
+   "gap_reason": "the weight drag lands"
+  },
+  {
+   "clip": "sec3",
+   "para": "p3",
+   "text": "When it looks right, Save as style and give it a name.",
+   "gap_before": 0.8,
+   "gap_reason": "the last axis lands"
+  },
+  {
+   "clip": "sec4",
+   "para": "p4",
+   "text": "Export poster turns it into a specimen the whole team can pin up.",
+   "gap_before": 1.2,
+   "gap_reason": "the style lands in My styles"
+  },
+  {
+   "clip": "sec5",
+   "para": "p5",
+   "text": "Frisket. Tune the type you have.",
+   "gap_before": 1.6,
+   "gap_reason": "the wall settles"
+  }
+ ]
+}

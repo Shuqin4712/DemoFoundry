@@ -1,0 +1,87 @@
+{
+  "holds": [
+    [
+      25.0,
+      28.3,
+      "the product's name and line hold"
+    ]
+  ],
+  "categories": {
+    "node": [
+      "#w-insp",
+      "#w-canvas",
+      "#w-side",
+      "#w-top"
+    ],
+    "sheet": [
+      ".fr-pop"
+    ],
+    "row": [
+      "#new-row"
+    ],
+    "poster": [
+      ".fr-poster"
+    ],
+    "toast": [
+      "#toast"
+    ]
+  },
+  "allow": [
+    [
+      "node",
+      "sheet"
+    ],
+    [
+      "node",
+      "row"
+    ]
+  ],
+  "skip": [],
+  "peripheral": [],
+  "subjects": [
+    [
+      7.6,
+      13.2,
+      [
+        "w-insp"
+      ]
+    ],
+    [
+      19.6,
+      21.2,
+      [
+        "po"
+      ]
+    ],
+    [
+      22.4,
+      23.5,
+      [
+        "po",
+        "pw0",
+        "pw1",
+        "pw2"
+      ]
+    ]
+  ],
+  "min_area": 300,
+  "covered": [
+    [
+      23.6,
+      28.3,
+      "the closing poster covers the window; the name and line land on it"
+    ]
+  ],
+  "off_centre": [
+    [
+      7.6,
+      13.2,
+      "the inspector sits right of the letters it moves and runs off the bottom: the shot is its sliders"
+    ],
+    [
+      19.6,
+      21.2,
+      "the poster sits left: the toast has the right side"
+    ]
+  ]
+}

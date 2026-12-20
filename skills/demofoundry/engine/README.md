@@ -20,6 +20,7 @@ Shared by the four DemoFoundry skills, which run it as `demofoundry <command>`. 
 | `recording` | Index a product screen recording; crop evidence frames |
 | `refprofile` | Measure screenshots into JSON |
 | `kit` | Start a library, regenerate proof pages from `ui.py`, record QC, scope product CSS |
+| `productmap` | The product's map (`kit/map.json`): features as paths of interface states, the component catalog, what each episode reused |
 | `init`, `doctor`, `episode`, `status` | Create a studio, check the machine, open episodes (`new-episode`), report progress |
 | `gate` | Stages and checkpoints (`episode`) |
 | `check`, `audit`, `compare` | `hyperframes check`; picture audits, the film's type among them; film frames beside screenshots of the real product in the same state |

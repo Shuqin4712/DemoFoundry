@@ -1,0 +1,49 @@
+# The product's map
+
+`kit/map.json` is what the product can do, drawn as its interface: **states** (a component in one condition, on one screen, with its evidence) and **features** (a path through states, each step with the action that leads on). An episode walks the path of one feature. `df kit map` prints it with what is built; read it first whenever you start on this product, before `ui.py` or any episode.
+
+Draw it while understanding the product, beside `PRODUCT.md`, before the first component. It grows with every episode.
+
+## What goes where
+
+| `map.json` (facts the interface shows) | `PRODUCT.md` (understanding) |
+| --- | --- |
+| Screens, how each is reached | Who uses the product, what for |
+| States, each with its component and evidence | Each selling point's problem and why this feature |
+| Each feature's path, with UI text exact, and its output | What the user does with the result ("then") |
+| Which episodes show a feature, which episode built each state | The product's words and how the narration names things |
+| What is seen but not understood (`unknown`) | |
+
+A selling point in `PRODUCT.md` names its feature: `**Feature.** \`move-card\` in \`map.json\``. Never write a path or an output in both.
+
+## Format
+
+```json
+{"screens":  {"board": {"name": "Sprint 14", "reach": "Projects in the sidebar", "evidence": "rec-01.mp4 0:04"}},
+ "states":   {"palette.open": {"screen": "board", "ui": "palette", "evidence": "shots/palette-open.png", "made_in": "01-command-palette"}},
+ "features": {"move-card": {"name": "Move any card without the mouse",
+                            "path": [["card.selected", "press ⌘K"], ["palette.open", "type move to review"], ["card.in-review", null]],
+                            "output": "The card is in In review. A toast reads \"ORC-142 moved to In review\"",
+                            "episodes": ["01-command-palette"]}},
+ "unknown":  ["Cycles is in the sidebar; nothing shows what it does"]}
+```
+
+- **State ids** are `<component>.<condition>`: `palette.open`, `palette.filtered`, `card.in-review`. One state is one picture a viewer could point at.
+- **`ui`** is the function in `ui.py` that draws it, marked `@component` (from `demofoundry.productmap`). Leave it out until the component exists: the map then shows the state as not built. **`parts`** lists components an episode passes into it (an avatar in a chip). **`lib`** is its kit library when the kit has several.
+- **`evidence`** is where the state was seen: a screenshot, a recording and second, a Figma node, a source file. A state without one is marked `?` and is not rebuilt until it has one.
+- **`made_in`** is the episode that first built the state. Set it when you build; never change it after.
+- **Path steps** are `[state, action]`; the action is what the user does to reach the next state, in the UI's exact words, or `null` when the next state follows by itself.
+
+## Drawing it from what is in reach
+
+- **A URL or the running product:** the navigation, menus and dialogs give the screens; each feature you walk gives its states in order. Screenshot each state as its evidence.
+- **The product's source:** routes give the screens, component names give candidate `ui` names, UI strings give the exact action words. Source shows what can exist, not what users do: the features still come from the user or the docs.
+- **A recording:** each pause on a new picture is a state; note the second as evidence. A recording proves behaviour, not size: those components will be built to `behaviour` precision.
+
+In review mode, show the user the features (`df kit map`) with the selling points and agree them before an episode starts.
+
+## What is checked
+
+`df kit check` fails when the map is wrong: a state on a screen that does not exist, a path through a state that does not exist, an episode that does not exist, or a `gen.py` that draws a component no state names. A state that is not built yet is not wrong: the map shows it as `✗`.
+
+`df kit map --episode <ep>` says what an episode showed: its states and components, new and reused. Put that line in the episode's report.

@@ -2,14 +2,14 @@
 
 ## Message
 
-Start from the selling point in `kit/PRODUCT.md`. Its problem, path, output and "then" are the spine of the film.
+Start from the selling point in `kit/PRODUCT.md` and its feature in `kit/map.json` (`df kit map`). Its problem, path, output and "then" are the spine of the film.
 
 - Message, in the viewer's words: <one line; every step on screen should support it>
 - Audience, and what they already know: <who>
 - Angle, the one real task that proves it: <task>
 - Story: <hook + fix / samples first / result first / hook + recall / one through-story>, because <reason>
 - Demo case, and why it shows the feature clearly: <case>
-- Selling point in `kit/PRODUCT.md`: <its heading>
+- Selling point in `kit/PRODUCT.md`: <its heading>; feature in `kit/map.json`: <its id>
 
 ## Narration
 

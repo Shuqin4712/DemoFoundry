@@ -27,7 +27,7 @@ Run the engine as `uv run --locked --project <skills>/demofoundry/engine demofou
 
 | Stage | Do | Read | Checkpoint (review mode) |
 | --- | --- | --- | --- |
-| `script` | Start from the episode's selling point in `kit/PRODUCT.md` (missing: `demofoundry-kit`, Understand, first), read the recording, set the message, write `SCRIPT.md` with its explanatory motion and cues | [script.md](references/script.md) | `script` |
+| `script` | Start from the episode's selling point in `kit/PRODUCT.md` and its feature in `df kit map` (missing: `demofoundry-kit`, Understand, first), read the recording, set the message, write `SCRIPT.md` with its explanatory motion and cues | [script.md](references/script.md) | `script` |
 | `kit` | `df kit check <libs>` for what the script needs; anything missing or failing goes to `demofoundry-kit`. Note libraries it lists as not exactly measured and tell the user when you show the film | `kit/README.md` | |
 | `voice` | Get narration, align, lay out. Do it with `demofoundry-audio` | `demofoundry-audio` | `voice` |
 | `visuals` | Write `gen.py` on the series, look at contact sheets, cue interface sound; music with `demofoundry-audio`. First episode: design the series with `demofoundry-kit` | [visuals.md](references/visuals.md), [camera.md](references/camera.md), [motion.md](references/motion.md), [techniques.md](references/techniques.md), [intro-outro.md](references/intro-outro.md) | `look`, first episode only |

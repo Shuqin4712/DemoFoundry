@@ -8,7 +8,9 @@ license: Apache-2.0
 
 The kit is everything about one product that its films share, in `demofoundry/kit/`. Built once, it grows by episode: rebuild only what the current episode uses. The worked example is `<skills>/demofoundry/examples/orchard/demofoundry/kit/`.
 
-**Understanding** (`PRODUCT.md`) says who uses the product, what for, and its **selling points**: each one a problem, the path through the UI that solves it, what comes out and what the user does with it next. Every episode is one selling point. Nothing else in the kit is started before this file exists.
+**Understanding** (`PRODUCT.md`) says who uses the product, what for, and its **selling points**: each one a problem, why this feature, and what the user does with the result next. Every episode is one selling point. Nothing else in the kit is started before this file exists.
+
+**The map** (`map.json`) is what the product can do, drawn as its interface: each feature a path through **states** (a component in one condition, with its evidence), and which episode built each state. `df kit map` prints it with what is built and lists every component with the states that show it: read it first, before `ui.py` or any episode ([map.md](references/map.md)).
 
 **Tokens** (`tokens.json`) hold the product's colours, sizes and words, once. CSS, `ui.py`, the series and every episode read them, so a redesign is an edit there ([components.md](references/components.md)).
 
@@ -22,16 +24,16 @@ The kit is everything about one product that its films share, in `demofoundry/ki
 
 ## Understand
 
-Before any component or script: `df status` says whether `kit/PRODUCT.md` exists. If not, or if it lacks the selling point at hand, read [product.md](references/product.md), look at what is in reach, ask for sources and capabilities (or collect them: [capture.md](references/capture.md)), and write or update `PRODUCT.md`. In review mode the user agrees the selling points and their order before an episode starts.
+Before any component or script: `df status` says whether `kit/PRODUCT.md` exists. If not, or if it lacks the selling point at hand, read [product.md](references/product.md), look at what is in reach, ask for sources and capabilities (or collect them: [capture.md](references/capture.md)), and write or update `PRODUCT.md` and `map.json` together. In review mode the user agrees the selling points, their features and their order before an episode starts.
 
 ## Build
 
-1. **List what is needed.** From the selling point's path in `PRODUCT.md` and the episode's `SCRIPT.md`, list components and states. `df kit check <libs>` shows what is missing or failing.
+1. **List what is needed.** `df kit map` shows the episode's feature path and which of its states are not built (`✗`) or have no evidence (`?`); the episode's `SCRIPT.md` may add states the problem needs. Add them to the map first. `df kit check <libs>` shows what is missing or failing.
 2. **Collect evidence.** Best first: product source or Figma, then screenshots, then recording. How to get each, including from a browser, a desktop app or the product's repo, and what you may collect without asking: [capture.md](references/capture.md). Where it goes and which source governs what: [evidence.md](references/evidence.md). Figma values: [figma.md](references/figma.md).
 3. **Start a library.** `df kit new <lib>`. One library per product area.
 4. **Build.** Put the product's values in `tokens.json`, then normalise into CSS and `ui.py`, with anchors and depth. Read [components.md](references/components.md).
 5. **Prove.** `df kit proof <lib>`, serve with `df serve`, and check the way the evidence demands. Read [qc.md](references/qc.md). Screenshot measuring: read [measurement.md](references/measurement.md) first.
-6. **Record.** `df kit record <lib> --evidence ... --qc ... --precision ...` (a pass is checked against the proof page), then update `kit/README.md`.
+6. **Record.** `df kit record <lib> --evidence ... --qc ... --precision ...` (a pass is checked against the proof page), then update `kit/README.md`, and in `map.json` give each state you built its `ui` and `made_in`. Mark every function that returns markup `@component`.
 
 ## Hard rules
 

@@ -29,15 +29,15 @@ When asked for a more premium feel, these were accepted:
 - a soft glow in the result's dominant colour behind the node as the result lands
 - very slow background light and fixed-seed film grain, at low strength
 
-These were rejected: a tilted 2.5D platform under operation segments, side-rotating results, glass highlights on cards, and a WebGL denoise reveal. Big moves go to a few highlight moments only.
+For that product these were dropped: a tilted 2.5D platform under operation segments, side-rotating results, glass highlights on cards, and a WebGL denoise reveal. They are a record of one film's taste, not a ban: another product may want any of them. What decides is whether the interface can still be read while it moves.
 
 ## Where 3D goes
 
-Interface is shown flat. 3D is for an exploded view that explains structure, and for depth between flat layers (a card lifted toward the camera, its shadow growing). A tilted window makes every word smaller and teaches nothing; HyperFrames' own launch rules say the same.
+Interface the viewer must read is shown flat: a tilted window makes every word smaller, and reading is a floor. Around that, 3D is open: an exploded view that explains structure, depth between flat layers (a card lifted toward the camera, its shadow growing), a world built in three.js or on the GPU behind the interface, a camera that travels through a scene before it lands flat on the product.
 
 ## Signature motion
 
-Four motions do what a recording cannot. They are the film's highlights, each with one job. Their eases and durations are fixed parameters; the agent decides only when to use them. Kit components carry `data-depth` so they can come apart.
+Four motions do what a recording cannot. They are the film's highlights, each with one job. Their eases and durations below are tuned defaults: start from them, change them when the product's own motion is different, and invent others when none fits. Kit components carry `data-depth` so they can come apart.
 
 | Motion | Job | Rules |
 | --- | --- | --- |

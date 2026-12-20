@@ -8,7 +8,7 @@ license: Apache-2.0
 
 The kit is everything about one product that its films share, in `demofoundry/kit/`. Built once, it grows by episode: rebuild only what the current episode uses. The worked example is `<skills>/demofoundry/examples/orchard/demofoundry/kit/`.
 
-**Understanding** (`PRODUCT.md`) says who uses the product, what for, and its **selling points**: each one a problem, why this feature, and what the user does with the result next. Every episode is one selling point. Nothing else in the kit is started before this file exists.
+**Understanding** (`PRODUCT.md`) says who uses the product, what for, and its **selling points**: each one a problem, why this feature, and what the user does with the result next. Every episode is one selling point, except a product intro, which shows the strongest few in a row. Nothing else in the kit is started before this file exists.
 
 **The map** (`map.json`) is what the product can do, drawn as its interface: each feature a path through **states** (a component in one condition, with its evidence), and which episode built each state. `df kit map` prints it with what is built and lists every component with the states that show it: read it first, before `ui.py` or any episode ([map.md](references/map.md)).
 

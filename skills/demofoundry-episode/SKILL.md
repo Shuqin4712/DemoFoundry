@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # DemoFoundry · Episode
 
-One episode is one HyperFrames project in `demofoundry/episodes/<NN>-<slug>/`. It explains one feature of the product, in 30 to 60 seconds. One recording makes one episode. What every film of the product shares (look, framing rules, opening, closing) is in the kit's `kit/series.py`; the episode writes only its selling point.
+One episode is one HyperFrames project in `demofoundry/episodes/<NN>-<slug>/`. It explains one selling point of the product (a product intro: the two or three that make it worth trying), in 30 to 60 seconds. One recording makes one episode. What every film of the product shares (look, framing rules, opening, closing) is in the kit's `kit/series.py`; the episode writes only its selling point.
 
 Run the engine as `uv run --locked --project <skills>/demofoundry/engine demofoundry <command>`, where `<skills>` is `.claude/skills` or `.agents/skills`. Below, `df` stands for that prefix.
 

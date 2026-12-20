@@ -1,16 +1,23 @@
-# DemoFoundry
+<h1 align="center">DemoFoundry</h1>
 
-**产品改了，片子跟着改。**
+<p align="center"><b>产品改了，片子跟着改。</b></p>
 
-DemoFoundry 做产品讲解片：30 到 60 秒，让人看懂一个产品或它的一个功能，画面用的是产品真实的界面。可以是教程、功能讲解，也可以是产品简介。产品变了，片子跟着变。
-
-[English](README.md) · 一组 agent skill，支持 Claude Code 和 Codex · 基于 [HyperFrames](https://github.com/heygen-com/hyperframes) · Apache-2.0
+<p align="center">一组给 Claude Code 和 Codex 用的 agent skill，用来做产品讲解片：<br>30 到 60 秒，用产品真实的界面，让人看懂一个产品或它的一个功能。</p>
 
 <p align="center">
-  <img src=".github/assets/frisket-tune.gif" alt="Frisket 第一集：拖动 Weight 滑条，样张随之变粗，接着在同一个镜头里调宽度、斜度和光学尺寸" width="720">
+  <a href="https://github.com/Shuqin4712/DemoFoundry/actions/workflows/ci.yml"><img src="https://github.com/Shuqin4712/DemoFoundry/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/Shuqin4712/DemoFoundry/releases"><img src="https://img.shields.io/github/v/release/Shuqin4712/DemoFoundry" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0"></a>
+  <a href="https://github.com/heygen-com/hyperframes"><img src="https://img.shields.io/badge/built%20on-HyperFrames-black" alt="HyperFrames"></a>
 </p>
 
-<p align="center"><sub>取自 Frisket 示例第一集（共 28 秒）。每一帧都由代码生成：没有录屏，也没用剪辑软件。</sub></p>
+<p align="center">
+  <img src=".github/assets/frisket-film.gif" alt="Frisket 第一集的精剪：标题和样张一起变换字形，窗口围着样张搭起来，拖动滑条字就变粗，保存时整个场景翻成红色，最后印出一组海报" width="800">
+</p>
+
+<p align="center"><sub>Frisket 示例第一集的精剪，原片 28 秒，带旁白。每一帧都由代码生成：没有录屏，也没用剪辑软件。</sub></p>
+
+<p align="center"><a href="#安装">安装</a> · <a href="#怎么用">怎么用</a> · <a href="#示例">示例</a> · <a href="#原理">原理</a> · <a href="#限制">限制</a> · <a href="README.md">English</a></p>
 
 ## 视频渲染完就定型了，产品不会
 
@@ -25,40 +32,10 @@ DemoFoundry 把产品讲解片当成一个代码库来维护。界面一次性�
 | 录不到的状态 | 做不到 | 截图当图片贴 | 界面是重建的，任何状态都能摆出来 |
 
 <p align="center">
-  <img src=".github/assets/frisket-redesign.gif" alt="同一支片子的同样几秒：产品改版前和改版后（深色界面、更宽的检查器、纸张背景）" width="800">
+  <img src=".github/assets/frisket-redesign.gif" alt="同一支片子正在播放，一条分界线左右扫过：左边是改版前的浅色界面，右边是改版后的深色界面，两边动作完全同步" width="800">
 </p>
 
-<p align="center"><sub>同一支片子，产品改版前后：深色界面、更宽的右侧面板、改了名的标签页。没有人动过片子，只在一个文件里改了产品的设计值，<code>df regen</code> 就重画了整个系列。</sub></p>
-
-## 三根支柱
-
-**1. 产品包取自真实来源，并证明它忠实。** · *已能用*
-产品包从你的 Figma、源码或录屏建出来。每个组件都要过一张对照证据的验收页（证据允许时精确到 ±0.3 px），`df compare` 把成片和真实产品并排对比。下一步：用 HyperFrames `diff` 和 `compare` 把每个组件和真实截图逐个打分。
-
-**2. 改一处，整个系列重新生成。** · *已能用*
-产品的颜色、字体、尺寸和界面文字只写在 `kit/tokens.json` 一个文件里，其他地方都从它读取。`df regen` 重画每一集，并逐集给出结论：没变、已更新、某个镜头为了让文字可读而推近了，或者旁白还在说产品已经不用的词，并列出要重录的句子。放在 `kit/variants/` 里的改版会在同一次运行里画在每支片子旁边，和原片逐帧对齐，上线前先预览。下一步：同一条命令里直接重录这些句子。
-
-**3. 从发布到单集草稿。** · *计划中*
-把一个 PR 或一份 changelog 交给 agent，它找到改动的功能，起草一集，然后和其他集一样走审阅卡点。
-
-渲染和检查由 HyperFrames 完成，DemoFoundry 负责导演：每支片子由产品里的一个真实物件贯穿始终，发生在专为这个产品设计的场景里，镜头由界面自身的几何算出来。
-
-## 为什么做这个
-
-DemoFoundry 起源于给一家公司的产品做教程视频。那时每一集要好几天：录屏、剪辑、配音，界面一改又得重来。另一款工具的产品片让人看到，讲软件的片子可以好看得多；问题就变成了，怎样不用每集花好几天也能做到。
-
-后来一集缩短到一个下午。做成 agent skill 之后，给一个 agent 从没见过的产品做第一集，只用一段话加一个网址，大约 26 分钟。
-
-哪些已经验证，哪些还没有：
-
-| 说法 | 现状 |
-| --- | --- |
-| 精准还原界面 | 有截图、Figma 或产品自己的 CSS 时，在证据允许的地方测量到 ±0.3 px。只有录屏时，只能证明行为对，尺寸会标为「未精确测量」 |
-| 换配音，画面仍然对齐 | 在 v0.1 的示例上验证过：换了一个声音，15 个卡点全部仍在各自的词上，`gen.py` 没动。改一句台词还没测试 |
-| 可以用自己的配音 | 可以，目前要每段一个音频文件。会在真实停顿处切开，逐词对齐 |
-| 一次改版，重画所有片子 | 在 Frisket 的两支片子（`kit/variants/night.json`：深色界面、更宽的检查器、改名的标签页）和另一个产品的两支测试片上验证过：改一个设计值文件，跑一次 `df regen` |
-
-引擎只守底线：界面和产品一致，画面落在旁白的词上，该看清的字都看得清，检查全部通过。底线之上，由 agent 为每个产品自己设计片子：场景、字、动效。两个产品的片子不该像同一个模板出来的。
+<p align="center"><sub>同一支片子，产品改版前后同步播放：深色界面、更宽的右侧面板、改了名的标签页，连场景也换了。没有人动过片子，只在一个文件里改了产品的设计值，<code>df regen</code> 就重画了整个系列。</sub></p>
 
 ## 安装
 
@@ -107,6 +84,17 @@ agent 会建一个 `demofoundry/` 目录、检查工具（`df doctor`），然�
 
 旁边保留着 HyperFrames 工程和这一集的 `gen.py`，片子随时可改、可重新生成。
 
+## 示例
+
+[`skills/demofoundry/examples/frisket/`](skills/demofoundry/examples/frisket/) 是虚构可变字体工具 Frisket 的完整产品包，带两集成片和一个可以套在上面预览的改版：
+
+| [01 · 调字](skills/demofoundry/examples/frisket/demofoundry/episodes/01-tune/) · 28 秒 | [02 · 版式测试](skills/demofoundry/examples/frisket/demofoundry/episodes/02-layouts/) · 28 秒 |
+| --- | --- |
+| <a href="skills/demofoundry/examples/frisket/demofoundry/episodes/01-tune/"><img src=".github/assets/frisket-01.jpg" alt="四张样式海报" width="400"></a> | <a href="skills/demofoundry/examples/frisket/demofoundry/episodes/02-layouts/"><img src=".github/assets/frisket-02.jpg" alt="手机页面里的标题超出 37 像素" width="400"></a> |
+| 产品介绍：拖字轴、存成自己的样式、一键导出海报 | 教程：在真实页面里测试样式、修好溢出，复用第一集的状态 |
+
+用 `df gen` 和 `df render` 可以自己生成这两集；`df regen` 还会用 `kit/variants/night.json` 把两集都重画一遍。[v0.1.0 release](https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0) 里是之前的示例。agent 在建你的产品包之前会先读它。学的是做法，不是外观：每个产品都有自己的样子。
+
 ## 原理
 
 ```
@@ -122,16 +110,35 @@ agent 会建一个 `demofoundry/` 目录、检查工具（`df doctor`），然�
 
 渲染之前，`hyperframes check` 和 `df audit` 会检查：画面停滞、旁白空档、元素重叠、镜头偏心或字太小、该落在某个词上的事件没落上。
 
-## 示例
+## 三根支柱
 
-[`skills/demofoundry/examples/frisket/`](skills/demofoundry/examples/frisket/) 是虚构可变字体工具 Frisket 的完整产品包，带两集成片和一个可以套在上面预览的改版：
+**1. 产品包取自真实来源，并证明它忠实。** · *已能用*
+产品包从你的 Figma、源码或录屏建出来。每个组件都要过一张对照证据的验收页（证据允许时精确到 ±0.3 px），`df compare` 把成片和真实产品并排对比。下一步：用 HyperFrames `diff` 和 `compare` 把每个组件和真实截图逐个打分。
 
-| 集 | 是什么 | 时长 |
-| --- | --- | --- |
-| [01 · 调字](skills/demofoundry/examples/frisket/demofoundry/episodes/01-tune/) | 产品介绍：拖字轴、存成自己的样式、一键导出海报 | 28 秒 |
-| [02 · 版式测试](skills/demofoundry/examples/frisket/demofoundry/episodes/02-layouts/) | 教程：在真实页面里测试样式、修好溢出，复用第一集的状态 | 28 秒 |
+**2. 改一处，整个系列重新生成。** · *已能用*
+产品的颜色、字体、尺寸和界面文字只写在 `kit/tokens.json` 一个文件里，其他地方都从它读取。`df regen` 重画每一集，并逐集给出结论：没变、已更新、某个镜头为了让文字可读而推近了，或者旁白还在说产品已经不用的词，并列出要重录的句子。放在 `kit/variants/` 里的改版会在同一次运行里画在每支片子旁边，和原片逐帧对齐，上线前先预览。下一步：同一条命令里直接重录这些句子。
 
-用 `df gen` 和 `df render` 可以自己生成这两集；`df regen` 还会用 `kit/variants/night.json` 把两集都重画一遍。[v0.1.0 release](https://github.com/Shuqin4712/DemoFoundry/releases/tag/v0.1.0) 里是之前的示例。agent 在建你的产品包之前会先读它。学的是做法，不是外观：每个产品都有自己的样子。
+**3. 从发布到单集草稿。** · *计划中*
+把一个 PR 或一份 changelog 交给 agent，它找到改动的功能，起草一集，然后和其他集一样走审阅卡点。
+
+渲染和检查由 HyperFrames 完成，DemoFoundry 负责导演：每支片子由产品里的一个真实物件贯穿始终，发生在专为这个产品设计的场景里，镜头由界面自身的几何算出来。
+
+## 为什么做这个
+
+DemoFoundry 起源于给一家公司的产品做教程视频。那时每一集要好几天：录屏、剪辑、配音，界面一改又得重来。另一款工具的产品片让人看到，讲软件的片子可以好看得多；问题就变成了，怎样不用每集花好几天也能做到。
+
+后来一集缩短到一个下午。做成 agent skill 之后，给一个 agent 从没见过的产品做第一集，只用一段话加一个网址，大约 26 分钟。
+
+哪些已经验证，哪些还没有：
+
+| 说法 | 现状 |
+| --- | --- |
+| 精准还原界面 | 有截图、Figma 或产品自己的 CSS 时，在证据允许的地方测量到 ±0.3 px。只有录屏时，只能证明行为对，尺寸会标为「未精确测量」 |
+| 换配音，画面仍然对齐 | 在 v0.1 的示例上验证过：换了一个声音，15 个卡点全部仍在各自的词上，`gen.py` 没动。改一句台词还没测试 |
+| 可以用自己的配音 | 可以。每段录一个文件，或者一口气录完整篇讲稿、按它包含的段落命名（`p0-5.wav`）。会在真实停顿处切开，逐词对齐 |
+| 一次改版，重画所有片子 | 在 Frisket 的两支片子（`kit/variants/night.json`：深色界面、更宽的检查器、改名的标签页）和另一个产品的两支测试片上验证过：改一个设计值文件，跑一次 `df regen` |
+
+引擎只守底线：界面和产品一致，画面落在旁白的词上，该看清的字都看得清，检查全部通过。底线之上，由 agent 为每个产品自己设计片子：场景、字、动效。两个产品的片子不该像同一个模板出来的。
 
 ## 四个 skill
 

@@ -74,12 +74,26 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # This repo is the public mainline. Fail on names from the private product the engine
-      # grew out of, and on absolute home paths, so they never land in a commit.
-      - name: Forbidden words
+      - name: Absolute home paths
         run: |
-          if git grep -n -i -I -E 'zeemo|zeedemo|/Users/[A-Za-z]|C:\\Users\\' -- . ':!.github/workflows/ci.yml'; then
-            echo "::error::private product names or absolute home paths found (listed above)"
+          if git grep -n -i -I -E '/Users/[A-Za-z]|C:\\Users\\' -- . ':!.github/workflows/ci.yml'; then
+            echo "::error::absolute home paths found (listed above)"
+            exit 1
+          fi
+
+      # The words live in a repository secret, so this file does not publish what it guards.
+      # -l prints file names only, never the line that matched. Pull requests from forks get no
+      # secrets; the push to main after the merge checks them.
+      - name: Private names
+        env:
+          PRIVATE_NAMES: ${{ secrets.PRIVATE_NAMES }}
+        run: |
+          if [ -z "$PRIVATE_NAMES" ]; then
+            echo "::notice::PRIVATE_NAMES is not available here; names not checked"
+            exit 0
+          fi
+          if git grep -l -i -I -E "$PRIVATE_NAMES"; then
+            echo "::error::private names found in the files listed above"
             exit 1
           fi
 

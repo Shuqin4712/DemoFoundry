@@ -151,15 +151,33 @@ The engine guards a floor: the interface looks like the product, pictures land o
 
 ## Limitations
 
-- **Pillar 3 is not built yet.** Release-to-draft is the next work.
-- **A redesign that moves things still takes work.** Colours, sizes and words follow by themselves. A control that moves to another place, or a step that no longer exists, is a change to the component or the episode.
-- **Narrated explainer films only, for now.** Silent operation demos and simulated UI screenshots are planned. Adverts are not what it is for.
-- **English narration.** Chinese works but is experimental.
-- **Rebuilding takes agent time.** The first episode of a product is the slow one: the kit is built while making it. Later episodes reuse it.
-- **Fidelity follows evidence.** With only a recording, sizes are marked "not exactly measured" and the agent tells you which components those are.
-- **No music by default.** The agent never adds music of unknown origin. Bring a licensed track, or the film has interface sound only.
-- **Follows HyperFrames latest.** Upstream changes can break a render. A weekly CI job runs the example against the latest release.
-- **Tested on macOS and Windows.** Linux should work but is untested.
+What it is not for:
+
+- **A one-off film.** The first episode of a product is the slow, expensive one: the agent rebuilds the interface as a kit before it can film it. If the film will never be updated, a screen recording is quicker. DemoFoundry pays off from the second film, or the first redesign.
+- **Anything without a screen.** It films software interfaces. A physical product, a service or a pure brand story has nothing to rebuild.
+- **Adverts and long tutorials.** It makes narrated explainers of 30 to 60 seconds, one selling point each. Silent loops and stills cut from the same episode are planned; longer walkthroughs are untested.
+
+What still takes work:
+
+- **English narration only.** Every voice, your own recording included, is timed word by word by an English transcriber, and the bundled local voice speaks only English. Other languages are not supported yet.
+- **Faithful only to the evidence it gets.** Figma or source code gives exact sizes. From a recording alone, sizes are marked "not exactly measured" and the agent names those components. A canvas product (diagrams, maps, drawings) needs its own SVG export for each state; the agent will not imitate a renderer by hand.
+- **A redesign that moves things.** Colours, fonts, sizes and words follow by themselves. A control that moves to another place, or a step that no longer exists, is a change to a component or an episode.
+- **Changed narration is not re-voiced for you.** `df regen` names the sentences that use a word the product no longer has; voicing them again is a separate step.
+- **The camera moves, then holds.** Two camera moves cannot overlap, so films go move, hold, move. There is no motion blur under the 3D camera.
+- **The checks cannot see every kind of type.** `df audit` measures text in the page. Text drawn into a canvas or a video has to be checked on frames by eye, and the agent says when it did.
+- **Rendering takes minutes.** Each change re-renders the whole film at full quality; there is no quick draft render or cache yet.
+- **No music unless you bring it.** The agent uses only a licensed track you register, or a score written in code. Nothing generates music yet.
+
+Not built yet:
+
+- **Pillar 3, release to episode draft.**
+
+Where it runs:
+
+- **Claude Code and Codex.** Other agents that read skills may work; they are untested.
+- **macOS and Windows** are tested in CI; Linux should work but is untested.
+- **HyperFrames latest.** Upstream changes can break a render. A weekly CI job renders the example against the newest release and opens an issue when it fails.
+- **HeyGen voices need a paid HyperFrames plan or an API key.** The local voice and your own recording are free.
 
 ## Contributing
 

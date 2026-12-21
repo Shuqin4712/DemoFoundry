@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'skills/demofoundry/engine'))
-from demofoundry import bgm, srt, tts
+from demofoundry import bgm, srt, tts, voice
 
 
 class Captions(unittest.TestCase):
@@ -34,6 +34,42 @@ class Captions(unittest.TestCase):
         from unittest.mock import patch
         with patch.dict(os.environ, {}, clear=True), self.assertRaises(ValueError):
             tts.ElevenLabs({'voice_id': 'test'})
+
+
+class WholeTake(unittest.TestCase):
+    SPEC = {'paragraphs': {'p0': 'One two.', 'p1': 'Three four.', 'p2': 'Five six.'}, 'aliases': {}}
+    HEARD = [{'text': w, 'start': a, 'end': a + .4} for w, a in
+             (('One', 0.), ('two.', .5), ('Three', 1.5), ('four.', 2.), ('Five', 3.), ('six.', 3.5))]
+
+    def split(self, td, gaps):
+        """Two-word paragraphs of tone, with real silence between them only where ``gaps`` says so."""
+        import numpy as np
+        from unittest.mock import patch
+        sr = 16000
+        x = .3 * np.sin(2 * np.pi * 220 * np.arange(int(3.9 * sr)) / sr)
+        for a, b in gaps:
+            x[int(a * sr):int(b * sr)] = 0
+        take = os.path.join(td, 'p0-2.wav')
+        voice.write_wav(take, x, sr)
+        with patch.object(voice, 'transcribe', return_value=[dict(w) for w in self.HEARD]):
+            voice.split_joint(take, self.SPEC, ['p0', 'p1', 'p2'], td, 'auto')
+        return [len(voice.read_wav(os.path.join(td, f'para-p{i}.wav'))[0]) / sr for i in range(3)]
+
+    def test_file_name_says_which_paragraphs_it_covers(self):
+        with tempfile.TemporaryDirectory() as td:
+            for n in ('p0-1.wav', 'p2.mp3', 'other.wav'):
+                (Path(td) / n).write_bytes(b'')
+            found = [(Path(f).name, cover) for f, cover in voice.find_recordings(self.SPEC, td)]
+            self.assertEqual(found, [('p0-1.wav', ['p0', 'p1']), ('p2.mp3', ['p2'])])
+
+    def test_one_take_is_cut_in_the_silence_between_paragraphs(self):
+        with tempfile.TemporaryDirectory() as td:
+            for got, want in zip(self.split(td, [(.9, 1.5), (2.4, 3.)]), (1.2, 1.5, 1.2)):
+                self.assertAlmostEqual(got, want, delta=.03)
+
+    def test_a_missing_pause_stops_the_import(self):
+        with tempfile.TemporaryDirectory() as td, self.assertRaises(SystemExit):
+            self.split(td, [(.9, 1.5)])
 
 
 class Music(unittest.TestCase):
